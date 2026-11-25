@@ -132,7 +132,7 @@ A monitoring control needs the same parts as any other control: an owner, a defi
 
 <p align="center"><img src="./visuals/47_monitoring_control.png" alt="A metric, 100 exceptions today when it is usually 10, and the six things a control adds: owner, expectation, threshold, review, escalation, evidence. Caption: a metric becomes a control when someone owns it" width="430"></p>
 
-And then there's the question auditors enjoy most: who monitors the monitoring? If someone disables logging, raises the exception threshold, or quietly changes where the telemetry is sent, how would you know? These are familiar internal control questions, applied to a new technology.
+And then there's the question auditors enjoy most: who monitors the monitoring? If someone disables logging, raises the exception threshold, or quietly changes where the telemetry is sent, how would you know? These are familiar internal control questions, applied to a new technology. How to design those controls, and how an auditor will test them, deserves its own conversation, and it's coming in a follow-up.
 
 > **Go deeper: designing a monitoring control.** An example control for a daily bank reconciliation, and the questions to ask about whether the logs themselves can be trusted, are in [the technical appendix](./technical-appendix.md#7-design-an-accounting-monitoring-control).
 

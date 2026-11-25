@@ -589,7 +589,7 @@ Then ask whether the logs and metrics themselves can be relied on:
 - Are all expected runs represented in the monitoring report?
 - Who can read the collected information, and how long is it kept?
 
-A local CSV or JSONL file is fine for learning, but it's editable and proves little about its own integrity. A production setup may need central storage, restricted access, protected retention, alerts on configuration changes, and a way to spot missing or altered records. How much of that you need depends on the risk and importance of the workflow.
+A local CSV or JSONL file is fine for learning, but it's editable and proves little about its own integrity. A production setup may need central storage, restricted access, protected retention, alerts on configuration changes, and a way to spot missing or altered records. How much of that you need depends on the risk and importance of the workflow. Designing those controls, and how an auditor would test them, is the subject of a follow-up.
 
 ---
 
