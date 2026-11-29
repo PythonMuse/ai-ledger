@@ -15,7 +15,7 @@ Each article includes the full write-up, sample data, and the code to reproduce 
 | 01 | [Your AI Co-Pilot for Accounting](articles/01-ai-copilot-for-accounting/) | Margin analysis, vendor cost inflation, salesperson performance, revenue concentration |
 | 02 | [Ways to Use Claude: Choosing the Right Interface](articles/02-ways-to-use-claude/) | Claude.ai, API, Claude Code, interface comparison, getting started |
 | 03 | [Getting the Right Tools Installed: A Safe Starting Point for Accounting Teams](articles/03-getting-the-right-tools-installed/) | IT approvals, secure adoption, VS Code and Python setup framing, low-risk pilot use cases |
-| 04 | [AI in Accounting Is Not the Wild West Anymore](articles/04-ai-governance-in-accounting/) | AI governance, COSO framework, PCAOB updates, Big Four guidance, audit-ready workflows |
+| 04 | [AI in Accounting Is Not the Wild West Anymore](articles/04-ai-governance-in-accounting/) | AI governance, COSO framework, PCAOB updates, AICPA guidance, Big Four guidance, audit-ready workflows ([technical appendix](articles/04-ai-governance-in-accounting/technical-appendix.md)) |
 | 05 | [Reproducible Accounting](articles/05-reproducible-accounting/) | Accounting as code, audit evidence, version control, reproducible financial reporting |
 | 06 | [How to Use AI in Accounting Without Sending the Wrong Data](articles/06-safe-ai-data-workflows/) | Data masking, local vs cloud processing, safe AI workflows, QuickBooks demo, validation hooks |
 | 07 | [AI Governance for Controllers](articles/07-ai-governance-for-controllers/) | COSO framework, controller governance, use case inventory, AI skills, agents, VS Code |
@@ -63,6 +63,7 @@ Each article includes the full write-up, sample data, and the code to reproduce 
 | 43 | [Does This Decision Actually Need a Large Language Model?](articles/43-does-this-decision-need-an-llm/) | Decision models, choice vs. score vs. probability, shape of the answer, confidence bands, cost per acceptable decision, minimum evidence, AR and AP routing |
 | 44 | [Let AI Do the Research. You Set the Boundaries.](articles/44-ai-research-boundaries/) | Web-enabled AI research, research boundaries, discovery vs. reliance, untrusted web content, trusted vs. permitted sources, web-access settings across tools, evidence with retrieved dates ([technical appendix](articles/44-ai-research-boundaries/technical-appendix.md)) |
 | 45 | [When AI Leaves the Sandbox: Why Data Lineage Becomes an Accounting Problem](articles/45-data-lineage-ai/) | Data lineage, IPE and AS 1105, fixed vs. agent-chosen paths, four environments from spreadsheet to enterprise agent, MCP and connectors across tools, lineage vs. execution records, authoritative sources, source register |
+| 46 | [I Built the Workflow. Now How Does My Team Use It?](articles/46-team-ready-workflows/) | PythonMuse Lab, builder-to-operator handoff, designer/builder/operator/reviewer/maintainer roles, operator front doors (terminal, desktop, web), input contract, operator validation, green check is not a sign-off, operator acceptance test, AR aging demo ([technical appendix](articles/46-team-ready-workflows/technical-appendix.md)) |
 
 
 ---
