@@ -447,7 +447,7 @@ And just like Excel once did, those who practice daily will quietly build an edg
 Everything in this article is reproducible. Here's what you need:
 
 1. **VS Code with Claude enabled in Copilot Chat** -- see the [Getting Started](#getting-started) section above, or the full setup walkthrough in **[Where to Start If You're Ready to Work With AI](../00.5-where-to-start-with-ai/)**
-2. **The sample data**: The CSV files used in this article are included in the [`data/`](data/) folder of this repository
+2. **The sample data**: The CSV files used in this article are included in this repository: [orders revenue](./data/pythonmuse_orders_revenue.csv) and [orders costs](./data/pythonmuse_orders_costs.csv)
 
 Start with the simplest prompt: *"Read this file and tell me what you see."* Then ask the questions you'd normally answer with a pivot table. You'll find that the tool meets you where you already are -- you just get there faster.
 
