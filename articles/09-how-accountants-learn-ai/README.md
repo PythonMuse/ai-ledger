@@ -308,7 +308,7 @@ AI -- when done right -- makes us system builders.
 
 ---
 
-*Related: [Why Claude "Forgets"](../08-why-claude-forgets/) | [Safe AI Data Workflows](../06-safe-ai-data-workflows/) | [AI Governance for Controllers](../07-ai-governance-for-controllers/) | [Reproducible Accounting](../05-reproducible-accounting/)*
+*Related: [Why Claude "Forgets"](../08-why-claude-forgets/) | [Safe AI Data Workflows](../06-safe-ai-data-workflows/) | [AI Governance for Controllers](../07-ai-governance-for-controllers/) | [Reproducible Accounting](../05-reproducible-accounting/) | [A Year of AI in Accounting](../48-year-of-ai-in-accounting/)*
 
 *Companion repository: [PythonMuse AI Accounting Framework](https://github.com/PythonMuse/pythonmuse-ai-accounting-framework)*
 
