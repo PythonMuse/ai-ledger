@@ -174,15 +174,16 @@ def draw_hero(ax, top, bottom):
 
 
 # ---------------------------------------------------------------------------
-# 2. The year map: six building blocks, with article numbers
+# 2. The year map: six building blocks, each with a one-line takeaway
+#    (no article numbers -- articles are referenced by title only)
 # ---------------------------------------------------------------------------
 THEMES = [
-    ("Skills and agents", "17 · 19 · 30"),
-    ("Reproducibility", "05 · 25 · 42 · 43"),
-    ("Governance", "04 · 07 · 12 · 32 · 47"),
-    ("Models and MCP", "34 · 36 · 41"),
-    ("Data security", "37 · 44 · 45"),
-    ("Team-ready", "35 · 40 · 46"),
+    ("Skills and agents", "AI beyond the" + NL + "chat window"),
+    ("Reproducibility", "AI builds it." + NL + "Scripts run it."),
+    ("Governance", "Controls and" + NL + "human review"),
+    ("Models and MCP", "Right model," + NL + "right access"),
+    ("Data security", "Guard the inputs," + NL + "trace the data"),
+    ("Team-ready", "From my tool" + NL + "to our process"),
 ]
 
 
@@ -191,7 +192,7 @@ def draw_year_map(ax, top, bottom):
     gx, gy = 0.02, 0.03
     w = (0.94 - 2 * gx) / 3
     h = (ch - gy) / 2
-    for k, (name, nums) in enumerate(THEMES):
+    for k, (name, takeaway) in enumerate(THEMES):
         row, col = divmod(k, 3)
         x = 0.03 + col * (w + gx)
         y = cy + ch - (row + 1) * h - row * gy
@@ -202,7 +203,7 @@ def draw_year_map(ax, top, bottom):
         bounds = (x, x + w, y, y + h)
         label(ax, x + w / 2, y + h * 0.64, name, bounds, size=HEAD_PT,
               color=head, weight="bold")
-        label(ax, x + w / 2, y + h * 0.30, nums, bounds, color=sub)
+        label(ax, x + w / 2, y + h * 0.30, takeaway, bounds, color=sub)
     band(ax, "One foundation. Six building blocks.", by, bh,
          fill=GOLDEN_YELLOW, color=DEEP_NAVY)
 
@@ -362,7 +363,7 @@ if __name__ == "__main__":
     make_pair(draw_hero, "hero", "When AI Went From Answering to Doing",
               "2026: from the chat window to governed workflows")
     make_pair(draw_year_map, "year_map", "2026 at a Glance",
-              "Six themes, and the articles behind them")
+              "Six themes that shaped the year")
     make_pair(draw_unlearned, "unlearned", "What We Unlearned",
               "Four comfortable beliefs we let go of")
     make_pair(draw_productivity_dividend, "productivity_dividend",

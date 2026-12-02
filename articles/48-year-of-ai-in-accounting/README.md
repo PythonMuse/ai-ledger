@@ -62,7 +62,7 @@ Much of our work at PythonMuse in 2026 focused on separating hype from reality a
 | **Security and data integrity** | Instructions hidden in the documents AI reads (prompt injection), research boundaries, and tracing where data came from (data lineage) | [When the Invoice Starts Giving Orders](../37-when-the-invoice-gives-orders/README.md), [Let AI Do the Research. You Set the Boundaries.](../44-ai-research-boundaries/README.md), [When AI Leaves the Sandbox](../45-data-lineage-ai/README.md) |
 | **Team-ready workflows** | Moving from personal experimentation to processes that others can operate and maintain | [Don't Just Prompt AI. ONBOARD It.](../35-onboard-ai-workflows/README.md), [You Built an AI Workflow. What Happens If You Win the Lottery?](../40-builder-to-production/README.md), [I Built the Workflow. Now How Does My Team Use It?](../46-team-ready-workflows/README.md) |
 
-<p align="center"><img src="./visuals/48_year_map.png" alt="Six theme tiles for 2026: skills and agents, reproducibility, governance, models and MCP, data security, and team-ready workflows, each with its article numbers. Caption: one foundation, six building blocks" width="430"></p>
+<p align="center"><img src="./visuals/48_year_map.png" alt="Six theme tiles for 2026: skills and agents, reproducibility, governance, models and MCP, data security, and team-ready workflows, each with a one-line takeaway. Caption: one foundation, six building blocks" width="430"></p>
 
 Each experiment reinforced a similar lesson: successful AI adoption is not simply about finding a more powerful model or writing a better prompt. It is about understanding the process, designing the right environment, and knowing where human involvement matters.
 
