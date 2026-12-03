@@ -96,7 +96,7 @@ ax.text(W/2, 5.6,
 
 # Subtitle
 ax.text(W/2, 4.4,
-        "How Accountants Define the Agent",
+        "How Accountants Brief the Agent",
         ha="center", va="center",
         fontsize=24, color=OCEAN_TEAL)
 
@@ -291,14 +291,14 @@ hub = plt.Circle((cx, cy), cr, color=DEEP_NAVY, ec="none", zorder=3)
 ax.add_patch(hub)
 ax.text(cx, cy + 0.25, "CLAUDE.md", ha="center", va="center",
         fontsize=18, fontweight="bold", color=WHITE, zorder=4)
-ax.text(cx, cy - 0.45, "The Agent", ha="center", va="center",
+ax.text(cx, cy - 0.45, "The Agent's Brief", ha="center", va="center",
         fontsize=13, color=BRIGHT_TEAL, fontstyle="italic", zorder=4)
 
 # Spokes: (label, sub-label, angle_deg, color)
 spokes = [
-    ("RULES",          "Governs every session",       90,   BRIGHT_TEAL),
+    ("RULES",          "Read every session",          90,   BRIGHT_TEAL),
     ("SKILLS",         "Calls reusable logic",         30,   GOLDEN_YELLOW),
-    ("DATA\nBOUNDARIES","Controls what AI can touch",  -30,  SOFT_SAGE),
+    ("DATA\nBOUNDARIES","States what AI may touch",    -30,  SOFT_SAGE),
     ("AUDIT TRAIL",    "Logs what happened",           -90,  SEA_GREEN),
     ("VERSION\nHISTORY","Every change recorded",      -150,  WARM_GLOW),
     ("GOVERNANCE\nDOCS","Reviewable by management",    150,  OCEAN_TEAL),
@@ -331,7 +331,7 @@ for label, sublabel, deg, color in spokes:
 # Bottom callout
 rbox(ax, 1.0, 1.0, W - 2.0, 0.85, LIGHT_GRAY, ec=GOLDEN_YELLOW, lw=2)
 ax.text(W/2, 1.42,
-        "Readable by auditors.  Updateable by you.  Enforceable every session.",
+        "Readable by auditors.  Updateable by you.  Read at every session start.",
         ha="center", va="center",
         fontsize=14, fontstyle="italic", color=DEEP_NAVY)
 
