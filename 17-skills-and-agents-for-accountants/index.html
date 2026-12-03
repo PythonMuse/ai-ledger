@@ -2088,10 +2088,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#agents-as-your-internal-control-layer" class="md-nav__link">
+  <a href="#where-the-control-actually-lives" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Agents as Your Internal Control Layer
+        Where the Control Actually Lives
       
     </span>
   </a>
@@ -2616,10 +2616,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#agents-as-your-internal-control-layer" class="md-nav__link">
+  <a href="#where-the-control-actually-lives" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Agents as Your Internal Control Layer
+        Where the Control Actually Lives
       
     </span>
   </a>
@@ -2727,7 +2727,8 @@
 <p><em>From asking AI questions to building systems that do the work</em></p>
 <hr />
 <p><strong>PythonMuse LLC</strong>
-<em>Published April 2026</em></p>
+<em>Published April 2026</em>
+<em>Updated December 2026</em></p>
 <p><img alt="Skills and Agents for Accountants" src="visuals/17_visual_front.png" /></p>
 <p>There was a time when learning Excel meant memorizing formulas.</p>
 <p>Then one day, something clicked.</p>
@@ -2743,7 +2744,7 @@
 <hr />
 <h2 id="the-missing-piece-a-harness-for-ai">The Missing Piece: A Harness for AI</h2>
 <p>Before we talk about skills and agents, we need to talk about structure.</p>
-<p>Because AI on its own is just a very smart assistant.</p>
+<p>Because AI on its own is just a very smart co-pilot.</p>
 <p>But AI inside a structured workspace becomes something completely different.</p>
 <p>Think of tools like Visual Studio Code not as "coding environments" but as a <strong>harness</strong> you bolt onto your existing accounting workflows.</p>
 <ul>
@@ -2801,31 +2802,41 @@
 <p>You build it once. You reuse it everywhere.</p>
 <hr />
 <h2 id="agents-the-controller-of-the-process">Agents: The Controller of the Process</h2>
-<p>If skills are the tools, agents are the ones using them.</p>
+<p>If skills are the tools, the agent is what uses them.</p>
+<p>So what exactly makes up an agent? It is not a single file, and it is not a single product. An agent is the AI model, plus its instructions, the skills it can call, the tools it is allowed to use, and the runtime it acts in (the software environment, such as Claude Code inside VS Code, that actually carries out its actions). Change any one of those and you have changed the agent.</p>
 <p>An agent is responsible for:</p>
 <ul>
-<li>Orchestrating which skills to use</li>
-<li>Enforcing rules</li>
-<li>Maintaining boundaries</li>
+<li>Choosing which skills to use, and in what order</li>
+<li>Following the rules it has been given</li>
+<li>Working inside the boundaries its environment sets</li>
 </ul>
 <p>And this is where accounting gets really interesting — because agents are not just about automation. <strong>They are about control.</strong></p>
-<h3 id="agents-as-your-internal-control-layer">Agents as Your Internal Control Layer</h3>
+<h3 id="where-the-control-actually-lives">Where the Control Actually Lives</h3>
 <p>In accounting, we do not just care about getting the answer. We care about accuracy, completeness, auditability, and data security.</p>
-<p>This is exactly what agents enforce.</p>
-<p><strong>Example agent rules:</strong></p>
+<p>An agent can be part of that control layer. But the control does not come from the AI promising to behave. It comes from how you set up the environment it works in. So it helps to sort your rules into two groups.</p>
+<p><strong>Rules the agent is asked to follow (instructions):</strong></p>
 <ul>
-<li>Never modify original source files</li>
 <li>Always create versioned outputs</li>
-<li>Ask for approval before accessing sensitive files</li>
-<li>Mask sensitive data before any cloud processing</li>
-<li>Log all actions taken</li>
+<li>Propose a plan and wait for approval before processing data</li>
+<li>Ask before touching anything sensitive</li>
+<li>Log the actions it takes</li>
 </ul>
-<p><strong>In practice, this is a file.</strong></p>
-<p>Think of it as your <code>AGENT.md</code> — a plain-text document that defines how AI must behave inside your workflow. The rules, the boundaries, the context. Written in plain language, the same way you would write a memo to a new team member.</p>
+<p><strong>Rules the setup prevents it from breaking (enforcement):</strong></p>
+<ul>
+<li>Which files and folders it can reach at all</li>
+<li>Permission settings, for example a rule that blocks edits to original source files</li>
+<li>Hooks: small automatic checks that run before an action, for example one that blocks any script that reads data without masking it first</li>
+<li>Human approval before anything becomes final</li>
+</ul>
+<p>You already know this difference. A policy memo that says "do not approve your own journal entries" is an instruction. An accounting system that will not let the preparer approve the entry they posted is a control. Good teams use both, and never mistake one for the other.</p>
+<p><img alt="Asked To vs. Prevented From" src="visuals/17_instruct_vs_enforce.png" />
+<em>Figure: An instruction is a request. A control is a boundary. A well-run AI workflow uses both.</em></p>
+<p><strong>In practice, the instructions live in a file.</strong></p>
+<p>Think of it as the agent's standing brief — often called an <code>AGENT.md</code> or <code>AGENTS.md</code>. It is a plain-text document that tells the AI how to behave inside your workflow: the rules, the boundaries, the context. Written in plain language, the same way you would write a memo to a new team member.</p>
 <blockquote>
-<p><strong>If you are working with Claude models specifically:</strong> this file is your <code>CLAUDE.md</code>. It sits at the root of your project folder and Claude reads it every time it opens your project, before it does anything else. Your <code>CLAUDE.md</code> <em>is</em> the agent — not code, not a settings panel, just a document you can read, update, and version-control like everything else in your workflow.</p>
-<p>The concept is universal. The filename is Claude-specific. Same idea, different tools.</p>
-<p>A working example built for accounting workflows: <a href="https://github.com/PythonMuse/pythonmuse-workflow-kit/blob/main/CLAUDE.md">pythonmuse-workflow-kit/CLAUDE.md</a></p>
+<p><strong>If you are working with Claude models specifically:</strong> this file is your <code>CLAUDE.md</code>. It sits at the root of your project folder, and Claude Code reads it at the start of every session. Your <code>CLAUDE.md</code> serves as the agent's brief, not the agent itself: a document you can read, update, and version-control like everything else in your workflow. Anthropic's own documentation is plain about the limit: Claude treats <code>CLAUDE.md</code> as context, not enforced configuration. To block an action whatever the AI decides, you use settings and hooks.</p>
+<p>The concept is universal. The filename is Claude-specific (Claude Code can also read an <code>AGENTS.md</code> file, the name several other coding tools use). Same idea, different tools.</p>
+<p>A working example built for accounting workflows: <a href="https://github.com/PythonMuse/pythonmuse-workflow-kit/blob/main/CLAUDE.md">pythonmuse-workflow-kit/CLAUDE.md</a>. The same kit shows the enforcement side as well: a hook in its <a href="https://github.com/PythonMuse/pythonmuse-workflow-kit/blob/main/.claude/settings.json">settings file</a> runs a <a href="https://github.com/PythonMuse/pythonmuse-workflow-kit/blob/main/src/data_masking_gate.py">masking gate</a> before every command the AI tries to run. Scripts that read data without the masking step are blocked; scripts that do mask still wait for your approval.</p>
 </blockquote>
 <p>This is not "AI doing work."</p>
 <p>This is AI operating inside a control framework.</p>
@@ -2886,7 +2897,7 @@
 <p>Your role is to be the designer. You decide:</p>
 <ul>
 <li>What the skill should do</li>
-<li>What rules the agent should enforce</li>
+<li>What rules the agent should follow, and which ones the setup should enforce</li>
 <li>What "good" looks like in your process</li>
 </ul>
 <p>Then you ask AI to create it.</p>
@@ -2915,7 +2926,7 @@
 <li>Exception reports → flagged proactively</li>
 </ul>
 <p>These capabilities exist today. We now have a full working example:</p>
-<p><strong><a href="../18-ai-runs-before-you-log-in/">Article 18 — AI That Runs Before You Log In →</a></strong></p>
+<p><strong><a href="../18-ai-runs-before-you-log-in/">AI That Runs Before You Log In →</a></strong></p>
 <p>It walks through a complete scheduled daily dashboard — sample data, Python scripts, scheduling options, and governance checklist included.</p>
 <p>If you have already used scheduled or recurring AI routines in your accounting work, I would love to hear what you built and how it is working. Drop a comment or reach out — this space is moving fast and the community's experience is genuinely valuable here.</p>
 <hr />
@@ -2931,7 +2942,7 @@
 <p>That is the shift — from doing the work to designing how the work gets done.</p>
 <p>And the great news: you do not need to be a developer to do this. You need to be a clear thinker who understands your process. That is already your job.</p>
 <hr />
-<p><em>Related: <a href="../14-ai-team-for-accountants/">Stop Using One AI Like It Is Excel</a> | <a href="../11-one-time-to-repeatable-workflows/">From One-Time Analysis to Repeatable Workflows</a> | <a href="../12-audit-ready-ai-workflows/">When to Trust AI to Run Your Accounting Workflows</a> | <a href="../16-pdf-token-trap/">The PDF Token Trap</a> | <a href="../07-ai-governance-for-controllers/">AI Governance for Controllers</a> | <a href="../30-ai-routines-for-accountants/">AI Routines for Accountants</a> | <a href="../31-metadata-is-the-label-maker/">Metadata Is the Label Maker Your AI Workflow Needs</a> | <a href="../42-ai-helped-me-build-it/">AI Helped Me Build It. AI Does Not Have to Run It.</a></em></p>
+<p><em>Related: <a href="../17b-your-first-claude-md/">Your First CLAUDE.md: How Accountants Brief the Agent</a> | <a href="../19-multi-agent-orchestration/">When One Agent Is Not Enough</a> | <a href="../14-ai-team-for-accountants/">Stop Using One AI Like It Is Excel</a> | <a href="../11-one-time-to-repeatable-workflows/">From One-Time Analysis to Repeatable Workflows</a> | <a href="../12-audit-ready-ai-workflows/">When to Trust AI to Run Your Accounting Workflows</a> | <a href="../16-pdf-token-trap/">The PDF Token Trap</a> | <a href="../07-ai-governance-for-controllers/">AI Governance for Controllers</a> | <a href="../30-ai-routines-for-accountants/">AI Routines for Accountants</a> | <a href="../31-metadata-is-the-label-maker/">Metadata Is the Label Maker Your AI Workflow Needs</a> | <a href="../42-ai-helped-me-build-it/">AI Helped Me Build It. AI Does Not Have to Run It.</a></em></p>
 <p><em>© 2026 PythonMuse LLC. Content licensed under <a href="../../LICENSE">CC BY-NC-SA 4.0</a>; code licensed under <a href="../../LICENSE-CODE">MIT</a>.</em></p>
 
 

@@ -80,7 +80,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#your-first-claudemd-how-accountants-define-the-agent" class="md-skip">
+        <a href="#your-first-claudemd-how-accountants-brief-the-agent" class="md-skip">
           Skip to content
         </a>
       
@@ -2148,6 +2148,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#what-claudemd-cant-do" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What CLAUDE.md Can't Do
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#how-to-write-your-first-claudemd" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2636,6 +2647,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#what-claudemd-cant-do" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What CLAUDE.md Can't Do
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#how-to-write-your-first-claudemd" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2699,22 +2721,23 @@
   
 
 
-<h1 id="your-first-claudemd-how-accountants-define-the-agent">Your First CLAUDE.md: How Accountants Define the Agent</h1>
+<h1 id="your-first-claudemd-how-accountants-brief-the-agent">Your First CLAUDE.md: How Accountants Brief the Agent</h1>
 <p><em>The most important document you will write in an AI-assisted accounting workflow is not a spreadsheet</em></p>
 <hr />
 <p><strong>By Svetlana Toohey</strong>
-<em>Published 2026</em></p>
+<em>Published April 2026</em>
+<em>Updated December 2026</em></p>
 <p><img alt="Your First CLAUDE.md" src="visuals/17b_visual_front.png" /></p>
-<p>In the previous article, we talked about skills and agents — and introduced the idea that in Claude Code, the "agent" is not a separate tool or setting. It is a file.</p>
-<p>That file is your <code>CLAUDE.md</code>.</p>
-<p>This article is about what goes in it.</p>
+<p>In <a href="../17-skills-and-agents-for-accountants/">The Power of Skills and Agents</a>, we talked about skills and agents — and the idea that an agent is the AI model plus its instructions, its skills, its tools, and the environment it runs in. In Claude Code, the instructions part has a home: a plain-text file the agent reads at the start of every session.</p>
+<p>That file is your <code>CLAUDE.md</code>. Think of it as the agent's standing brief.</p>
+<p>This article is about what goes in it — and what it cannot do on its own.</p>
 <hr />
 <blockquote>
-<p><strong>A note on tools:</strong> This article is written specifically for Claude Code and Claude models used inside VS Code or a similar harness. If you are using a different AI environment, the concept still applies — you may call the file something else, or configure rules through a different mechanism. The underlying logic is the same: you define how AI must behave before it starts work. Check with your IT or AI team on how this translates to your specific setup.</p>
+<p><strong>A note on tools:</strong> This article is written specifically for Claude Code and Claude models used inside VS Code or a similar harness. If you are using a different AI environment, the concept still applies — you may call the file something else (<code>AGENTS.md</code> is a common name in other coding tools), or configure rules through a different mechanism, such as the instructions field of a Microsoft Copilot Studio agent. The underlying logic is the same: you brief the AI on how it should behave before it starts work. Check with your IT or AI team on how this translates to your specific setup.</p>
 </blockquote>
 <hr />
 <h2 id="what-claudemd-actually-is">What CLAUDE.md Actually Is</h2>
-<p>Every time you open a project in Claude Code, Claude reads the <code>CLAUDE.md</code> file before doing anything else.</p>
+<p>At the start of every session, Claude Code loads your project's <code>CLAUDE.md</code> file into the AI's working context.</p>
 <p>Think of it as the briefing document you hand a new team member on their first day.</p>
 <p>Before they touch a single file, they read:</p>
 <ul>
@@ -2737,7 +2760,7 @@
 <p>In most AI workflows, especially when you are just starting out, every session starts from zero.</p>
 <p>You open a chat. You explain the context. You remind the AI what not to do. You re-establish the rules. And then — maybe — you get consistent output.</p>
 <p>That is exhausting. And it is not auditable.</p>
-<p>With a <code>CLAUDE.md</code>, the rules are set once. They apply to every session in that project. You stop re-explaining and start governing.</p>
+<p>With a <code>CLAUDE.md</code>, the rules are written once. They load into every session in that project. You stop re-explaining and start governing.</p>
 <table>
 <thead>
 <tr>
@@ -2752,15 +2775,15 @@
 </tr>
 <tr>
 <td>Remind AI not to guess</td>
-<td>Rule enforced from the start</td>
+<td>Rule stated from the start</td>
 </tr>
 <tr>
 <td>Hope for consistent output</td>
-<td>Behavior is defined and repeatable</td>
+<td>Expected behavior is written down and repeatable</td>
 </tr>
 <tr>
 <td>Hard to document what AI did</td>
-<td>AI operates inside documented rules</td>
+<td>AI works from documented rules</td>
 </tr>
 <tr>
 <td>Difficult to get colleague to replicate</td>
@@ -2768,10 +2791,11 @@
 </tr>
 </tbody>
 </table>
-<p>That last row matters more than it sounds. An auditor — or your manager — can read your <code>CLAUDE.md</code> and understand exactly how the AI was constrained during a workflow. That is governance documentation.</p>
+<p>That last row matters more than it sounds. An auditor — or your manager — can read your <code>CLAUDE.md</code> and see the rules the AI was given for a workflow. That is governance documentation of the <em>intended</em> rules. Evidence of what actually happened comes from somewhere else: the outputs, the logs, the version history, and the review trail.</p>
 <hr />
 <h2 id="anatomy-of-a-claudemd-for-accounting">Anatomy of a CLAUDE.md for Accounting</h2>
 <p>Let us walk through a real working example — built for accounting workflows and available in the <a href="https://github.com/PythonMuse/pythonmuse-workflow-kit/blob/main/CLAUDE.md">PythonMuse workflow kit</a>.</p>
+<p>The kit's full file has grown since this article was first published. It now also includes accounting-specific rules, a data masking table, folder permissions, and a status-tracking template. The five sections below are the core, quoted from the kit.</p>
 <p><img alt="Anatomy of a CLAUDE.md" src="visuals/17b_anatomy.png" />
 <em>Figure: The five sections of an accounting-ready CLAUDE.md and what each one does.</em></p>
 <h3 id="role">Role</h3>
@@ -2783,43 +2807,47 @@
 <p>This is the most underrated line in the entire file.</p>
 <p>"Not to make decisions" is not a polite disclaimer. It is a governance rule.</p>
 <p>It tells Claude that every judgment call — materiality, account mapping, exception treatment — belongs to you. Claude provides analysis. You decide what to do with it.</p>
-<p>This distinction matters enormously in regulated environments where professional sign-off is required.</p>
+<p>This difference matters enormously in regulated environments where professional sign-off is required.</p>
 <hr />
 <h3 id="rules">Rules</h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>## Rules
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>1. Never process raw sensitive data. If the user provides unmasked names, SSNs,
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>   bank account numbers, or tax IDs, stop and ask for a masked version.
-<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>2. Always read plan.md first. Before starting any work, read plan.md to understand
-<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>   the objective, rules, and steps.
-<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>3. Propose before executing. Before processing data, describe your plan and wait
-<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>   for approval.
-<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>4. Save all outputs. Write results to the /outputs folder with clear file names.
-<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>5. Update status. After completing a milestone, update status_update.md with what
-<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>   was done, where files are saved, and what comes next.
-<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>6. Do not guess. If something is unclear, ask. Do not assume materiality thresholds,
-<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>   account mappings, or business rules.
-<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>7. Keep it reproducible. Every step should be documented well enough that someone
-<a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>   else could repeat the process and get the same result.
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>   bank account numbers, tax IDs, or account numbers, stop and ask for a
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>   masked version.
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>2. Always read plan.md first. Before starting any work, read plan.md to understand
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>   the objective, rules, and steps.
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>3. Propose before executing. Before processing data, describe your plan and wait
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>   for approval.
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>4. Save all outputs. Write results to the /outputs folder with dated filenames
+<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>   (YYYY-MM-DD_DescriptiveName_v1).
+<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>5. Update status. After completing a milestone, update status_update.md using
+<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>   the structured template below.
+<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>6. Do not guess. If something is unclear, ask. Do not assume materiality thresholds,
+<a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>   account mappings, or business rules.
+<a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a>7. Keep it reproducible. Every step must be documented well enough that someone
+<a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a>   else could repeat the process and get the same result.
 </code></pre></div>
 <p>These seven rules represent the core of what most accounting workflows need.</p>
 <p>A few are worth calling out specifically:</p>
-<p><strong>Rule 1 — Data masking:</strong> This is your first line of defense before any data reaches an AI model, whether it runs locally or in the cloud. Make it explicit. Make it unconditional.</p>
-<p><strong>Rule 3 — Propose before executing:</strong> This is the "approval gate" that distinguishes a governed AI workflow from an autonomous one. You review the plan before Claude acts. This is not bureaucracy — it is the same principle as a preparer/reviewer workflow in your close process.</p>
+<p><strong>Rule 1 — Data masking:</strong> This rule is the reminder, not the defense. It tells Claude what you expect, and Claude will usually honor it. The defense is the kit's masking gate: a small script that Claude Code runs automatically before every command the AI tries to run, which blocks any script that reads data without the masking step. More on that in <a href="#what-claudemd-cant-do">What CLAUDE.md Can't Do</a> below. Keep the rule anyway, and make it explicit and unconditional. A reminder and a control together are stronger than either alone.</p>
+<p><strong>Rule 3 — Propose before executing:</strong> This is the "approval gate" that separates a governed AI workflow from an autonomous one. You review the plan before Claude acts. This is not bureaucracy — it is the same principle as a preparer/reviewer workflow in your close process. As written, it is a request. The version Claude cannot skip is Claude Code's permission prompt, which can require your approval before the AI runs a command or edits a file.</p>
 <p><strong>Rule 6 — Do not guess:</strong> This is where most AI workflows fail silently. Without this rule, Claude will make reasonable-sounding assumptions about account mappings, rounding, timing differences — and document none of them. With this rule, unclear items surface before they become errors in your output.</p>
 <hr />
 <h3 id="data-locations">Data Locations</h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>## Data Locations
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>- Raw inputs: /data/raw/
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>- Processed/cleaned data: /data/processed/
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>- Scripts: /src/
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>- Results and reports: /outputs/
-<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>- Audit evidence: /evidence/run-logs/
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>| Location             | Purpose                        |
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>|----------------------|--------------------------------|
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>| /data/raw/           | Raw inputs -- read only        |
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>| /data/processed/     | Cleaned / intermediate data    |
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>| /src/                | Scripts                        |
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>| /outputs/            | Results and reports            |
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>| /evidence/run-logs/  | Audit evidence                 |
 </code></pre></div>
 <p>This section maps the folder structure so Claude always knows where to look and where to write.</p>
-<p>It also enforces separation of raw and processed data — a principle every accountant already understands from working with source documents vs. workpapers.</p>
-<p>Notice <code>/evidence/run-logs/</code>. This is where Claude documents what it did during each session. Combined with version control, this gives you a timestamped trail of AI activity — not just the outputs, but the process that produced them.</p>
+<p>It also states the separation of raw and processed data — a principle every accountant already understands from working with source documents vs. workpapers.</p>
+<p>Notice <code>/evidence/run-logs/</code>. This is where Claude writes notes on what it did during each session. Treat those notes as self-reported: useful, but written by the same AI whose work you are reviewing. Combined with version control and your own tie-outs, they become part of a trail you can actually test. <a href="../32-from-ai-answers-to-audit-trails/">From AI Answers to Audit Trails</a> shows how to build that kind of evidence.</p>
 <hr />
 <h3 id="skills">Skills</h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>## Skills
@@ -2827,7 +2855,7 @@
 <a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>If the user asks you to use a skill, read the SKILL.md file in the relevant
 <a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>/skills/ folder and follow it exactly.
 </code></pre></div>
-<p>This connects your <code>CLAUDE.md</code> to the skills system covered in Article 17. When you say "run the bank reconciliation skill," Claude finds the right file, reads the instructions, and executes them consistently.</p>
+<p>This connects your <code>CLAUDE.md</code> to the skills system covered in <a href="../17-skills-and-agents-for-accountants/">The Power of Skills and Agents</a>. When you say "run the bank reconciliation skill," Claude finds the right file, reads the instructions, and executes them consistently.</p>
 <p>Skills are your reusable logic. <code>CLAUDE.md</code> is what tells Claude to use them — and use them exactly as written.</p>
 <hr />
 <h3 id="tone">Tone</h3>
@@ -2840,13 +2868,34 @@
 <p>Do not underestimate this section. Without it, AI output defaults to the tone of a consultant selling a project — expansive, hedged, full of qualifiers.</p>
 <p>"Suitable for workpaper documentation" is a precise instruction. It tells Claude the output may end up in a file that someone reviews, signs off on, or audits. That changes word choice, structure, and what gets left out.</p>
 <hr />
+<h2 id="what-claudemd-cant-do">What CLAUDE.md Can't Do</h2>
+<p>Here is the honest part. Your <code>CLAUDE.md</code> is a brief, not a lock.</p>
+<p>The instructions sit in the AI's working context — the information it holds in mind while it works. Claude usually follows them, and the clearer they are, the more reliably it does. But nothing in the file forces it to. Anthropic's own documentation says so directly: Claude treats <code>CLAUDE.md</code> as context, not enforced configuration.</p>
+<p>That matters in three situations:</p>
+<ul>
+<li><strong>Long sessions.</strong> In a long session, a rule competes with everything else the AI is holding in mind, and its grip can loosen. (Claude Code re-reads the project's <code>CLAUDE.md</code> after it compacts a long conversation, which helps.) <a href="../08-why-claude-forgets/">Why Claude "Forgets"</a> explains what is going on.</li>
+<li><strong>Instructions hidden in documents.</strong> A vendor invoice or an email can contain text written to look like an instruction. A rule in your brief does not reliably beat a cleverly worded one in the data. <a href="../37-when-the-invoice-gives-orders/">When the Invoice Starts Giving Orders</a> covers this risk.</li>
+<li><strong>Plain mistakes.</strong> A well-briefed new hire still makes them. So does a well-briefed AI.</li>
+</ul>
+<p>So the real boundary sits somewhere else:</p>
+<ul>
+<li><strong>Permissions:</strong> settings that decide which commands the AI may run and which files it may read or edit. Claude Code applies them whatever the AI decides.</li>
+<li><strong>Hooks:</strong> small scripts that run automatically before an action and can block it.</li>
+<li><strong>Data access:</strong> data that never enters the project cannot leak from it.</li>
+<li><strong>A reviewer:</strong> a person who approves the work before it counts.</li>
+</ul>
+<p>The workflow kit shows what that looks like in practice. Next to its <code>CLAUDE.md</code>, a <a href="https://github.com/PythonMuse/pythonmuse-workflow-kit/blob/main/.claude/settings.json">settings file</a> tells Claude Code to run a <a href="https://github.com/PythonMuse/pythonmuse-workflow-kit/blob/main/src/data_masking_gate.py">masking gate</a> before every command the AI tries to run. If a script reads data and does not use the kit's masking module, the gate blocks it outright. If the script does mask, Claude Code still stops and asks you to approve the run. The gate is a simple text check — it confirms the masking step is present, not that the masking worked — which is exactly why a person still approves.</p>
+<p><img alt="Asked To vs. Prevented From" src="../17-skills-and-agents-for-accountants/visuals/17_instruct_vs_enforce.png" />
+<em>Figure: The brief asks. The setup prevents. A well-run AI workflow uses both.</em></p>
+<p>Think of it the way you think about internal controls. Your <code>CLAUDE.md</code> is the policy manual. Permissions and hooks are the system access controls. The reviewer is the sign-off. You would not rely on the policy manual alone for cash disbursements. Do not rely on it alone here either.</p>
+<hr />
 <h2 id="how-to-write-your-first-claudemd">How to Write Your First CLAUDE.md</h2>
 <p>You do not need to write it from scratch.</p>
 <p>Start with the <a href="https://github.com/PythonMuse/pythonmuse-workflow-kit/blob/main/CLAUDE.md">workflow kit template</a> and adapt it to your workflow.</p>
 <p>Here is a practical approach:</p>
 <p><strong>Step 1 — Copy the template.</strong> Create a <code>CLAUDE.md</code> file at the root of your project folder. Paste in the template as a starting point.</p>
 <p><strong>Step 2 — Adjust the Role section.</strong> Make it specific to your workflow. <em>"You are assisting with the monthly close process for an entity with US GAAP reporting requirements."</em> The more specific, the better.</p>
-<p><strong>Step 3 — Add your top 3 non-negotiables.</strong> Every accounting environment has rules that cannot be broken — data never leaves the approved environment, source files are never modified, certain accounts require management sign-off. Add these explicitly. Do not assume Claude will infer them.</p>
+<p><strong>Step 3 — Add your top 3 non-negotiables.</strong> Every accounting environment has rules that cannot be broken — data never leaves the approved environment, source files are never modified, certain accounts require management sign-off. Add these explicitly. Do not assume Claude will infer them. Then ask which of them are too important to leave as a request, and back those up with a permission setting, a hook, or a review step.</p>
 <p><strong>Step 4 — Set your data locations.</strong> Match the folder structure of your actual project. If you do not have one yet, use this as the moment to design it intentionally.</p>
 <p><strong>Step 5 — Run one real task.</strong> Open a project with your new <code>CLAUDE.md</code> and run something simple — a file check, a data summary, a quick reconciliation. Watch how Claude's behavior differs when it reads the rules first.</p>
 <p><img alt="How to Start" src="visuals/17b_how_to_start.png" />
@@ -2855,9 +2904,9 @@
 <h2 id="claudemd-as-living-governance-documentation">CLAUDE.md as Living Governance Documentation</h2>
 <p>Here is the part that surprises most accounting professionals when they first see it.</p>
 <p>Your <code>CLAUDE.md</code> is also a governance artifact.</p>
-<p>When a manager asks <em>"how did the AI handle this reconciliation?"</em>, the answer is not buried in a chat log. It is in a plain-text file, version-controlled alongside the work, readable by anyone with access to the project.</p>
+<p>When a manager asks <em>"what rules was the AI working under for this reconciliation?"</em>, the answer is not buried in a chat log. It is in a plain-text file, version-controlled alongside the work, readable by anyone with access to the project. What the AI actually did is in the outputs, the logs, and the version history right next to it.</p>
 <p>When a colleague needs to replicate the process, they do not need to reconstruct your thinking. They open the project, read the <code>CLAUDE.md</code>, and the rules are already there.</p>
-<p>And when the rules need to change — a new data masking requirement, an updated materiality threshold, a new approval step — you update the file, commit the change, and every future session runs under the new rules. The old version remains in git history.</p>
+<p>And when the rules need to change — a new data masking requirement, an updated materiality threshold, a new approval step — you update the file, commit the change, and every future session starts with the new rules. The old version remains in git history.</p>
 <p><img alt="CLAUDE.md as Governance" src="visuals/17b_governance.png" />
 <em>Figure: CLAUDE.md sits at the center of a governed AI accounting workflow — connecting rules, skills, and audit evidence.</em></p>
 <hr />
@@ -2870,15 +2919,16 @@
 <li>A reviewer asks a question you cannot easily answer from the output — add a logging or documentation rule</li>
 <li>Your data structure changes — update Data Locations</li>
 </ul>
-<p>The file gets better every time you use it. That is the same principle as the living documentation loop in Article 17.</p>
+<p>And sometimes you will move a rule <em>out</em> of it: when a rule matters too much to be a request, turn it into a permission setting or a hook, and keep the sentence in <code>CLAUDE.md</code> as the reminder.</p>
+<p>The file gets better every time you use it. That is the same principle as the living documentation loop in <a href="../17-skills-and-agents-for-accountants/">The Power of Skills and Agents</a>.</p>
 <hr />
 <h2 id="final-thought">Final Thought</h2>
 <p>There is a version of AI in accounting where every session is a fresh conversation — no memory, no rules, no constraints. You get an answer. You move on.</p>
 <p>And then there is a version where AI operates inside a project that knows what it is supposed to do, what it is not allowed to do, and how to document what it did.</p>
 <p>That second version is auditable. It is repeatable. It is defensible.</p>
-<p>Your <code>CLAUDE.md</code> is the difference between the two.</p>
+<p>Your <code>CLAUDE.md</code> is where that second version starts. The permissions, hooks, and reviewer around it are what make it hold.</p>
 <hr />
-<p><em>Related: <a href="../17-skills-and-agents-for-accountants/">The Power of Skills and Agents</a> | <a href="../12-audit-ready-ai-workflows/">When to Trust AI to Run Your Accounting Workflows</a> | <a href="../07-ai-governance-for-controllers/">AI Governance for Controllers</a> | <a href="../06-safe-ai-data-workflows/">How to Use AI Without Sending the Wrong Data</a> | <a href="https://github.com/PythonMuse/pythonmuse-workflow-kit">PythonMuse Workflow Kit</a> | <a href="../31-metadata-is-the-label-maker/">Metadata Is the Label Maker Your AI Workflow Needs</a> | <a href="../35-onboard-ai-workflows/">Don't Just Prompt AI. ONBOARD It.</a></em></p>
+<p><em>Related: <a href="../17-skills-and-agents-for-accountants/">The Power of Skills and Agents</a> | <a href="../19-multi-agent-orchestration/">When One Agent Is Not Enough</a> | <a href="../12-audit-ready-ai-workflows/">When to Trust AI to Run Your Accounting Workflows</a> | <a href="../07-ai-governance-for-controllers/">AI Governance for Controllers</a> | <a href="../06-safe-ai-data-workflows/">How to Use AI Without Sending the Wrong Data</a> | <a href="https://github.com/PythonMuse/pythonmuse-workflow-kit">PythonMuse Workflow Kit</a> | <a href="../31-metadata-is-the-label-maker/">Metadata Is the Label Maker Your AI Workflow Needs</a> | <a href="../35-onboard-ai-workflows/">Don't Just Prompt AI. ONBOARD It.</a></em></p>
 <p><em>© 2026 PythonMuse LLC. Content licensed under <a href="../../LICENSE">CC BY-NC-SA 4.0</a>; code licensed under <a href="../../LICENSE-CODE">MIT</a>.</em></p>
 
 

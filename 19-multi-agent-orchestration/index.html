@@ -2187,6 +2187,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#governing-the-team" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Governing the Team
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#what-this-looks-like-in-a-real-project" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2591,6 +2602,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#governing-the-team" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Governing the Team
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#what-this-looks-like-in-a-real-project" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2647,7 +2669,8 @@
 <p><em>From a single AI session to a coordinated team of digital specialists</em></p>
 <hr />
 <p><strong>PythonMuse LLC</strong>
-<em>Published May 2026</em></p>
+<em>Published May 2026</em>
+<em>Updated December 2026</em></p>
 <p><img alt="Multi-Agent Orchestration" src="visuals/19_visual_front.png" /></p>
 <hr />
 <p>Here is a scenario most accountants have experienced.</p>
@@ -2659,7 +2682,7 @@
 <p>Multi-agent orchestration is how we fix it.</p>
 <hr />
 <blockquote>
-<p><strong>A note on tools:</strong> This article uses Claude as our AI model, accessed through GitHub Copilot inside Visual Studio Code. But the framework here -- orchestrators, subagents, handoffs, dependencies, structured outputs -- applies to any AI environment your organization uses. OpenAI users can apply the same patterns using GPT-4o and Assistants; Google Workspace users can apply them through Gemini; Microsoft 365 Copilot users can apply them through agent configuration and handoff logic. If your setup looks different, the underlying logic translates. The examples in this article use Claude and VS Code because that is how I work. Your harness may look different. Your workflow structure will not.</p>
+<p><strong>A note on tools:</strong> Our own examples use Claude through the Claude extension directly in Visual Studio Code. But the framework here -- orchestrators, subagents, handoffs, dependencies, structured outputs -- applies to any AI environment your organization uses. Developers on OpenAI can build the same patterns with OpenAI's Agents SDK, which supports handoffs between specialist agents. Organizations on Gemini Enterprise can build single- and multi-step agents with its no-code Workflow Builder. Microsoft 365 users can connect agents to each other in Microsoft Copilot Studio, through child agents and connected agents. AWS users can build supervisor-and-specialist designs on Amazon Bedrock AgentCore. Product names in this space change quickly, so check your provider's current documentation before you build. Your harness may look different. Your workflow structure will not. PythonMuse teaches a framework, and it applies in any tool.</p>
 </blockquote>
 <hr />
 <h2 id="you-already-know-how-to-orchestrate">You Already Know How to Orchestrate</h2>
@@ -2673,10 +2696,10 @@
 <h2 id="a-quick-glossary-accounting-edition">A Quick Glossary (Accounting Edition)</h2>
 <p>"Multi-agent orchestration" sounds like it belongs in a robotics lab, not a closing package. So let's get the vocabulary straight.</p>
 <p><strong>Agent</strong>
-An AI with a defined role, specific instructions, and a clear scope of work. Think of an agent as a staff accountant you have briefed before they start. They know what they are doing, what they cannot touch, and what "done" looks like for their task.</p>
-<p>If you have already read <a href="../17-skills-and-agents-for-accountants/">The Power of Skills and Agents</a>, you know that in Claude Code, the agent is not a separate app or a setting. It is a file -- your <code>CLAUDE.md</code>. The same principle applies here. Each agent in a multi-agent system has its own instructions file.</p>
+An AI with a defined role, specific instructions, a clear scope of work, and its own set of tool permissions. Think of an agent as a staff accountant you have briefed before they start -- and given a key card that opens only the doors their job needs. They know what they are doing, what they cannot touch, and what "done" looks like for their task.</p>
+<p>If you have already read <a href="../17-skills-and-agents-for-accountants/">The Power of Skills and Agents</a>, you know an agent is more than a file: it is the AI model, plus its instructions, skills, tools, and the environment it runs in. In a multi-agent system, each agent gets its own definition. In Claude Code, these are subagent definitions: short files that give each specialist its role, its instructions, and the list of tools it may use. Your <code>CLAUDE.md</code> stays what it always was -- the shared project brief every agent works from.</p>
 <p><strong>Subagent</strong>
-A specialist agent called by another agent to do a specific sub-task. Like asking your AP specialist to handle invoices while your GL team handles reconciliations. They each stay in their lane.</p>
+A specialist agent called by another agent to do a specific sub-task. Like asking your AP specialist to handle invoices while your GL team handles reconciliations. They each stay in their lane. In Claude Code, each subagent starts with its own fresh working memory and reports a summary back when it is done.</p>
 <p><strong>Orchestrator</strong>
 The agent that coordinates the others. The orchestrator knows the full workflow: what needs to happen, in what order, which agents to call, and when to stop and wait for a human decision.</p>
 <p>Think of the orchestrator as your controller -- the one who sees the whole close binder, delegates the sections, checks dependencies, and flags anything that needs a judgment call.</p>
@@ -2804,8 +2827,19 @@ They are digital coworkers we will increasingly work beside.</p>
 <p>At no point does any agent try to "remember" the entire close. Each agent reads its defined inputs, produces its defined output, and hands off through the file system.</p>
 <p>The orchestrator holds the map. The files hold the memory. The accountant holds the judgment.</p>
 <hr />
+<h2 id="governing-the-team">Governing the Team</h2>
+<p>A team of agents needs the same controls as a team of people -- plus a few that are easy to forget when the team is digital.</p>
+<ul>
+<li><strong>Least privilege.</strong> Each agent gets only the access its role needs. The Variance Agent reads the validated GL and the budget; it has no reason to touch the bank statement, so it should not be able to. In Claude Code, a subagent definition can list exactly which tools that agent may use; keeping it away from particular files or folders takes permission rules or a hook.</li>
+<li><strong>Handoffs through files.</strong> Agents pass work to each other as saved, versioned files, not as memories. A file can be reviewed, tied out, and kept as evidence. A conversation cannot.</li>
+<li><strong>No self-approval.</strong> The orchestrator checks that outputs exist and meet the definition of done. It never approves its own work. Segregation of duties applies to digital coworkers too.</li>
+<li><strong>A human signs off.</strong> Nothing is final until a person reviews it and says so.</li>
+<li><strong>Every action is logged.</strong> Each agent's steps leave a record you can review. A log the AI writes about itself is self-reported, so treat it as evidence to test, not proof. <a href="../32-from-ai-answers-to-audit-trails/">From AI Answers to Audit Trails</a> shows how.</li>
+</ul>
+<p>The same rule from <a href="../17b-your-first-claude-md/">Your First CLAUDE.md</a> applies here. An instruction file can <em>ask</em> for every item on this list. Tool permissions, approval settings, and a human reviewer are what make the list hold.</p>
+<hr />
 <h2 id="what-this-looks-like-in-a-real-project">What This Looks Like in a Real Project</h2>
-<p>You do not need to build this from scratch. The <a href="https://github.com/PythonMuse/pythonmuse-workflow-kit">PythonMuse Workflow Kit</a> includes a <code>multi-agent/</code> demo folder that shows exactly what this structure looks like:</p>
+<p>You do not need to build this from scratch. The <a href="https://github.com/PythonMuse/pythonmuse-workflow-kit">PythonMuse Workflow Kit</a> includes a <code>multi-agent/</code> demo folder that shows what this structure looks like:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>multi-agent/
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>  orchestrator.md             master workflow instructions
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>  agents/
@@ -2816,7 +2850,19 @@ They are digital coworkers we will increasingly work beside.</p>
 <a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    workflow-status.md        shared handoff tracker
 <a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>  outputs/                    where each agent drops its results
 </code></pre></div>
-<p>Clone the kit, open the <code>multi-agent/</code> folder, and read <code>orchestrator.md</code>. That file is the whole workflow, in plain language, ready to adapt to your own close process.</p>
+<p>Clone the kit, open the <code>multi-agent/</code> folder, and read <code>orchestrator.md</code>. That file is the whole workflow, in plain language, ready to adapt to your own close process. (It already includes the line "Never approve your own output -- the human approves the final package.")</p>
+<p>To be clear about what the demo is: these are plain role files, not separate running programs. One AI session reads <code>orchestrator.md</code>, then works through each role file in turn, writing its handoffs to the <code>status/</code> and <code>outputs/</code> folders. That keeps the demo simple and easy to follow. It is one co-pilot playing four roles, in order.</p>
+<p>When you are ready for real separation, the same roles map onto Claude Code's native subagent definitions. Each role file becomes a short file in the project's <code>.claude/agents/</code> folder. The role and rules become its instructions, and a <code>tools</code> line limits what that agent can use. For example (illustrative):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>---
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>name: variance-agent
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>description: Drafts variance commentary from the validated GL and the budget
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>tools: Read, Write
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>---
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>You are the Variance Agent. Read outputs/gl-validated.xlsx and data/budget.xlsx.
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>Draft commentary for variances above threshold and save it to
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>outputs/variance-commentary.md. Flag judgment calls for human review.
+</code></pre></div>
+<p>Each subagent then works in its own fresh context and reports back to the main session, which plays the orchestrator. Same roles, same handoffs -- now with each agent's tools defined by the setup, not just by its instructions.</p>
 <p>For a deeper look at how to set up your first instruction file, see <a href="../17b-your-first-claude-md/">Your First CLAUDE.md</a>.</p>
 <hr />
 <h2 id="as-agents-become-more-autonomous">As Agents Become More Autonomous</h2>
@@ -2828,7 +2874,7 @@ They are digital coworkers we will increasingly work beside.</p>
 <p>The accountants who will be best positioned for that future are not the ones who learned the most prompts. They are the ones who:</p>
 <ul>
 <li>Understand how to design workflows with clear roles and handoffs</li>
-<li>Know how to define what agents are allowed -- and not allowed -- to do</li>
+<li>Know how to define what agents are allowed -- and not allowed -- to do, and how to make those limits hold</li>
 <li>Can review AI outputs with the same critical lens they apply to any junior team member's work</li>
 <li>Can build the governance structure that makes agent use auditable and defensible</li>
 </ul>
