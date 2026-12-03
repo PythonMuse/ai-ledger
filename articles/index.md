@@ -31,7 +31,7 @@ Each article includes the full write-up, sample data, and the code to reproduce 
 | 15 | ["AI Can't Work With Our Excel Files"... or Can It?](15-ai-and-excel-files/README.md) | Excel integration, instruction layer, structured data |
 | 16 | [The PDF Token Trap](16-pdf-token-trap/README.md) | PDF processing, token management, workflow optimization |
 | 17 | [The Power of Skills and Agents: How Accountants Actually Use AI](17-skills-and-agents-for-accountants/README.md) | Skills, agents, AI systems, workflow automation |
-| 17b | [Your First CLAUDE.md: How Accountants Define the Agent](17b-your-first-claude-md/README.md) | CLAUDE.md, agent configuration, accounting AI setup |
+| 17b | [Your First CLAUDE.md: How Accountants Brief the Agent](17b-your-first-claude-md/README.md) | CLAUDE.md, agent brief, instructions vs. enforcement, accounting AI setup |
 | 18 | [AI That Runs Before You Log In](18-ai-runs-before-you-log-in/README.md) | Scheduled AI workflows, automation, daily sales dashboard, unattended processing |
 | 19 | [When One Agent Is Not Enough](19-multi-agent-orchestration/README.md) | Multi-agent orchestration, AI workflow coordination, specialized agents, task delegation |
 | 20 | [Version Control for Accountants in the AI Era](20-version-control-for-accountants/README.md) | Version control series, Git for accountants, AI in finance, series overview |
