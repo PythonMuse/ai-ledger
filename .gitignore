@@ -55,3 +55,6 @@ scripts/
 # Pre-Read PDF package (generated output + build script — internal only)
 preread/
 /generate_preread_pdf.py
+
+# Shareable review copies (generated)
+share/

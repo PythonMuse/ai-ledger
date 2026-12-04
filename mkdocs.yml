@@ -85,6 +85,8 @@ nav:
     - "When AI Leaves the Sandbox: Why Data Lineage Becomes an Accounting Problem": 45-data-lineage-ai/README.md
     - "I Built the Workflow. Now How Does My Team Use It?": 46-team-ready-workflows/README.md
     - "46 Technical Appendix": 46-team-ready-workflows/technical-appendix.md
+    - "Your AI Workflow Is Running. Who Is Watching It?": 47-ai-workflow-monitoring/README.md
+    - "47 Technical Appendix": 47-ai-workflow-monitoring/technical-appendix.md
   - Skills & Automation:
     - Skills and Agents for Accountants: 17-skills-and-agents-for-accountants/README.md
     - Your First CLAUDE.md: 17b-your-first-claude-md/README.md
