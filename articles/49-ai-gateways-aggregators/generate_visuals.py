@@ -323,10 +323,12 @@ GOVERNANCE_ITEMS = ("Privacy · Security · Controls · "
 
 
 def draw_marketplace(ax, top, bottom, highlight="gateways",
-                     tag="Explored in this article"):
+                     tag="Explored in this article", show_desc=False):
     """Draw the three-layer marketplace between `bottom` and `top`.
 
     highlight: card key to spotlight in Golden Yellow (or None).
+    show_desc: draw the one-line descriptor under each title. Off by default;
+    titles alone read more calmly, and the article text carries descriptors.
     tag: short note drawn in the layer strip above the highlighted card.
     Governance is a light panel behind every layer plus a Deep Navy band
     along the bottom, so it reads as applying across the whole ecosystem.
@@ -345,11 +347,11 @@ def draw_marketplace(ax, top, bottom, highlight="gateways",
             fontsize=SMALL, color=WHITE, ha="right", va="center", zorder=6)
 
     layers_bot = bottom + gov_h + 0.012
-    strip_h, lgap = 0.045, 0.008
+    strip_h, lgap = 0.045, 0.03
     n_layers = len(MARKETPLACE)
     card_h = ((top - 0.008 - layers_bot) - n_layers * strip_h
               - (n_layers - 1) * lgap) / n_layers
-    cgap = 0.012
+    cgap = 0.035
     card_w = ((right - left) - 2 * cgap) / 3
 
     y = top - 0.008
@@ -366,13 +368,15 @@ def draw_marketplace(ax, top, bottom, highlight="gateways",
                 GOLDEN_YELLOW if hot else fill, zorder=3)
             col = DEEP_NAVY if hot else txt
             desc_y = card_y + inch(0.25)
-            title_y = (card_y + card_h + desc_y + inch(0.17)) / 2
+            title_y = ((card_y + card_h + desc_y + inch(0.17)) / 2
+                       if show_desc else card_y + card_h / 2)
             ax.text(x + card_w / 2, title_y, title, fontsize=BODY,
                     fontweight="bold", color=col, ha="center", va="center",
                     linespacing=1.05, zorder=6)
-            ax.text(x + card_w / 2, desc_y, desc,
-                    fontsize=SMALL, color=col, ha="center", va="center",
-                    zorder=6)
+            if show_desc:
+                ax.text(x + card_w / 2, desc_y, desc,
+                        fontsize=SMALL, color=col, ha="center", va="center",
+                        zorder=6)
             if hot and tag:
                 ax.text(x + card_w / 2, strip_y + strip_h * 0.6,
                         tag + "  ▼", fontsize=SMALL, fontweight="bold",
@@ -434,10 +438,10 @@ def social_save(fig, name):
 def make_social_square():
     fig, ax = blank_axes((13, 13))
     social_header(fig, "Cheaper Tokens?\nAsk Three Things.",
-                  "In this order. The calculator goes last.")
+                  "In this order. The wallet comes out last.")
     steps = [("1", "Start with why.", MIDNIGHT_TEAL),
              ("2", "Ask where your data goes.", OCEAN_TEAL),
-             ("3", "Then reach for the calculator.", SEA_GREEN)]
+             ("3", "Then reach for your wallet.", SEA_GREEN)]
     top, h, gap = 0.725, 0.150, 0.028
     for i, (num, text, fill) in enumerate(steps):
         y = top - (i + 1) * h - i * gap

@@ -151,6 +151,13 @@ We are also seeing specialized models, AI operating systems, AI-native business 
 
 <p align="center"><img src="./visuals/49_ai_marketplace.png" alt="The Evolving AI Marketplace, in three layers. Application and orchestration: AI operating systems, AI-native ERP, decision intelligence. Access and deployment: enterprise AI, aggregators and gateways (highlighted, explored in this article), local and private hosting. Intelligence: frontier models, general-purpose models, specialized models. A governance band runs beneath every layer: privacy, security, controls, auditability, cost, oversight" width="430"></p>
 
+Reading the layers from the top down:
+
+- **Application and orchestration: how intelligence performs work.** AI operating systems coordinate agents, tools, and workflows; AI-native ERP runs business processes; decision intelligence evaluates options and supports decisions.
+- **Access and deployment: how we obtain intelligence.** Enterprise AI provides direct or managed access; aggregators and gateways, the subject of this article, provide access to many models and route requests among them; local and private hosting runs models in an environment you control.
+- **Intelligence: what capabilities are available.** Frontier models offer leading-edge capability; general-purpose models handle broad everyday tasks; specialized models are tuned for a particular domain or task.
+- **Governance runs across every layer:** privacy, security, internal controls, auditability, cost, and human oversight.
+
 *Conceptual PythonMuse framework, not an industry classification; categories overlap, and one provider may operate in several layers. Start with the business need. Then choose the technology.*
 
 These are not necessarily competing technologies. An AI-native ERP may operate inside a broader orchestration environment, reach several models through a gateway, and use specialized models for narrow accounting tasks. An organization may use frontier models to design its workflows while relying on deterministic code and smaller models to run them.
@@ -163,7 +170,7 @@ For now, the next time someone offers you access to hundreds of AI models at a d
 
 Then ask where your data goes.
 
-And only then reach for the calculator.
+And only then reach for your wallet.
 
 ---
 
