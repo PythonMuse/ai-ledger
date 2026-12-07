@@ -31,6 +31,14 @@ Think about how we staff an accounting department. We would not assign every tas
 
 A multi-model strategy can improve efficiency, reduce dependence on one provider, and respect different confidentiality requirements. But more models do not automatically make a department more effective. If one approved model meets your requirements, there may be no reason to add complexity. And, as I argued in [AI Helped Me Build It. AI Does Not Have to Run It.](../42-ai-helped-me-build-it/README.md), some accounting processes do not need a language model at run time at all. A tested script (a short set of written-down rules, in a programming language such as Python, that a computer follows the same way every time) may be the better employee, and it never asks for a raise.
 
+### A Better Reason: Test Your Own Solved Cases
+
+There is one reason for multi-model access that I find genuinely compelling: benchmarking on our own work. Every finance team has use cases it has already solved and reviewed, where the right answer is known. Last quarter's coded invoices. The reconciliation exceptions we already cleared. The month-end close we already graded.
+
+Keep a small set of those cases (synthetic or anonymized), run them through several models, and compare what matters: accuracy against the known answers, cost per validated task, and time. Public leaderboards tell us which model wins on someone else's exam; this tells us which one passes ours. As [If the Data Can't Leave, Bring the Model In](../41-bring-the-model-in/README.md) argued from the other direction, the best model in a general benchmark is not always the best one for a particular accounting process.
+
+Multi-model access, through a gateway or a cloud platform you already have, turns that comparison into one connection instead of five contracts. And because the cases are repeatable, rerun them whenever a model changes. It is the evidence behind the choice described in [Model Selection Is an Accounting Control](../36-model-selection-is-a-control/README.md), and a quick way to notice when something has quietly changed.
+
 ---
 
 ## How: Meet the New Intermediaries
@@ -62,7 +70,7 @@ Naturally, the accountant in me wants to understand the economics. How can a thi
 - **OpenRouter** bills inference at the provider's list price and charges its fee when you buy credits (5.5% on its Standard plan, 8% on Business), never per request.
 - **Vercel AI Gateway** charges "no markup and no platform fee on tokens." Optional add-ons cost extra, such as team-wide zero data retention ($0.10 per 1,000 requests) or regional hosting (5% of inference cost).
 
-So not every intermediary sells cheaper tokens; some sell convenience or governance. And notice that "no markup" and "total cost" are different line items, which is exactly the kind of footnote we are paid to read.
+So not every intermediary sells cheaper tokens; some sell convenience or governance. And notice that "no markup" and "total cost" are different line items, Reading past the headline to the fine print is something accountants already do for a living.
 
 <p align="center"><img src="./visuals/49_cost_per_task.png" alt="Two cards. Cheaper per token: low token price, frequent retries, many corrections, long review time. More capable model: higher token price, rare retries, few corrections, short review time. Caption: divide the all-in cost by tasks that pass review" width="430"></p>
 
@@ -80,7 +88,7 @@ Connect directly to a model provider, and one identifiable contract governs the 
 
 <p align="center"><img src="./visuals/49_data_flow.png" alt="Two paths. Direct: your company to the model provider. Via gateway: your company to a gateway or aggregator to provider A, B, or C. Caption: ask who processes each request, and where" width="430"></p>
 
-There is a subtler difference too: **choosing a model is not the same as choosing who processes your request.** Many models are offered by several hosting providers, and a gateway may pick among them on price, availability, or your privacy settings. You may know which model did the work without knowing which company handled the data. GitHub's [model hosting page](https://docs.github.com/en/copilot/reference/ai-models/model-hosting) is refreshingly candid about this: Claude models in Copilot are "hosted by Amazon Web Services, Anthropic PBC, and Google Cloud Platform." Same model, three possible processors. Poe's own [privacy center](https://poe.com/pages/privacy-center), for example, explains that chats are shared with the model providers that power its bots, "including OpenAI, Anthropic, Google, and Meta."
+There is a subtler difference too: **choosing a model is not the same as choosing who processes your request.** Many models are offered by several hosting providers, and a gateway may pick among them on price, availability, or your privacy settings. You may know which model did the work without knowing which company handled the data. GitHub's [model hosting page](https://docs.github.com/en/copilot/reference/ai-models/model-hosting) is refreshingly candid about this: Claude models in Copilot are "hosted by Amazon Web Services, Anthropic PBC, and Google Cloud Platform," each under its own data terms, and the page does not say which host handles which request. One model family, three possible processors. Poe's own [privacy center](https://poe.com/pages/privacy-center), for example, explains that chats are shared with the model providers that power its bots, "including OpenAI, Anthropic, Google, and Meta."
 
 For anyone handling payroll, customer contracts, or bank data, that is not a minor technical detail. Find out whether your information is stored, where it is processed, who can access it, whether it can train models, and whether it can be forwarded to another provider without your approval.
 
@@ -88,9 +96,9 @@ Three assurances get advertised, and they are not interchangeable:
 
 - **No training:** your content is not used to train models under the applicable policy.
 - **Zero data retention (ZDR):** request and response content is not kept after processing, subject to the terms and exceptions. OpenRouter's [own explainer](https://openrouter.ai/blog/insights/zero-data-retention/) notes a provider "may decline to train on your data while retaining it temporarily for another reason."
-- **No logs:** rarely promised. Even OpenRouter, which does not store prompt content by default, still keeps request metadata such as model, token counts, and cost. Cloudflare goes the other way by design: its gateway [logs requests by default](https://developers.cloudflare.com/ai-gateway/observability/logging/), which is useful for audit trails, and lets you switch logging off or keep only the metadata. And its routing setting that limits requests to ZDR endpoints can still allow "safety retention" endpoints, which may keep prompts to prevent abuse, unless you choose ZDR-only ([provider routing documentation](https://openrouter.ai/docs/features/provider-routing)).
+- **No logs:** rarely promised. Even OpenRouter, which does not store prompt content by default, still keeps request metadata such as model, token counts, and cost. And its routing setting that limits requests to ZDR endpoints can still allow "safety retention" endpoints, which may keep prompts to prevent abuse, unless you choose ZDR-only ([provider routing documentation](https://openrouter.ai/docs/features/provider-routing)). Cloudflare goes the other way by design: its gateway [logs requests by default](https://developers.cloudflare.com/ai-gateway/observability/logging/), which is useful for audit trails, and lets you switch logging off or keep only the metadata.
 
-Fine print, meet the profession that reads fine print.
+**Terms can also differ model by model, even from the same provider.** Anthropic's [data retention documentation](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention) says its Claude Fable models "require 30-day data retention" for safety monitoring, so an organization that has zero data retention in place cannot use them without changing that arrangement. GitHub's hosting page likewise notes that its zero data retention agreement with Anthropic does not cover the Fable models by default. That is why some organizations approve Opus and decline Fable: same provider, same menu, different terms. A subscription or gateway that offers "every model" may also bring along every model's individual terms. Check them per model, and check them again, because they change.
 
 And remember existing obligations. A customer agreement that permits one approved AI provider does not necessarily permit sharing that customer's data with an additional intermediary. [Your AI Workflow Was Approved. Did Anyone Read the Customer Contract?](../38-ai-workflow-customer-contract/README.md) covers that check. If the answer is that the data cannot travel at all, [If the Data Can't Leave, Bring the Model In](../41-bring-the-model-in/README.md) looks at the other end of the spectrum.
 
@@ -130,6 +138,7 @@ Most of the questions are ones we already ask about outsourced processes, softwa
 | Data flow | Which organizations receive our prompts, documents, and outputs? |
 | Confidentiality | What are the retention, training, access, and data residency terms? |
 | Routing | Can we restrict which models and providers receive our information? |
+| Model-specific terms | Do any models carry different retention, usage, or access terms from the rest? |
 | Change management | Can models be substituted automatically? Can we control that? |
 | Security | What independent security assurance exists, and what does it cover? |
 | Auditability | Can we see which model and provider processed each request? |
@@ -190,7 +199,7 @@ Every product, price, and policy in this article was checked against the vendor'
 - Google Cloud: [Gemini Enterprise Agent Platform overview](https://docs.cloud.google.com/gemini-enterprise-agent-platform/overview) (Model Garden) and [Manage Gemini Enterprise web app features](https://docs.cloud.google.com/gemini/enterprise/docs/manage-web-app-features) (model selection)
 - Microsoft: [What is Microsoft Foundry?](https://learn.microsoft.com/en-us/azure/foundry/what-is-foundry), [Model router in Microsoft Foundry](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-router), and [Select a primary AI model for your agent](https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-select-agent-model) (Copilot Studio)
 - OpenAI: [ChatGPT Enterprise and Edu models and limits](https://help.openai.com/en/articles/11165333-chatgpt-enterprise-and-edu-models-and-limits)
-- Anthropic: [Claude Code with other LLM gateways](https://code.claude.com/docs/en/llm-gateway) and [Run Claude Code through a gateway](https://code.claude.com/docs/en/gateways)
+- Anthropic: [API and data retention](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention), [Claude Fable 5.2 and Claude Mythos 5.2](https://www.anthropic.com/claude-fable-and-mythos-5-2), [Claude Code with other LLM gateways](https://code.claude.com/docs/en/llm-gateway) and [Run Claude Code through a gateway](https://code.claude.com/docs/en/gateways)
 
 ---
 

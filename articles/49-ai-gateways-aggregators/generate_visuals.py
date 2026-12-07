@@ -465,6 +465,7 @@ VENDOR_QUESTIONS = [
     ("Data flow", "Who receives our prompts and files?"),
     ("Confidentiality", "Retention, training, access, residency?"),
     ("Routing", "Can we restrict models and providers?"),
+    ("Model terms", "Do some models carry different terms?"),
     ("Change control", "Can models be swapped automatically?"),
     ("Security", "What independent assurance covers it?"),
     ("Auditability", "Can we see which model answered?"),
@@ -476,11 +477,13 @@ VENDOR_QUESTIONS = [
 
 def make_vendor_questions(part):
     fig, ax = blank_axes((13, 13))
-    social_header(fig, "12 Questions for Any\nAI Gateway Vendor",
+    social_header(fig, "13 Questions for Any\nAI Gateway Vendor",
                   f"Part {part} of 2: ask before you buy.")
-    start = (part - 1) * 6
-    items = VENDOR_QUESTIONS[start:start + 6]
-    top, h, gap = 0.735, 0.088, 0.012
+    # 13 questions: 7 on the first card, 6 on the second.
+    start, stop = (0, 7) if part == 1 else (7, len(VENDOR_QUESTIONS))
+    items = VENDOR_QUESTIONS[start:stop]
+    top, gap = 0.735, 0.011
+    h = (0.735 - 0.150 - 6 * gap) / 7      # same row height on both cards
     for i, (area, q) in enumerate(items):
         y = top - (i + 1) * h - i * gap
         fill = LIGHT_TEAL
@@ -494,8 +497,8 @@ def make_vendor_questions(part):
                 color=OCEAN_TEAL, ha="left", va="center", zorder=6)
         ax.text(0.16, y + h * 0.30, q, fontsize=28, color=DEEP_NAVY,
                 ha="left", va="center", zorder=6)
-    note = ("Swipe for questions 7 to 12." if part == 1
-            else "A good vendor answers all twelve.")
+    note = ("Swipe for questions 8 to 13." if part == 1
+            else "A good vendor answers all thirteen.")
     box(ax, (0.05, 0.060), 0.90, 0.075, GOLDEN_YELLOW, rounding=0.015)
     ax.text(0.5, 0.0975, note, fontsize=30, fontweight="bold",
             color=DEEP_NAVY, ha="center", va="center", zorder=6)
