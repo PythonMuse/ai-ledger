@@ -33,11 +33,11 @@ A multi-model strategy can improve efficiency, reduce dependence on one provider
 
 ### A Better Reason: Test Your Own Solved Cases
 
-There is one reason for multi-model access that I find genuinely compelling: benchmarking on our own work. Every finance team has use cases it has already solved and reviewed, where the right answer is known. Last quarter's coded invoices. The reconciliation exceptions we already cleared. The month-end close we already graded.
+There is one reason for multi-model access that I find genuinely compelling: benchmarking on our own work. Every finance team has use cases it has already solved and reviewed, where the right answer is known. Last quarter's coded invoices. The reconciliation exceptions we already cleared and documented. The month-end close we already signed off on.
 
-Keep a small set of those cases (synthetic or anonymized), run them through several models, and compare what matters: accuracy against the known answers, cost per validated task, and time. Public leaderboards tell us which model wins on someone else's exam; this tells us which one passes ours. As [If the Data Can't Leave, Bring the Model In](../41-bring-the-model-in/README.md) argued from the other direction, the best model in a general benchmark is not always the best one for a particular accounting process.
+Keep a small set of those cases (synthetic or anonymized), run them through several models, and compare what matters: accuracy against the known answers, cost per validated task, and time. Public leaderboards tell us which model wins on someone else's exam; this tells us which one passes ours. The best model in a general benchmark is not always the best one for a particular accounting process.
 
-Multi-model access, through a gateway or a cloud platform you already have, turns that comparison into one connection instead of five contracts. And because the cases are repeatable, rerun them whenever a model changes. It is the evidence behind the choice described in [Model Selection Is an Accounting Control](../36-model-selection-is-a-control/README.md), and a quick way to notice when something has quietly changed.
+Multi-model access, through a gateway or a cloud platform you already have, turns that comparison into one connection instead of five contracts. And because the cases are repeatable, rerun them whenever a model changes. It is the evidence behind that model choice, and a quick way to notice when something has quietly changed.
 
 ---
 
@@ -74,7 +74,23 @@ So not every intermediary sells cheaper tokens; some sell convenience or governa
 
 <p align="center"><img src="./visuals/49_cost_per_task.png" alt="Two cards. Cheaper per token: low token price, frequent retries, many corrections, long review time. More capable model: higher token price, rare retries, few corrections, short review time. Caption: divide the all-in cost by tasks that pass review" width="430"></p>
 
-A cheaper model that needs extra attempts, corrections, and rework may cost more than a capable model that gets it right the first time. The metric I would encourage is **cost per validated task**: everything you spend, including review time, divided by the tasks that actually pass review. It is the same thinking as the cost per acceptable decision in [Does This Decision Actually Need a Large Language Model?](../43-does-this-decision-need-an-llm/README.md)
+A cheaper model that needs extra attempts, corrections, and rework may cost more than a capable model that gets it right the first time. The metric I would encourage is **cost per validated task**: add up everything the work costs, including the time people spend checking and fixing it, and divide by the number of tasks that end up correct and accepted.
+
+For example, assume we process 100 invoices. The cheaper model is cheaper right up until someone has to fix its work. The math is below.
+
+> **The math** (illustrative numbers: 100 invoices, every one accepted after review)
+>
+> | | Cheaper model | More capable model |
+> |---|---|---|
+> | Usage cost | $2 | $10 |
+> | Review and correction time | 5 hours | 2 hours |
+> | Review cost at $60 an hour | $300 | $120 |
+> | **Total cost** | **$302** | **$130** |
+> | **Cost per validated invoice** (total ÷ 100) | **$3.02** | **$1.30** |
+>
+> The cheaper model wins on usage cost ($2 vs. $10) and loses on total cost, because review time is where the money goes.
+
+"Correct and accepted" needs a definition agreed in advance, such as "every field matches the source document." Without one, there is nothing to count. It is the same thinking as the cost per acceptable decision in [Does This Decision Actually Need a Large Language Model?](../43-does-this-decision-need-an-llm/README.md)
 
 We would not judge our accounting department by its hourly payroll rate alone. Why judge AI that way?
 
