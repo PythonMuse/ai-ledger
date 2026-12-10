@@ -6,6 +6,7 @@
 
 **By Svetlana Toohey**
 *Published March 2026*
+*Updated December 2026*
 
 I thought learning Python would be the hard part.
 
@@ -19,7 +20,8 @@ Suddenly you find yourself asking IT for approval to install things like:
 
 - Python
 - Visual Studio Code
-- AI assistants such as Copilot, Claude, or GPT-based tools
+- Git
+- An AI co-pilot, such as the Claude extension in VS Code, GitHub Copilot, or ChatGPT
 
 And the first reaction is often something like:
 
@@ -60,6 +62,8 @@ Finance teams often use it to:
 More information:
 https://code.visualstudio.com/
 
+You may notice that VS Code offers a "User Installer" that does not ask for an administrator password. That is a convenience, not a loophole. Whether a tool is allowed on a company laptop is your organization's decision, not the installer's. Ask first, even when you technically don't have to.
+
 If you want beginner-friendly setup guidance, see [Where to Start If You're Ready to Work With AI](../00.5-where-to-start-with-ai/), then use the detailed checklist in the [AI Getting Started Toolkit](../00.5-where-to-start-with-ai/ai-getting-started-toolkit.md).
 
 ### Python
@@ -76,29 +80,37 @@ In finance and accounting, Python can help with tasks such as:
 Official website:
 https://www.python.org/
 
+**How Python installs on Windows today.** Python's own documentation now recommends the **Python install manager** for Windows, available from python.org, the Microsoft Store, or WinGet (Windows' built-in command-line app installer). The traditional installer is being phased out (the documentation says it will stop being released with Python 3.16). An MSI package, the standard Windows format IT teams use to deploy software centrally, remains available for them. If your IT team manages installs, that MSI option is worth mentioning: it fits how they already work. Details: [Using Python on Windows](https://docs.python.org/3/using/windows.html).
+
 For practical installation steps in a finance context, reference [Where to Start If You're Ready to Work With AI](../00.5-where-to-start-with-ai/).
 
 For a deeper dive into Python libraries for accounting and annotated code examples, see the [AI Accounting Framework](https://github.com/PythonMuse/pythonmuse-ai-accounting-framework/tree/main/03-python-without-intimidation).
 
-### AI Assistants
+### An AI Co-pilot
 
-AI assistants can help generate code, explain file structures, and draft documentation.
+An AI co-pilot can help write code, explain file structures, and draft documentation. Common options include:
 
-Many development tools now integrate AI assistants such as:
-
+- the Claude extension in VS Code (and Claude Code, which it runs on)
 - GitHub Copilot
-- Claude-based assistants
-- GPT-based tools
+- ChatGPT and other enterprise chat tools
 
-These assistants can significantly speed up tasks such as:
+These co-pilots can significantly speed up tasks such as:
 
 - writing scripts
 - documenting processes
 - understanding messy datasets
 
-It is important to understand that AI features may involve sending prompts or file context to cloud-based models for processing. For that reason, organizations should define clear internal guardrails for how these tools are used.
+One thing has changed since this article was first published, and it is the first thing IT will ask about. Many co-pilots no longer just *suggest* text. **Agentic** co-pilots can *act*: open files in your project folder, run a script, and edit a file. That is exactly what makes them useful for accounting work, and exactly why IT will want to understand them before saying yes.
 
-If you are evaluating assistant options by interface (browser, VS Code, API), see [Ways to Use Claude: Choosing the Right Interface](../02-ways-to-use-claude/).
+Expect three questions, and have answers ready:
+
+- **Which plan will it run on?** Prompts and file contents are sent to the vendor's cloud model for processing. A business or enterprise plan under your company's agreement is very different from a personal account. Ask how the plan handles data retention and whether your data is used for training.
+- **What can it access?** A co-pilot working in a project folder can read what is in that folder. Keep sensitive files out of it, and start with sample data.
+- **What is it allowed to do?** Tools like Claude Code ask for permission before they edit a file or run a command, and organizations can set policies (managed settings) that individual users cannot override. Keep those permission prompts on while you learn.
+
+That last point matters. Writing "never touch payroll files" in your project instructions *asks* the co-pilot to behave. A permission setting your IT team controls *prevents* it. [Your First CLAUDE.md: How Accountants Brief the Agent](../17b-your-first-claude-md/) explains the difference.
+
+If your organization has standardized on one tool, that is a reasonable starting point, not a dead end. See [When Copilot Is the Only Approved AI Tool](../33-copilot-only-approved-ai-tool/). If you are comparing interfaces (browser, VS Code, API), see [Ways to Use Claude: Choosing the Right Interface](../02-ways-to-use-claude/).
 
 ### Git (Version Control)
 
@@ -130,16 +142,16 @@ For accounting and finance teams, Git matters because:
 Official website:
 https://git-scm.com/
 
-Git is often pre-installed on developer workstations. For corporate environments, IT may route it through GitHub, Azure DevOps, or a similar internal platform — worth confirming before installing.
+Git usually is not pre-installed on a Windows finance laptop. On Windows it comes as Git for Windows, and VS Code's source control panel will point you to the download if it can't find Git. In corporate environments, IT may also route Git through GitHub, Azure DevOps, or a similar internal platform. Worth confirming before installing.
 
 > **Once you have version control, something changes.** You can improve, experiment, and iterate freely — knowing that any version that worked is still one step away. It is not just Ctrl+Z. It is Ctrl+Z that is tracked, named, and retrievable six months later. That confidence changes how you work.
 
 This becomes especially relevant when your scripts are handling sensitive data. See [Don't Trust the Model to Find What You Already Know Is There](../23-schema-driven-sanitization/) for a deeper look at how version-controlled transformation scripts function as audit evidence in an AI data pipeline.
 
-For a deeper understanding of version control and how to build a practical Git workflow for accounting automation, see [Version Control for Accountants](../20-version-control-for-accountants/) *(coming soon)*.
+For a deeper understanding of version control and how to build a practical Git workflow for accounting automation, see the six-part series [Version Control for Accountants in the AI Era](../20-version-control-for-accountants/).
 
-![Industries Using Python and AI Developer Tools](./visuals/03_industry_adoption.png)
-*Figure 1: Python and AI developer tools are not experimental. They are widely used across engineering, data science, finance, and academia — and trusted by organizations including Google, Netflix, JPMorgan, and NASA.*
+![Who Maintains These Tools?](./visuals/03_who_maintains.png)
+*Figure 1: None of these tools is experimental. Each has a known maintainer, which answers the first question IT will ask. Being well known still does not make a tool pre-approved.*
 
 ---
 
@@ -180,13 +192,14 @@ Examples include:
 - documenting file structures
 - building small automation scripts
 - experimenting with non-sensitive datasets
+- keeping the co-pilot's permission prompts on, so it asks before it edits a file or runs a command
 
 This allows teams to learn how the tools work before using them on real financial information.
 
 Starting small also helps build trust with IT teams and leadership.
 
-![AI Tools in Finance - Safe Architecture](./visuals/03_safe_architecture.png)
-*Figure 3: A simple local-first architecture that helps teams keep financial data inside organizational boundaries.*
+![A Safe Starting Architecture](./visuals/03_safe_architecture.png)
+*Figure 3: A simple local-first architecture. Data sources, scripts, and outputs stay inside the organization. When you use a cloud co-pilot, the prompt leaves, and it should go only to the AI plan your company has approved.*
 
 ---
 
@@ -203,12 +216,13 @@ I'm exploring ways to automate several finance workflows (such as reconciliation
 - Visual Studio Code
 - Python
 - Git (version control for scripts and automation files)
+- An AI co-pilot for VS Code, under our company's approved plan (or the tool you recommend)
 
 These are widely used tools for data analysis and automation.
 
-The initial goal is to experiment with small workflow improvements using sample or non-sensitive datasets.
+The initial goal is to experiment with small workflow improvements using sample or non-sensitive datasets. I plan to keep the AI co-pilot's permission prompts on, so it asks before editing files or running commands, and to follow any settings or policies you want applied.
 
-If helpful, I'd be happy to walk through the intended use cases and answer any questions.
+If helpful, I'd be happy to walk through the intended use cases, review the vendor's data-handling terms together, and answer any questions.
 
 Thank you for your help.
 
@@ -244,23 +258,13 @@ That's when real progress starts to happen.
 
 ---
 
-## What Comes Next on PythonMuse
+## Where to Go Next
 
-Getting the tools installed is only the first step.
+Getting the tools installed is only the first step. Three topics usually come up right after that, and each has its own article:
 
-In the next PythonMuse articles, we will explore two topics that often come up right after that:
-
-### Using AI responsibly in accounting
-
-Understanding when AI tools process information locally and when cloud models are involved, and how to avoid sending sensitive financial data where it doesn't belong.
-
-### Making AI workflows audit-friendly
-
-Designing automation that is documented, reviewable, and easier to support during internal review or audit.
-
-### Tracking script changes with version control
-
-Once your automation scripts start doing real work, you need a way to prove what ran, when, and what changed since the last review. A coming article will walk through Git and version control basics specifically for accounting and finance professionals.
+- **Using AI responsibly in accounting.** When information stays local, when cloud models are involved, and how to keep sensitive financial data where it belongs: [AI in Accounting Is Not the Wild West Anymore](../04-ai-governance-in-accounting/) and [Safe AI Data Workflows](../06-safe-ai-data-workflows/).
+- **Making AI workflows audit-friendly.** Designing automation that is documented, reviewable, and easier to support during internal review or audit: [When to Trust AI to Run Your Accounting Workflows](../12-audit-ready-ai-workflows/).
+- **Tracking script changes with version control.** Proving what ran, when, and what changed since the last review: [Version Control for Accountants in the AI Era](../20-version-control-for-accountants/).
 
 My goal with PythonMuse is not just to encourage adoption of new tools, but to help finance teams adopt them responsibly, one step at a time.
 
@@ -268,6 +272,6 @@ If you want to go from setup to execution, [Your AI Co-Pilot for Accounting](../
 
 ---
 
-*Related: [AI in Accounting Is Not the Wild West Anymore](../04-ai-governance-in-accounting/) | [Safe AI Data Workflows](../06-safe-ai-data-workflows/) | [Your AI Co-Pilot for Accounting](../01-ai-copilot-for-accounting/) | [VS Code Extensions for Accountants](../27-vscode-extensions-for-accountants/) | [Python Libraries for Accountants](../28-python-libraries-for-accountants/) | [Version Control for Accountants](../20-version-control-for-accountants/) | [AI Accounting Framework](https://github.com/PythonMuse/pythonmuse-ai-accounting-framework)*
+*Related: [AI in Accounting Is Not the Wild West Anymore](../04-ai-governance-in-accounting/) | [Safe AI Data Workflows](../06-safe-ai-data-workflows/) | [Your AI Co-Pilot for Accounting](../01-ai-copilot-for-accounting/) | [VS Code Extensions for Accountants](../27-vscode-extensions-for-accountants/) | [Python Libraries for Accountants](../28-python-libraries-for-accountants/) | [Version Control for Accountants](../20-version-control-for-accountants/) | [Your First CLAUDE.md](../17b-your-first-claude-md/) | [When Copilot Is the Only Approved AI Tool](../33-copilot-only-approved-ai-tool/) | [AI Accounting Framework](https://github.com/PythonMuse/pythonmuse-ai-accounting-framework)*
 
 *© 2026 PythonMuse LLC. Content licensed under [CC BY-NC-SA 4.0](../../LICENSE); code licensed under [MIT](../../LICENSE-CODE).*
