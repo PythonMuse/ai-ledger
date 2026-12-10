@@ -214,8 +214,8 @@ def draw_year_map(ax, top, bottom):
 MYTHS = [
     ("A bigger model fixes it", "Consequence sets the controls"),
     ("The prompt is the control", "The design enforces the rules"),
-    ("AI built it, so AI runs it", "AI builds. Tested scripts run."),
     ("It works for me", "The team needs a front door"),
+    ("AI built it, so AI runs it", "AI builds. Tested scripts run."),
 ]
 
 
@@ -236,9 +236,10 @@ def draw_unlearned(ax, top, bottom):
         label(ax, 0.045, y + h / 2, myth, (0.03, 0.41, y, y + h),
               color=DEEP_NAVY, style="italic", ha="left")
         arrow(ax, (0.418, y + h / 2), (0.462, y + h / 2))
-        box(ax, 0.47, y, 0.50, h, DEEP_NAVY)
+        biggest = k == len(MYTHS) - 1
+        box(ax, 0.47, y, 0.50, h, GOLDEN_YELLOW if biggest else DEEP_NAVY)
         label(ax, 0.485, y + h / 2, lesson, (0.47, 0.97, y, y + h),
-              color=WHITE, weight="bold", ha="left")
+              color=DEEP_NAVY if biggest else WHITE, weight="bold", ha="left")
 
 
 # ---------------------------------------------------------------------------
@@ -365,7 +366,7 @@ if __name__ == "__main__":
     make_pair(draw_year_map, "year_map", "2026 at a Glance",
               "Six themes that shaped the year")
     make_pair(draw_unlearned, "unlearned", "What We Unlearned",
-              "Four comfortable beliefs we let go of")
+              "Four comfortable beliefs we let go of, and the biggest one last")
     make_pair(draw_productivity_dividend, "productivity_dividend",
               "The Productivity Dividend",
               "Not all of it has to go back into more work")

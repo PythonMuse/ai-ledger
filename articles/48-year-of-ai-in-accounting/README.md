@@ -21,7 +21,7 @@ Spoiler alert: I am ending the year more excited about being an accountant than 
 
 ## When AI Went From Answering to Doing
 
-We entered 2026 exploring the emerging capabilities of AI skills and agents. Suddenly, AI could follow instructions, use tools, execute multi-step workflows, and produce deliverables. It was mind-blowing and, understandably, a little unsettling. It didn't take long for predictions about the extinction of the accounting profession to gain momentum. Apparently, we were all supposed to start looking for new careers. I looked. Most of them also involve spreadsheets.
+We entered 2026 exploring the emerging capabilities of AI skills and agents. Suddenly, AI could follow instructions, use tools, execute multi-step workflows, and produce deliverables. It was mind-blowing and, understandably, a little unsettling. It didn't take long for predictions about the extinction of the accounting profession to gain momentum. Apparently, we were all supposed to start looking for new careers.
 
 But something became increasingly clear as I worked with these tools daily: **the things accountants spend most of their time doing are not necessarily the things that make accountants valuable.**
 
@@ -49,7 +49,7 @@ Understanding why a process exists, how to validate its results, when to challen
 
 ## A Year of Building AI Foundations
 
-Much of our work at PythonMuse in 2026 focused on separating hype from reality and translating technological developments into practical applications for accounting and finance. If you missed a few along the way (it was a busy year, and some of you had a close to run), here is the year at a glance.
+Much of our work at PythonMuse in 2026 focused on separating hype from reality and translating technological developments into practical applications for accounting and finance. If you missed a few along the way (it was a busy year for sure!), here is the year at a glance.
 
 ### 2026 at a Glance
 
@@ -66,7 +66,7 @@ Much of our work at PythonMuse in 2026 focused on separating hype from reality a
 
 Each experiment reinforced a similar lesson: successful AI adoption is not simply about finding a more powerful model or writing a better prompt. It is about understanding the process, designing the right environment, and knowing where human involvement matters.
 
-> **Framework reminder:** Our own examples this year were built with the Claude extension directly in Visual Studio Code, not through GitHub Copilot, because that is the environment we work in. If your organization runs on ChatGPT Enterprise (OpenAI's business edition of ChatGPT, where administrators decide who can use agents and connected tools), Gemini Enterprise (Google's business platform for AI search and agents), Amazon Bedrock (Amazon Web Services' managed service for building AI applications on models from many vendors), or Microsoft Copilot Studio (Microsoft's low-code studio for building agents and workflows), the questions stay the same: what may the AI reach, which instructions govern it, what runs without it, and who checks the result. PythonMuse teaches a framework, not a vendor, and it applies in any tool. Product names and features change quickly, so check your own tool's documentation.
+> **Framework reminder:** We started 2026 in Visual Studio Code with GitHub Copilot, because it let us try different models in one place. As our work grew, we moved to Claude Code in Visual Studio Code, and that is where most of our examples were built. If your organization runs on ChatGPT Enterprise (OpenAI's business edition of ChatGPT, where administrators decide who can use agents and connected tools), Gemini Enterprise (Google's business platform for AI search and agents), Amazon Bedrock (Amazon Web Services' managed service for building AI applications on models from many vendors), or Microsoft Copilot Studio (Microsoft's low-code studio for building agents and workflows), the questions stay the same: what may the AI reach, which instructions govern it, what runs without it, and who checks the result. PythonMuse teaches a framework, not a vendor, and it applies in any tool. Product names and features change quickly, so check your own tool's documentation.
 
 We spent 2026 building that foundation. Now we get to build on it.
 
@@ -80,11 +80,11 @@ A year of experiments also cost us a few comfortable beliefs. Here are four we w
 
 **"The prompt is the control."** A prompt can remind the AI of the rules. It can't enforce them. [When the Invoice Starts Giving Orders](../37-when-the-invoice-gives-orders/README.md) showed that a document can carry instructions of its own, and [Let AI Do the Research. You Set the Boundaries.](../44-ai-research-boundaries/README.md) found the same on the open web. Permissions, approved sources, and a reviewer do the enforcing.
 
-**"If AI built it, AI has to run it."** Most recurring accounting work needs a tested script, not a fresh conversation every month. [AI Helped Me Build It. AI Does Not Have to Run It.](../42-ai-helped-me-build-it/README.md) put it plainly: AI helps build, test, and maintain the workflow; the approved script does the monthly work.
-
 **"If it works for me, it works for the team."** It works for you because you know which folder to open and which quirks to forgive. [I Built the Workflow. Now How Does My Team Use It?](../46-team-ready-workflows/README.md) is about the front door, the roles, and the handoff test that turn a personal tool into a team process.
 
-<p align="center"><img src="./visuals/48_unlearned.png" alt="Four rows pairing what we used to think with what we learned: a bigger model fixes it becomes consequence sets the controls; the prompt is the control becomes the design enforces the rules; AI built it, so AI runs it becomes AI builds, tested scripts run; it works for me becomes the team needs a front door" width="430"></p>
+**"If AI built it, AI has to run it."** This is the biggest one. Most recurring accounting work needs a tested script, not a fresh conversation every month. [AI Helped Me Build It. AI Does Not Have to Run It.](../42-ai-helped-me-build-it/README.md) put it plainly: AI helps build, test, and maintain the workflow; the approved script does the monthly work.
+
+<p align="center"><img src="./visuals/48_unlearned.png" alt="Four rows pairing what we used to think with what we learned: a bigger model fixes it becomes consequence sets the controls; the prompt is the control becomes the design enforces the rules; it works for me becomes the team needs a front door; and, highlighted as the biggest one, AI built it so AI runs it becomes AI builds, tested scripts run" width="430"></p>
 
 ---
 
