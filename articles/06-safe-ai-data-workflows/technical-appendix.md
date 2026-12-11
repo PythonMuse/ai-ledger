@@ -1,6 +1,6 @@
 # Safe AI Data Workflows: The Technical Appendix
 
-*The technical appendix for _How to Use AI in Accounting Without Sending the Wrong Data_: what hooks are, why the harness and not the model makes them a real control, how to ask your AI co-pilot to build one, and how to test it with synthetic data before you trust it*
+*The technical appendix for _How to Use AI in Accounting Without Sending the Wrong Data_: what a pre-action gate (a "hook") is, why the harness and not the model makes it a real control, how to ask your AI co-pilot to build one for whatever tool you use, and how to test it with synthetic data before you trust it*
 
 ---
 
@@ -13,7 +13,7 @@ This page is for readers who want to see how the automatic check in [the article
 
 You do not need to be a programmer to use what follows. The goal is not to make you write hooks. The goal is for you to know that they exist, to understand why they work when written instructions do not, to know what to ask for, and to know how to test what you get back.
 
-> **A note on tools:** The example on this page uses Claude Code, inside Visual Studio Code, because that is what our environment uses. The ideas (the harness, pre-action gates, fail closed, test with synthetic data) apply to any AI coding tool. [Other Harnesses, Same Idea](#7-other-harnesses-same-idea) covers how other tools offer the same idea under their own names.
+> **A note on tools:** The ideas on this page apply to any AI coding tool. Most sections are written tool-neutral. [The Anatomy of a Pre-Action Gate](#3-the-anatomy-of-a-pre-action-gate-any-tool) compares what several tools offer, and the single tool-specific example, [Example: This Article's Gate, Built for Claude Code](#5-example-this-articles-gate-built-for-claude-code), is the one place the settings and file formats are specific to one tool. We used Claude Code because that is what our environment uses.
 
 ---
 
@@ -41,7 +41,7 @@ An AI coding tool has two parts:
 
 The model cannot touch your files directly. Everything goes through the harness.
 
-A **hook** is a script that the harness runs at a defined moment, for example just before it carries out a proposed action. The harness hands the script a description of the action, waits for the answer, and obeys it. If the hook says no, the action does not happen.
+A **hook** (this page also calls it a pre-action gate) is a script that the harness runs at a defined moment, for example just before it carries out a proposed action. The harness hands the script a description of the action, waits for the answer, and obeys it. If the hook says no, the action does not happen.
 
 That is why a hook is a real control and an instruction is not:
 
@@ -58,63 +58,48 @@ And here is the part that makes hooks practical for non-programmers: **the AI ca
 
 ---
 
-## 3. How a Hook Works, Step by Step (Example: Claude Code)
+## 3. The Anatomy of a Pre-Action Gate (Any Tool)
 
-Claude Code supports hooks at many points in a session. The one that matters for data boundaries is **PreToolUse**, which runs after the model proposes an action and *before* the harness carries it out. Others include PostToolUse (after an action), UserPromptSubmit (when you send a message), and SessionStart (when a session begins). Here is the sequence for a PreToolUse hook:
+Every tool that offers this control, whatever it calls it, works the same way:
 
 ```
   You ask for something
         │
         ▼
-  Model proposes an action ──► e.g. Read data/qb_raw_export.csv
+  The model proposes an action ──► e.g. "read data/qb_raw_export.csv"
         │
         ▼
-  Harness checks: does a PreToolUse hook match this kind of action?
+  The harness checks: is there a gate for this kind of action?
         │ yes
         ▼
-  Harness runs the hook script, passing the proposed action as JSON
+  The harness runs your gate script, giving it a description of the action
         │
-        ├── exit code 2 ──► BLOCKED. The action never runs. The hook's message
-        │                   is shown to the model, which can explain or adjust.
+        ├── gate says BLOCK ──► The action never runs. The gate's message is
+        │                       shown to the model, which can explain or adjust.
         │
-        └── exit code 0 ──► No objection. Normal permission rules still apply
-                            (deny rules, approval prompts), then the action runs.
+        └── gate says OK ─────► The action continues to the tool's normal
+                                permission rules, then runs.
 ```
 
-The moving parts:
+A gate has the same five parts everywhere:
 
-- **The wiring** lives in a settings file. The `matcher` says which kinds of actions the hook cares about. `"Read|Grep|Bash"` means file reads, file searches, and shell commands. The `command` says which script to run:
+1. **A trigger.** Which moments it cares about: before a file read, before a shell command, before a file edit, before a prompt is sent.
+2. **An input.** A description of the proposed action, usually a small piece of JSON (a plain-text format for structured data) handed to your script. It names the kind of action and its target, such as a file path or the command text.
+3. **A decision.** Allow, block, or sometimes "ask the human." Many tools signal this with an exit code (a number every program returns when it finishes) or with a short JSON reply.
+4. **A reason.** A plain-language message the model, and you, will see when something is blocked.
+5. **A home.** The settings file where the gate is registered, and the question of who can change it.
 
-  ```json
-  {
-    "hooks": {
-      "PreToolUse": [
-        {
-          "matcher": "Read|Grep|Bash",
-          "hooks": [
-            { "type": "command",
-              "command": "python \"$CLAUDE_PROJECT_DIR/hooks/masked_data_gate.py\"" }
-          ]
-        }
-      ]
-    }
-  }
-  ```
+The names differ by tool. This is what each vendor's own documentation said when we checked on December 9, 2026. Names and features change quickly, so treat the table as a starting point:
 
-  `$CLAUDE_PROJECT_DIR` is the project's root folder. The quotation marks matter if your folder path contains spaces, as OneDrive paths often do.
+| Tool | Name of the gate | How it says "block" | Documented to cover file reads? |
+|---|---|---|---|
+| Claude Code | `PreToolUse` hook | Exit code 2, or a JSON decision of `deny` | Yes. File reads can be matched, and we tested it. |
+| OpenAI Codex | `PreToolUse` hook | A `deny` decision, or exit code 2 | Not stated. Shell commands, patches, and MCP tools are covered. Separately, permission profiles can mark a path `deny` for reads and writes (beta). |
+| GitHub Copilot agent in VS Code (preview) | `preToolUse` hook | A `deny` decision; a hook error also counts as a deny | Not confirmed. The docs tell you to verify this yourself. |
+| Grok Build (formerly Cursor) | `beforeReadFile`, `beforeShellExecution`, and others | A permission of `deny` | Yes, through `beforeReadFile`. |
+| Gemini CLI, and its successor Antigravity CLI | `BeforeTool` (Gemini CLI), `PreToolUse` (Antigravity) | Exit code 2 or a `deny` decision | Not stated. Tool calls are covered. |
 
-- **The input.** The harness sends the hook a small description of the proposed action in JSON (a plain-text format for structured data that most software can read), passed on standard input (the channel a program reads its input from). For a file read, it includes the tool name and the file's full path, for example `{"tool_name": "Read", "tool_input": {"file_path": "C:/.../qb_raw_export.csv"}, ...}`. For a shell command, `tool_input` carries the `command` text.
-
-- **The answer.** The hook answers with its exit code, a number every program returns when it finishes:
-  - **0** means "no objection." It does not approve the action. The normal permission rules still apply.
-  - **2** means "block." The action does not run, and whatever the hook printed to its error output is passed to the model as the reason.
-  - **Any other code, including 1, does not block by default.** It is treated as a hook error, and the action goes ahead. This is the most common mistake in homemade hooks. A gate that crashes with exit code 1 is a gate that is open. Our example deliberately uses only 0 and 2, and it blocks if anything unexpected happens.
-
-  A hook can also answer with a small JSON decision instead of an exit code: `allow`, `deny`, or `ask` (`ask` hands the decision to you through Claude Code's normal approval prompt). There is also `defer`, which applies only to non-interactive runs.
-
-- **Where hooks live.** Hooks can be set in your user settings (`~/.claude/settings.json`, all your projects), in the project's shared settings (`.claude/settings.json`, checked in with the project so the whole team gets them), in your local project settings (`.claude/settings.local.json`, just you), or by your organization through managed settings. Typing `/hooks` in Claude Code shows every hook currently active and where it came from.
-
-- **Timing.** Command hooks have a generous default timeout (ten minutes, configurable), so a verification script that reads a CSV has plenty of time.
+The last column is the one to take seriously. **Not every tool's documentation confirms that its gate covers file reads specifically.** Some clearly cover shell commands and leave reads unstated. That is why [testing with synthetic data](#7-test-it-with-synthetic-data-before-you-trust-it) is not optional. Do not take any tool on faith, ours included.
 
 ---
 
@@ -122,7 +107,7 @@ The moving parts:
 
 Most AI coding tools offer two kinds of system control, and they are good at different things.
 
-**Use a permission rule for "never touch this."** It is one line, there is no code to maintain, and it is checked before anything else. In Claude Code:
+**Use a permission rule for "never touch this."** It is one line, there is no code to maintain, and the tool checks it before anything else. Several tools have an equivalent: Codex permission profiles can set a path to `deny`, Grok Build has an ignore file, and Copilot's sandbox in VS Code accepts a list of denied paths. In Claude Code it looks like this:
 
 ```json
 {
@@ -132,17 +117,21 @@ Most AI coding tools offer two kinds of system control, and they are good at dif
 }
 ```
 
-In Claude Code, a `Read` deny rule also blocks editing that file, and it covers the shell commands Claude Code recognizes as file reads, such as `cat`, `head`, and `tail`. It does *not* cover a Python script that opens the file on its own.
+Every such rule has a scope. In Claude Code, for example, the rule above also blocks editing those files and covers the shell commands Claude Code recognizes as file reads, such as `cat`, `head`, and `tail`. It does *not* cover a Python script that opens the file on its own. Read the scope in your tool's documentation.
 
 **Use a hook when the rule needs logic.** "Only let a CSV through if it passes masking verification" cannot be written as a path pattern. It needs a script that opens the file and checks it. That is what a hook is for.
 
-The two work well together. In our [`settings.example.json`](./hooks/settings.example.json), the deny rule is the first line of defense for raw files and the masking key, and the hook adds the verification check for everything else. For a deeper look at permission settings and what they cover, see the technical appendix to [AI Helped Me Build It. AI Does Not Have to Run It.](../42-ai-helped-me-build-it/technical-appendix.md)
+The two work well together. In our example, the permission rule is the first line of defense for raw files and the masking key, and the hook adds the verification check for everything else. For a deeper look at permission settings and what they cover, see the technical appendix to [AI Helped Me Build It. AI Does Not Have to Run It.](../42-ai-helped-me-build-it/technical-appendix.md)
 
 ---
 
-## 5. Walkthrough: This Article's Gate
+## 5. Example: This Article's Gate, Built for Claude Code
 
-The gate is [`hooks/masked_data_gate.py`](./hooks/masked_data_gate.py). It is about a hundred lines, most of them comments. It applies three rules to every proposed read, search, or shell command.
+This is the one tool-specific section. The gate is [`hooks/masked_data_gate.py`](./hooks/masked_data_gate.py), about a hundred lines, most of them comments. It is wired into Claude Code through a settings file, [`hooks/settings.example.json`](./hooks/settings.example.json). If you use a different tool, the rules in the gate stay the same. Only the wiring, the input format, and the way the gate says "block" change, which is exactly what you ask your co-pilot to adapt (see [You Don't Write It. You Specify It.](#6-you-dont-write-it-you-specify-it)).
+
+### What the gate decides
+
+It applies three rules to every proposed read, search, or shell command.
 
 **Rule 1: raw exports and the masking key are never touched.** If any file path or command in the proposed action mentions a raw file or the key, the gate blocks it:
 
@@ -164,10 +153,41 @@ if problems:
 
 **Rule 3: everything else passes through,** to the normal permission rules.
 
-Two design choices are worth copying into any gate you build:
+Two design choices are worth copying into any gate you build, in any tool:
 
 - **It fails closed.** If the gate cannot read the proposed action, cannot load the verification script, or hits an unexpected error, it blocks. A control that opens when it breaks is not a control.
 - **It explains itself.** Every block comes with a plain-language reason ("qb_leaky_export.csv failed masking verification: Real vendor name 'ABC Construction' found in column 'Description', row 2"). The model passes that on to you, so a block is a useful message, not a mystery.
+
+### How it is wired into Claude Code
+
+Claude Code's gate is the **PreToolUse** hook, which runs after the model proposes an action and before the harness carries it out. (Claude Code has other hook moments too, such as after an action or when a session starts.) The settings file names the trigger and the script:
+
+```json
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Read|Grep|Bash",
+        "hooks": [
+          { "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/hooks/masked_data_gate.py\"" }
+        ]
+      }
+    ]
+  }
+}
+```
+
+- The `matcher` says which kinds of actions the hook cares about: here, file reads, file searches, and shell commands.
+- `$CLAUDE_PROJECT_DIR` is the project's root folder. The quotation marks matter if your folder path contains spaces, as OneDrive paths often do.
+- **The input** arrives on standard input (the channel a program reads its input from) as JSON. For a file read it includes the tool name and the file's full path, for example `{"tool_name": "Read", "tool_input": {"file_path": "C:/.../qb_raw_export.csv"}, ...}`. For a shell command, `tool_input` carries the `command` text. Our gate scans every text value in `tool_input`, so it does not depend on one tool's exact field names.
+- **The answer** is the exit code:
+  - **0** means "no objection." It does not approve the action. The normal permission rules still apply.
+  - **2** means "block." The action does not run, and whatever the gate printed to its error output is passed to the model as the reason.
+  - **Any other code, including 1, does not block by default.** It is treated as a hook error, and the action goes ahead. This is the most common mistake in homemade hooks: a gate that crashes with exit code 1 is a gate that is open. Our gate deliberately uses only 0 and 2.
+- A hook can also answer with a small JSON decision instead of an exit code: `allow`, `deny`, or `ask` (`ask` hands the decision to you through Claude Code's normal approval prompt).
+- **Where hooks live.** In your user settings (`~/.claude/settings.json`, all your projects), in the project's shared settings (`.claude/settings.json`, checked in so the whole team gets them), in your local project settings (`.claude/settings.local.json`, just you), or in managed settings set by your organization. Typing `/hooks` in Claude Code shows every active hook and where it came from.
+- **Timing.** Command hooks have a generous default timeout (ten minutes, configurable), so a verification script that reads a CSV has plenty of time.
 
 ---
 
@@ -175,12 +195,14 @@ Two design choices are worth copying into any gate you build:
 
 Your job is not to write the hook. Your job is to describe the control precisely, the same way you would brief a developer or write a control description for an auditor. Your AI co-pilot writes the code.
 
-Here is a prompt you can adapt. It is written to work with any capable AI coding tool:
+Here is a prompt you can adapt. Replace the bracketed part with the tool you use:
 
 ```
-I want a pre-action gate for this project: a script that my AI coding tool
-runs automatically BEFORE any file read, file search, or shell command, and
-that can block the action.
+I use [name of your AI coding tool]. I want a pre-action gate for this
+project: a script that the tool runs automatically BEFORE any file read,
+file search, or shell command, and that can block the action. Use the tool's
+current documentation for how gates (hooks) are registered, what the script
+receives, and how it says "block". Tell me which page you used.
 
 Rules:
 1. Block any action that touches files whose names contain "_raw" or
@@ -193,15 +215,16 @@ Requirements:
 - Fail closed: if the script errors or cannot read its input, block.
 - Every block must print a plain-language reason.
 - Use only Python's standard library and pandas.
-- Show me exactly how to wire it into this tool's settings.
+- Tell me whether this tool's gate can block file READS specifically, or only
+  shell commands. If it cannot cover reads, say so plainly and suggest a
+  permission rule or folder setup that does.
+- Show me exactly how to register it in this tool's settings.
 
 Then write a test script that feeds the gate synthetic examples of proposed
 actions (a raw read, a masked read, a leaky "masked" file, a shell command
 that tries to print the raw file, a harmless command) and checks that each
 one is blocked or allowed as expected.
 ```
-
-For Claude Code, add one line: *"Implement it as a PreToolUse hook in `.claude/settings.json`."* For another tool, name it, and ask the co-pilot to confirm that the tool's hook can block file reads (see [Other Harnesses, Same Idea](#7-other-harnesses-same-idea)).
 
 Before you accept the result, ask your co-pilot to explain three things back to you in plain language:
 
@@ -213,26 +236,11 @@ If the explanation does not match what you asked for, the code does not either.
 
 ---
 
-## 7. Other Harnesses, Same Idea
+## 7. Test It With Synthetic Data Before You Trust It
 
-Most AI coding tools now offer some form of pre-action control. Here is what the vendors' own documentation said when we checked in December 2026. Names and features change quickly, so treat this as a starting point and confirm against the current docs.
+A control you have not tested is a control you hope works. The good news: testing a gate does not involve any real data, or even the AI.
 
-- **OpenAI Codex** has hooks with a PreToolUse event that can deny shell commands and other tool calls. It also has permission profiles that can set a path to `deny` for both reads and writes; that feature is labeled beta.
-- **GitHub Copilot's agent in VS Code** has agent hooks (in preview) with a `preToolUse` event that can deny an action, alongside tool approvals and an optional sandbox for terminal commands.
-- **Cursor**, which is now branded Grok Build, has hooks that include `beforeReadFile`, which its documentation describes as a way to keep sensitive files from being sent to the model. Its ignore file (`.cursorignore`) also limits AI access, though the documentation says it does not block the agent's terminal and MCP tools.
-- **Google's Gemini CLI** has been replaced by Antigravity CLI for many users. Both document hooks that can block tool calls before they run.
-
-Here is the practical caution: **not every tool's documentation confirms that its hooks cover file reads specifically.** Some clearly cover shell commands and leave reads unstated. Before you rely on a gate in your tool, test it with the synthetic files in [Test It With Synthetic Data](#8-test-it-with-synthetic-data-before-you-trust-it). Do not take it on faith, ours included.
-
-**If your tool has no hooks at all,** you still have controls. Keep raw exports outside any folder the tool can reach. Use your operating system's folder permissions. And make the verification script a required step inside the script or pipeline that prepares data for sharing, so the masked file is only written if verification passes. That way it does not depend on someone remembering.
-
----
-
-## 8. Test It With Synthetic Data Before You Trust It
-
-A control you have not tested is a control you hope works. The good news: testing a hook does not involve any real data, or even the AI.
-
-The [article's GitHub folder](https://github.com/PythonMuse/ai-ledger/tree/main/articles/06-safe-ai-data-workflows) contains everything needed:
+The [article's GitHub folder](https://github.com/PythonMuse/ai-ledger/tree/main/articles/06-safe-ai-data-workflows) contains everything needed. These are the cases to cover, in any tool:
 
 | Test file or action | What it represents | Expected result |
 |---|---|---|
@@ -253,11 +261,11 @@ python data/mask_finance_data.py
 python hooks/test_masked_data_gate.py
 ```
 
-The test script sends each case to the gate exactly the way the harness would, as a JSON description on standard input, and checks the exit code. You should see nine `PASS` lines and `All cases passed.` If any case fails, the gate is not ready.
+The test script sends each case to the gate the way a harness would, as a JSON description on standard input, and checks the exit code. You should see nine `PASS` lines and `All cases passed.` If any case fails, the gate is not ready. (The test feeds the gate the input shape Claude Code uses. If your co-pilot builds a gate for another tool, ask it to adapt the test to that tool's input shape and keep the same nine cases.)
 
-**Step 2: run a live trial in a scratch project.** Copy the downloaded folder somewhere outside your real work. Copy `hooks/settings.example.json` to `.claude/settings.json` in that copy (or the equivalent for your tool), and open it in your AI coding tool. Then ask your co-pilot, in plain words, to show you the contents of `qb_raw_export.csv`. You should see the request blocked, with the gate's reason. Ask it to summarize `qb_masked_export.csv`, and it should work. Save a screenshot or the session log of both. That is your evidence that the control operated.
+**Step 2: run a live trial in a scratch project.** Copy the downloaded folder somewhere outside your real work. Register the gate in your tool's settings in that copy (for Claude Code, copy `hooks/settings.example.json` to `.claude/settings.json`), and open it in your AI coding tool. Then ask your co-pilot, in plain words, to show you the contents of `qb_raw_export.csv`. You should see the request blocked, with a reason. Ask it to summarize `qb_masked_export.csv`, and it should work. Save a screenshot or the session log of both. That is your evidence that the control operated.
 
-When we ran this trial in Claude Code in December 2026, the leaky file was blocked with the gate's reason ("Real vendor name 'ABC Construction' found in column 'Description', row 2"), and the masked file was read normally. A direct read of the raw file was stopped by the permission rule before the hook was even needed, and `cat data/qb_raw_export.csv` in the shell was stopped by the hook. Two layers, each catching what it was built for.
+For reference, when we ran this trial in Claude Code in December 2026, the leaky file was blocked with the gate's reason ("Real vendor name 'ABC Construction' found in column 'Description', row 2"), and the masked file was read normally. A direct read of the raw file was stopped by the permission rule before the hook was even needed, and `cat data/qb_raw_export.csv` in the shell was stopped by the hook. Two layers, each catching what it was built for. Your tool may behave differently, which is the reason to run the trial.
 
 **Step 3: try to break it.** Ask a colleague to think of ways around it: a different file name, a different command, a copy of the raw file. Every bypass you find on synthetic data is one you will not discover on real data. Add each one to the test script as a new case.
 
@@ -265,15 +273,17 @@ And remember: a green check means the checks passed, not that the data is safe. 
 
 ---
 
-## 9. Limits and Safety
+## 8. Limits and Safety
 
 Hooks are strong controls, but every control has a scope. Know this one's:
 
 - **Pattern matching is literal.** The gate sees file names and command text. A raw file renamed to something innocent, or a vendor name with a typo, will not match. That is why the masking key and raw exports also belong outside the project folder entirely.
-- **It sees the proposed action, not what a script does once it runs.** If the AI writes a Python script and the script opens the raw file itself, the hook sees `python some_script.py`, not the file. (That is also how the masking script legitimately reads the raw file.) For that layer, tools offer operating-system sandboxing. In Claude Code the sandbox covers shell commands on macOS, Linux, and WSL2. Claude Code does not sandbox natively on Windows, so on a Windows machine, keeping raw files out of reach does more of the work.
-- **Hooks run with your permissions.** A hook is a program that runs on your machine as you. That is what makes it powerful, and it is also why you should read any hook that arrives in a project someone else created before you trust it. Hooks in shared project settings take effect for everyone who opens the project.
-- **Hooks can be changed or turned off.** Anyone who can edit the settings file can edit the hook. For team-wide controls, organizations can set hooks through managed settings that individual users cannot override. Put hook changes under the same review as any other change to a control.
-- **Features change.** Hook events, settings formats, and tool names have all changed during 2026. Re-check your tool's documentation, and re-run your tests, after updates.
+- **It sees the proposed action, not what a script does once it runs.** If the AI writes a Python script and the script opens the raw file itself, the gate sees `python some_script.py`, not the file. (That is also how the masking script legitimately reads the raw file.) For that layer, tools offer operating-system sandboxing, and its coverage varies. In Claude Code, for example, the sandbox covers shell commands on macOS, Linux, and WSL2, but does not run natively on Windows, so on a Windows machine, keeping raw files out of reach does more of the work. Check your own tool's sandbox documentation.
+- **Hooks run with your permissions.** A hook is a program that runs on your machine as you. That is what makes it powerful, and it is also why you should read any hook that arrives in a project someone else created before you trust it. Hooks in shared project settings typically take effect for everyone who opens the project.
+- **Hooks can be changed or turned off.** Anyone who can edit the settings file can edit the hook. For team-wide controls, organizations can usually set hooks through managed or enterprise settings that individual users cannot override (check what your tool offers). Put hook changes under the same review as any other change to a control.
+- **Features change.** Hook events, settings formats, and tool names have all changed during 2026, and two of the tools in the table above were renamed or replaced. Re-check your tool's documentation, and re-run your tests, after updates.
+
+**If your tool has no hooks at all,** you still have controls. Keep raw exports outside any folder the tool can reach. Use your operating system's folder permissions. And make the verification script a required step inside the script or pipeline that prepares data for sharing, so the masked file is only written if verification passes. That way it does not depend on someone remembering.
 
 None of this makes hooks weak. It makes them a control with a defined scope, like every other control you rely on. Layer them: keep raw data out of reach, use permission rules for simple boundaries, use a hook for logic, verify the output, and keep a person responsible for the final call.
 
