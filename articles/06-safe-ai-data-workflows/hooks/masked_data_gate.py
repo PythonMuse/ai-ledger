@@ -1,7 +1,7 @@
 """
 masked_data_gate.py
 -------------------
-A pre-action gate for an AI coding tool. Example: a Claude Code
+A pre-action gate for an AI harness. Example: a Claude Code
 PreToolUse hook (see settings.example.json in this folder).
 
 The important idea: the AI model never runs this script and cannot skip it.
