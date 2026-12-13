@@ -1,31 +1,33 @@
 """
-Generate Article 09 visuals — How Accountants Learn AI.
+Generate visuals for "How Accountants Learn AI".
 
-Visual 01: Hero / front image
-Visual 02: Training Gap (bar chart)
-Visual 03: Learning Path (Excel vs AI)
-Visual 04: The 13-Skill Framework Grid
+All visuals are built at true 16:9 slide size with scripts/slide_kit.py, so the
+point size in the code is the point size on a projected slide (24pt body text,
+never below 22pt). save_slide() refuses to write a visual that breaks that rule.
 
+Visual 01: Hero -- learn AI the way we learned Excel (four habits).
+Visual 02: The AI Training Gap -- course estimates from research at original
+           publication (March 2026). Point-in-time figures; not updated.
+Visual 03: Excel Had a Ladder. AI Training Has Topics.
+
+Run from anywhere:  python generate_visuals.py
 Saved to articles/09-how-accountants-learn-ai/visuals/
 """
 
-import matplotlib
-matplotlib.use("Agg")
+import os
+import sys
+
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch
-import numpy as np
-import os
 
-# -- Output directory --------------------------------------------------------
-SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-OUT_DIR    = os.path.join(SCRIPT_DIR, "visuals")
-os.makedirs(OUT_DIR, exist_ok=True)
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                "..", "..", "scripts"))
+from slide_kit import (  # noqa: E402
+    FRAME_CONTENT_BOTTOM, FRAME_CONTENT_TOP, SLIDE_H_IN, SLIDE_TARGET_PT,
+    framed_slide, save_slide)
 
-# -- Logo mark ---------------------------------------------------------------
-
-# -- PythonMuse brand colors (SKILL.md standard block) -----------------------
+# -- PythonMuse brand colors (root SKILL.md) ---------------------------------
 DEEP_NAVY     = "#002639"
-MIDNIGHT_TEAL = "#003144"
 BRIGHT_TEAL   = "#3ABFB9"
 GOLDEN_YELLOW = "#FFD75E"
 WARM_GLOW     = "#F5D384"
@@ -33,227 +35,173 @@ OCEAN_TEAL    = "#005F6F"
 SOFT_SAGE     = "#91BE8E"
 SEA_GREEN     = "#2BA19A"
 WHITE         = "#FFFFFF"
-LIGHT_GRAY    = "#F5F5F5"
-ALERT_RED     = "#E05252"
-GRAY_LINE     = "#CCCCCC"
+LIGHT_TEAL    = "#EDF5F5"   # light card bodies
 
-# -- Text contrast helper (SKILL.md mandatory rule 3) -----------------------
-DARK_BG_COLORS = {DEEP_NAVY, MIDNIGHT_TEAL, OCEAN_TEAL, SEA_GREEN}
+plt.rcParams["font.family"] = "sans-serif"
 
-def text_color_for(bg):
-    """Return correct text color per SKILL.md contrast rule."""
-    if bg in DARK_BG_COLORS:
-        return WHITE
-    return DEEP_NAVY
+FOOTER = "PythonMuse LLC  |  www.pythonmuse.com"
+BODY = SLIDE_TARGET_PT          # 24pt
+BOX_PAD = 0.004
 
-# ---------------------------------------------------------------------------
-# Visual 01 -- Hero / Front Image
-# ---------------------------------------------------------------------------
-fig1, ax1 = plt.subplots(figsize=(12, 6))
-fig1.patch.set_facecolor(WHITE)
-ax1.set_facecolor(WHITE)
-ax1.set_xlim(0, 12)
-ax1.set_ylim(0, 6)
-ax1.axis("off")
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+OUT_DIR = os.path.join(SCRIPT_DIR, "visuals")
 
-ax1.text(6, 3.8, "How Accountants Learn AI",
-         ha="center", va="center",
-         fontsize=28, fontweight="bold", color=DEEP_NAVY,
-         linespacing=1.3)
 
-ax1.text(6, 2.6, "From Excel Shortcuts to AI Workflows",
-         ha="center", va="center",
-         fontsize=16, color=OCEAN_TEAL, style="italic")
+def out(name):
+    return os.path.join(OUT_DIR, name)
 
-ax1.text(6, 1.4, "PythonMuse LLC  |  github.com/PythonMuse/ai-ledger",
-         ha="center", va="center",
-         fontsize=12, color=OCEAN_TEAL, alpha=0.7)
 
-ax1.plot([3, 9], [1.9, 1.9], color=BRIGHT_TEAL, linewidth=2)
+def inch(v):
+    """Inches of slide height -> fraction of figure height."""
+    return v / SLIDE_H_IN
 
-fig1.savefig(os.path.join(OUT_DIR, "09_visual_front.png"),
-             dpi=180, bbox_inches="tight", facecolor=fig1.get_facecolor())
-plt.close(fig1)
-print("  Saved 09_visual_front.png")
 
-# ---------------------------------------------------------------------------
-# Visual 02 -- Training Gap Bar Chart
-# ---------------------------------------------------------------------------
-fig2, ax2 = plt.subplots(figsize=(10, 6))
-fig2.patch.set_facecolor(WHITE)
-ax2.set_facecolor(WHITE)
+def box(ax, xy, w, h, fill, zorder=2, rounding=0.012):
+    ax.add_patch(FancyBboxPatch(
+        xy, w, h, boxstyle=f"round,pad={BOX_PAD},rounding_size={rounding}",
+        facecolor=fill, edgecolor="none", linewidth=0, zorder=zorder))
 
-categories = ["Excel Courses", "AI Courses\n(General)", "AI for\nAccounting"]
-values = [4250, 2750, 150]
-colors = [OCEAN_TEAL, SEA_GREEN, GOLDEN_YELLOW]
 
-bars = ax2.bar(categories, values, color=colors, width=0.55, edgecolor="none")
+def arrow(ax, start, end, color=DEEP_NAVY, width=4.5, scale=30, zorder=5):
+    ax.annotate("", xy=end, xytext=start,
+                arrowprops=dict(arrowstyle="-|>", color=color, lw=width,
+                                mutation_scale=scale, shrinkA=0, shrinkB=0),
+                zorder=zorder)
 
-for bar, val in zip(bars, values):
-    label = f"~{val:,}" if val > 200 else f"<{val}"
-    ax2.text(bar.get_x() + bar.get_width() / 2, bar.get_height() + 100,
-             label, ha="center", va="bottom",
-             fontsize=14, fontweight="bold", color=DEEP_NAVY)
 
-ax2.set_ylabel("Estimated Courses Available (U.S., Early 2026)", fontsize=12, color=DEEP_NAVY)
-ax2.set_title("The AI Training Gap for Accountants",
-              fontsize=18, fontweight="bold", color=DEEP_NAVY, pad=15)
-ax2.set_ylim(0, 5500)
-ax2.spines["top"].set_visible(False)
-ax2.spines["right"].set_visible(False)
-ax2.spines["left"].set_color(GRAY_LINE)
-ax2.spines["bottom"].set_color(GRAY_LINE)
-ax2.tick_params(colors=DEEP_NAVY, labelsize=12)
+# ===========================================================================
+# 1. Hero -- four habits, left to right
+# ===========================================================================
+def make_hero():
+    fig, ax = framed_slide("How Accountants Learn AI",
+                           "The same way we learned Excel.", FOOTER)
+    top, bottom = FRAME_CONTENT_TOP, FRAME_CONTENT_BOTTOM
 
-ax2.annotate("AI training exists.\nBut almost none of it\nis built for accounting.",
-             xy=(2, 150), xytext=(2.3, 3200),
-             fontsize=12, color=ALERT_RED, fontweight="bold",
-             arrowprops=dict(arrowstyle="->", color=ALERT_RED, lw=1.5),
-             ha="center")
+    steps = [
+        ("Experiment", OCEAN_TEAL, WHITE),
+        ("Observe", SEA_GREEN, WHITE),
+        ("Build small\nworkflows", BRIGHT_TEAL, DEEP_NAVY),
+        ("Learn from\neach other", GOLDEN_YELLOW, DEEP_NAVY),   # focal point
+    ]
+    left, right = 0.04, 0.96
+    gap = 0.045
+    w = (right - left - gap * (len(steps) - 1)) / len(steps)
+    h = inch(1.9)
+    y = bottom + (top - bottom - h) / 2 + inch(0.35)
+    x = left
+    for i, (label, fill, txt) in enumerate(steps):
+        box(ax, (x, y), w, h, fill)
+        ax.text(x + w / 2, y + h / 2, label, fontsize=28, fontweight="bold",
+                color=txt, ha="center", va="center", linespacing=1.2,
+                zorder=4)
+        if i < len(steps) - 1:
+            arrow(ax, (x + w + 0.006, y + h / 2),
+                  (x + w + gap - 0.006, y + h / 2))
+        x += w + gap
 
-fig2.savefig(os.path.join(OUT_DIR, "09_training_gap.png"),
-             dpi=180, bbox_inches="tight")
-plt.close(fig2)
-print("  Saved 09_training_gap.png")
+    ax.text(0.5, y - inch(0.75),
+            "Not by waiting for the perfect course.",
+            fontsize=BODY, fontstyle="italic", color=OCEAN_TEAL,
+            ha="center", va="center")
+    save_slide(fig, out("09_visual_front.png"))
 
-# ---------------------------------------------------------------------------
-# Visual 03 -- Excel Learning Path vs AI Learning Path
-# ---------------------------------------------------------------------------
-fig3, (ax3a, ax3b) = plt.subplots(1, 2, figsize=(14, 6))
-fig3.patch.set_facecolor(WHITE)
 
-# Excel path (structured)
-ax3a.set_facecolor(WHITE)
-ax3a.set_xlim(0, 10)
-ax3a.set_ylim(0, 10)
-ax3a.axis("off")
-ax3a.set_title("Excel Learning Path", fontsize=14, fontweight="bold",
-               color=DEEP_NAVY, pad=10)
-
-excel_levels = [
-    (5, 8.5, "Expert", "VBA, automation", GOLDEN_YELLOW),
-    (5, 6.8, "Advanced", "Power Query, dashboards", BRIGHT_TEAL),
-    (5, 5.1, "Intermediate", "Lookups, pivot tables", SEA_GREEN),
-    (5, 3.4, "Beginner", "Formulas, basic functions", SOFT_SAGE),
+# ===========================================================================
+# 2. The AI Training Gap -- original March 2026 research, unchanged
+# ===========================================================================
+GAP_ROWS = [
+    # label, bar height (range midpoint), label on bar, fill, text color
+    ("Excel courses", 4250, "~3,500 to 5,000", OCEAN_TEAL, WHITE),
+    ("AI courses (general)", 2750, "~2,000 to 3,500", SEA_GREEN, WHITE),
+    ("AI for accounting", 150, "Less than 150", GOLDEN_YELLOW, DEEP_NAVY),
 ]
 
-for x, y, level, desc, color in excel_levels:
-    tc = text_color_for(color)
-    box = FancyBboxPatch((1.5, y - 0.6), 7, 1.2,
-                         boxstyle="round,pad=0.15",
-                         facecolor=color, edgecolor="none", alpha=0.9)
-    ax3a.add_patch(box)
-    ax3a.text(x, y + 0.15, level, ha="center", va="center",
-              fontsize=13, fontweight="bold", color=tc)
-    ax3a.text(x, y - 0.25, desc, ha="center", va="center",
-              fontsize=12, color=tc, alpha=0.8)
 
-for i in range(len(excel_levels) - 1):
-    y_from = excel_levels[i + 1][1] + 0.6
-    y_to = excel_levels[i][1] - 0.6
-    ax3a.annotate("", xy=(5, y_to), xytext=(5, y_from),
-                  arrowprops=dict(arrowstyle="->", color=OCEAN_TEAL, lw=1.5))
+def make_training_gap():
+    fig, ax = framed_slide("The AI Training Gap for Accountants",
+                           "Estimated U.S. courses, from research in March 2026",
+                           FOOTER)
+    top, bottom = FRAME_CONTENT_TOP, FRAME_CONTENT_BOTTOM
 
-ax3a.text(5, 1.5, "Clear path. Clear expectations.",
-          ha="center", va="center",
-          fontsize=12, color=OCEAN_TEAL, style="italic")
+    label_x = 0.04
+    bar_x0 = 0.37
+    bar_max_w = 0.59
+    vmax = 5000
+    row_h = inch(0.95)
+    gap = inch(0.35)
+    y = top - inch(0.45) - row_h
 
-# AI path (fragmented)
-ax3b.set_facecolor(WHITE)
-ax3b.set_xlim(0, 10)
-ax3b.set_ylim(0, 10)
-ax3b.axis("off")
-ax3b.set_title("AI Learning Path (Today)", fontsize=14, fontweight="bold",
-               color=ALERT_RED, pad=10)
+    for label, value, value_text, fill, txt in GAP_ROWS:
+        ax.text(label_x, y + row_h / 2, label, fontsize=BODY,
+                fontweight="bold", color=DEEP_NAVY, ha="left", va="center")
+        w = bar_max_w * value / vmax
+        box(ax, (bar_x0, y), w, row_h, fill, rounding=0.006)
+        if w > 0.25:
+            ax.text(bar_x0 + w - 0.015, y + row_h / 2, value_text,
+                    fontsize=BODY, fontweight="bold", color=txt,
+                    ha="right", va="center", zorder=4)
+        else:   # bar too short to hold its label: put it beside the bar
+            ax.text(bar_x0 + w + 0.015, y + row_h / 2, value_text,
+                    fontsize=BODY, fontweight="bold", color=DEEP_NAVY,
+                    ha="left", va="center", zorder=4)
+        y -= row_h + gap
 
-ai_items = [
-    (2, 8, '"What is ChatGPT?"'),
-    (7, 7, '"Write better prompts"'),
-    (4, 5.5, '"Build an app"'),
-    (8, 4, '"Use this API"'),
-    (2, 3.5, '"Try this tool"'),
-    (6, 2, '"AI for business"'),
-]
+    ax.text(0.5, bottom + inch(0.3),
+            "A snapshot at original publication, not a current count.",
+            fontsize=22, fontstyle="italic", color=OCEAN_TEAL,
+            ha="center", va="center")
+    save_slide(fig, out("09_training_gap.png"))
 
-for x, y, text in ai_items:
-    box = FancyBboxPatch((x - 2, y - 0.5), 4, 1,
-                         boxstyle="round,pad=0.1",
-                         facecolor=LIGHT_GRAY, edgecolor="none",
-                         alpha=0.9)
-    ax3b.add_patch(box)
-    ax3b.text(x, y, text, ha="center", va="center",
-              fontsize=12, color=DEEP_NAVY, style="italic")
 
-ax3b.text(5, 0.8, "Disconnected from real accounting work.",
-          ha="center", va="center",
-          fontsize=12, color=ALERT_RED, style="italic")
+# ===========================================================================
+# 3. Excel Had a Ladder. AI Training Has Topics.
+# ===========================================================================
+def make_learning_path():
+    fig, ax = framed_slide("Excel Had a Ladder. AI Training Has Topics.",
+                           "Clear progression vs. disconnected content",
+                           FOOTER)
+    top, bottom = FRAME_CONTENT_TOP, FRAME_CONTENT_BOTTOM
 
-fig3.suptitle("The Gap: Structured vs Fragmented Learning",
-              fontsize=18, fontweight="bold", color=DEEP_NAVY, y=1.02)
-fig3.savefig(os.path.join(OUT_DIR, "09_learning_path.png"),
-             dpi=180, bbox_inches="tight", facecolor=fig3.get_facecolor())
-plt.close(fig3)
-print("  Saved 09_learning_path.png")
+    # Left: Excel as a staircase, equal steps rising left to right.
+    ax.text(0.25, top - inch(0.3), "Excel", fontsize=28, fontweight="bold",
+            color=DEEP_NAVY, ha="center", va="center")
+    steps = [
+        ("Beginner", SOFT_SAGE, DEEP_NAVY),
+        ("Intermediate", SEA_GREEN, WHITE),
+        ("Advanced", OCEAN_TEAL, WHITE),
+        ("Expert", DEEP_NAVY, WHITE),
+    ]
+    s_left, s_w, s_shift = 0.03, 0.26, 0.06
+    step_h = inch(0.72)
+    base = bottom + inch(0.25)
+    for i, (label, fill, txt) in enumerate(steps):
+        x = s_left + i * s_shift
+        y = base + i * (step_h + inch(0.12))
+        box(ax, (x, y), s_w, step_h, fill)
+        ax.text(x + s_w / 2, y + step_h / 2, label,
+                fontsize=BODY, fontweight="bold", color=txt,
+                ha="center", va="center", zorder=4)
 
-# ---------------------------------------------------------------------------
-# Visual 04 -- The 13-Skill Framework Grid
-# ---------------------------------------------------------------------------
-fig4, ax4 = plt.subplots(figsize=(14, 8))
-fig4.patch.set_facecolor(WHITE)
-ax4.set_facecolor(WHITE)
-ax4.set_xlim(0, 14)
-ax4.set_ylim(0, 10)
-ax4.axis("off")
+    # Right: AI training as one box of loose, unconnected topics.
+    ax.text(0.75, top - inch(0.3), "AI training today", fontsize=28,
+            fontweight="bold", color=DEEP_NAVY, ha="center", va="center")
+    r_x, r_w = 0.53, 0.44
+    r_top = top - inch(0.75)
+    r_h = r_top - base
+    box(ax, (r_x, base), r_w, r_h, LIGHT_TEAL)
+    topics = ['"What is ChatGPT?"', '"Write better prompts"',
+              '"Build an app"']
+    for i, t in enumerate(topics):
+        ty = base + r_h * (0.78 - i * 0.28)
+        tx = r_x + r_w * (0.38 + 0.12 * (i % 2))
+        ax.text(tx, ty, t, fontsize=BODY, fontstyle="italic",
+                color=DEEP_NAVY, ha="center", va="center", zorder=4)
 
-ax4.text(7, 9.5, "The AI Accounting Framework",
-         ha="center", va="center",
-         fontsize=20, fontweight="bold", color=DEEP_NAVY)
-ax4.text(7, 8.9, "13 Skills for Accountants Learning AI",
-         ha="center", va="center",
-         fontsize=14, color=OCEAN_TEAL, style="italic")
+    save_slide(fig, out("09_learning_path.png"))
 
-skills = [
-    ("01", "Working\nWith AI", OCEAN_TEAL, 1.5, 7),
-    ("02", "Markdown", OCEAN_TEAL, 4.5, 7),
-    ("03", "Python", OCEAN_TEAL, 7.5, 7),
-    ("04", "VS Code", OCEAN_TEAL, 10.5, 7),
-    ("05", "AI\nPermissions", SEA_GREEN, 1.5, 5),
-    ("06", "Hooks as\nControls", SEA_GREEN, 4.5, 5),
-    ("07", "Canary\nConcept", SEA_GREEN, 7.5, 5),
-    ("08", "Project\nHygiene", SEA_GREEN, 10.5, 5),
-    ("09", "Data\nStructure", BRIGHT_TEAL, 1.5, 3),
-    ("10", "Excel\nvs CSV", BRIGHT_TEAL, 4.5, 3),
-    ("11", "Git for\nAccountants", BRIGHT_TEAL, 7.5, 3),
-    ("12", "SQL\nAccess", BRIGHT_TEAL, 10.5, 3),
-    ("13", "Skills, Agents\n& Models", GOLDEN_YELLOW, 6, 1),
-]
 
-for num, label, color, x, y in skills:
-    tc = text_color_for(color)
-    w = 2.5 if num != "13" else 3
-    box = FancyBboxPatch((x - w / 2, y - 0.75), w, 1.5,
-                         boxstyle="round,pad=0.15",
-                         facecolor=color, edgecolor="none")
-    ax4.add_patch(box)
-    ax4.text(x, y + 0.25, num, ha="center", va="center",
-             fontsize=12, fontweight="bold", color=tc)
-    ax4.text(x, y - 0.15, label, ha="center", va="center",
-             fontsize=13, fontweight="bold", color=tc,
-             linespacing=1.1)
-
-# Row labels
-ax4.text(13.5, 7, "Foundations", ha="center", va="center",
-         fontsize=13, fontweight="bold", color=OCEAN_TEAL)
-ax4.text(13.5, 5, "Controls", ha="center", va="center",
-         fontsize=13, fontweight="bold", color=SEA_GREEN)
-ax4.text(13.5, 3, "Practical Skills", ha="center", va="center",
-         fontsize=13, fontweight="bold", color=BRIGHT_TEAL)
-ax4.text(13.5, 1, "Advanced", ha="center", va="center",
-         fontsize=13, fontweight="bold", color=GOLDEN_YELLOW)
-
-fig4.savefig(os.path.join(OUT_DIR, "09_framework_grid.png"),
-             dpi=180, bbox_inches="tight", facecolor=fig4.get_facecolor())
-plt.close(fig4)
-print("  Saved 09_framework_grid.png")
-
-print("\nAll Article 09 visuals generated.")
+if __name__ == "__main__":
+    make_hero()
+    make_training_gap()
+    make_learning_path()
+    print("Article 09 visuals generated.")
