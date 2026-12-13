@@ -6,6 +6,7 @@
 
 **By Svetlana Toohey**
 *Published March 2026*
+*Updated December 2026*
 
 ![How Accountants Learn AI](./visuals/09_visual_front.png)
 
@@ -27,18 +28,18 @@ AI is in that exact same moment right now.
 
 ## The Training Landscape: A Reality Check
 
-Here is the reality in the U.S. market as of early 2026:
+When I first wrote this article, I researched what training was available in the U.S. market. Here is what I found at the time (March 2026):
 
-| Category | Estimated Courses Available |
+| Category | Estimated Courses Available (March 2026) |
 |----------|-----------------------------|
 | Excel courses | ~3,500 -- 5,000 |
 | AI courses (general) | ~2,000 -- 3,500 |
 | AI for accounting | Less than 150 |
 
 ![AI Training Gap for Accountants](./visuals/09_training_gap.png)
-*Figure: AI training exists and is growing fast. But almost none of it is built for how accountants actually work.*
+*Figure: Estimates from my research at original publication (March 2026). AI training exists and is growing fast. But almost none of it was built for how accountants actually work.*
 
-AI training exists. It is growing fast. But it is not designed for how we work in accounting.
+These numbers are a snapshot, and the AI side has kept growing since. Treat them as a point in time, not a current count. The pattern is what matters: AI training is plentiful, but most of it is not designed for how we work in accounting.
 
 There is no structured path like Excel had. No progression tied to real workflows. No focus on auditability, controls, or reproducibility.
 
@@ -60,6 +61,9 @@ AI training today looks more like:
 - "What is ChatGPT?"
 - "Write better prompts"
 - "Build an app"
+
+![Excel Had a Ladder. AI Training Has Topics.](./visuals/09_learning_path.png)
+*Figure: Excel learning grew into a clear progression. Most AI training is still a set of disconnected topics.*
 
 Useful content -- but disconnected from bank reconciliations, variance analysis, audit support, and financial reporting. Disconnected from the real work we do every day.
 
@@ -97,9 +101,9 @@ For a deep dive with practical prompt progression examples -- including bank rec
 
 Markdown gives you structure, repeatability, and clarity. It replaces scattered notes with organized logic.
 
-My opinion: move as much as you can to Markdown. It is the best-documented way to interact with AI. Everything AI tools read and produce is more reliable in Markdown than in any other format.
+My opinion: move as much as you can to Markdown. It is plain text with light structure (headings, lists, tables), which AI tools read easily and produce naturally. Your notes, instructions, and checklists become something both you and the AI can follow the same way every time.
 
-And here is a practical tip -- if you work with many PDFs, one of the first useful skills you should build is converting a specific PDF report to Markdown. That PDF becomes interactive with AI. More importantly, you may not need to convert all of it. Often you only need specific sections, which saves tokens and produces better results.
+And here is a practical tip -- if you work with many PDFs, one of the first useful skills you should build is converting a specific PDF report to Markdown. That PDF becomes interactive with AI. More importantly, you may not need to convert all of it. Often you only need specific sections, which saves tokens and produces better results. [The PDF Token Trap](../16-pdf-token-trap/) walks through exactly this.
 
 For Markdown syntax, accounting-specific templates (workpapers, close checklists), and a cheatsheet: **[Markdown for Accountants](https://github.com/PythonMuse/pythonmuse-ai-accounting-framework/tree/main/02-markdown-for-accountants)**
 
@@ -113,6 +117,8 @@ Python is valuable because it is readable, transparent, and audit-friendly. You 
 
 Compare to Excel -- you do not necessarily need to understand every nested formula, but you are able to follow the logic when you break it into chunks. The same applies to Python. Trust me -- I am not a developer, and I can follow the logic. That is all due to the amazing people who have contributed to open-source libraries that we will discuss further.
 
+If the word "script" itself feels intimidating, start with [What the Heck Is a Script?](../25-what-the-heck-is-a-script/)
+
 For line-by-line annotated scripts, sample accounting data, and a library guide: **[Python Without Intimidation](https://github.com/PythonMuse/pythonmuse-ai-accounting-framework/tree/main/03-python-without-intimidation)**
 
 ---
@@ -121,9 +127,11 @@ For line-by-line annotated scripts, sample accounting data, and a library guide:
 
 Think of VS Code as "Windows Explorer for your AI workflows."
 
-It is where files live, logic runs, and outputs are stored. It is free, maintained by Microsoft, and has become the standard environment for working with AI tools. For accountants, it is not about writing code -- it is about having a single organized workspace for your AI projects.
+It is where files live, logic runs, and outputs are stored. It is free, maintained by Microsoft, and one of the most widely used environments for working with AI co-pilots. For accountants, it is not about writing code -- it is about having a single organized workspace for your AI projects.
 
 For setup guidance, recommended extensions, and a first-15-minutes walkthrough: **[VS Code as Your Workspace](https://github.com/PythonMuse/pythonmuse-ai-accounting-framework/tree/main/04-vscode-as-workspace)**
+
+Before you install anything on a work laptop, read [Getting the Right Tools Installed](../03-getting-the-right-tools-installed/) for how to bring IT along. When you start adding extensions, [Visual Studio Code Extensions for Accountants](../27-vscode-extensions-for-accountants/) covers how to vet them.
 
 > **A note on tools:** VS Code is used here because it's the free, widely adopted standard — but the "one workspace for files and AI" concept applies to any AI coding harness your organization has approved, such as ChatGPT with Codex or Gemini with Antigravity. Pick the one your IT team supports and apply the same thinking.
 
@@ -133,7 +141,11 @@ For setup guidance, recommended extensions, and a first-15-minutes walkthrough: 
 
 AI tools may access files, execute code, and process data. You must understand what is happening and where your data goes.
 
-This is where accountants naturally excel (no pun intended). We already think about data access controls, segregation of duties, and information boundaries. The same framework applies to AI tools. You just need to apply it.
+This matters more now than when this article was first published. Many co-pilots no longer just suggest text. **Agentic** co-pilots can act: open files in your project folder, run a script, and edit a file. Most of them ask permission before they edit a file or run a command, and organizations can set policies that individual users cannot override. Keep those permission prompts on while you learn.
+
+There is also a difference worth knowing early. Writing "never touch payroll files" in your project instructions *asks* the co-pilot to behave. A permission setting your IT team controls *prevents* it. [Your First CLAUDE.md: How Accountants Brief the Agent](../17b-your-first-claude-md/) explains the difference.
+
+This is where accountants naturally excel (no pun intended). We already think about data access controls, segregation of duties, and information boundaries. The same framework applies to AI tools. You just need to apply it. [AI in Accounting Isn't Just About Efficiency -- It's About Control](../13-zero-trust-ai-accounting/) takes this further.
 
 For a local-vs-cloud checklist and an AI permission audit template: **[AI Permissions](https://github.com/PythonMuse/pythonmuse-ai-accounting-framework/tree/main/05-ai-permissions)**
 
@@ -144,6 +156,8 @@ For a local-vs-cloud checklist and an AI permission audit template: **[AI Permis
 Hooks are simple checks that run automatically before or after an AI action. "Do not process unless data is masked." "Warn before modifying raw data." "Log every file change."
 
 This is how you integrate internal controls into AI workflows. The same maker-checker, approval-before-posting discipline you already use for journal entries and payments -- applied to AI.
+
+Hooks are the name Claude Code uses, and the framework's examples are written for it. Other harnesses offer similar controls under different names. The idea to carry over is the same: a check that runs every time, whether or not anyone remembers to ask for it.
 
 For hook examples, a configuration walkthrough, and a design worksheet: **[Hooks as Controls](https://github.com/PythonMuse/pythonmuse-ai-accounting-framework/tree/main/06-hooks-as-controls)**
 
@@ -164,6 +178,8 @@ For setup instructions, test prompts, and troubleshooting guidance: **[Canary Co
 Structure your work: plan.md, status_update.md, backlog.md, organized folders. You manage AI like a team member -- with clear scope, tracked progress, and organized deliverables.
 
 This is what separates a chaotic AI experiment from a reliable AI workflow. Three Markdown files and a folder structure. That is it.
+
+Why it works: an AI tool does not remember your last session. These files are its memory. [Why Claude "Forgets"](../08-why-claude-forgets/) explains the problem and the fix: an instruction file the AI reads at the start of every session.
 
 For complete examples (a realistic bank reconciliation project in three sessions), ready-to-copy templates, and folder scaffolding: **[Project Hygiene](https://github.com/PythonMuse/pythonmuse-ai-accounting-framework/tree/main/08-project-hygiene)**
 
@@ -198,6 +214,8 @@ CSV is simple, fast, and AI-friendly. Excel is complex, formatted, and requires 
 
 Clean CSV = lower cost + better results. Use CSV for processing, Excel for presentation.
 
+Two companion reads: ["AI Can't Work With Our Excel Files"... or Can It?](../15-ai-and-excel-files/) and [AI Didn't Break Your Numbers. Excel Did.](../24-excel-number-trap/), which covers what Excel silently does to account numbers and leading zeros.
+
 For a conversion script, formatting best practices, and sample data: **[Excel vs CSV](https://github.com/PythonMuse/pythonmuse-ai-accounting-framework/tree/main/10-excel-vs-csv)**
 
 ---
@@ -214,7 +232,7 @@ Start with the problem, not the library.
 | openpyxl | Read and write Excel files |
 | sqlalchemy / pyodbc | Database connections |
 
-For detailed descriptions, install instructions, and quick examples: **[Python Libraries](https://github.com/PythonMuse/pythonmuse-ai-accounting-framework/tree/main/03-python-without-intimidation/libraries.md)**
+For detailed descriptions, install instructions, and quick examples: **[Python Libraries](https://github.com/PythonMuse/pythonmuse-ai-accounting-framework/blob/main/03-python-without-intimidation/libraries.md)**. For the full article: [Python Libraries for Accountants: Skills You Teach Your Code](../28-python-libraries-for-accountants/).
 
 ---
 
@@ -230,9 +248,9 @@ Git is not just for developers. It is the most powerful audit trail tool you hav
 | Pull request | Review and approval |
 | Revert | Correcting entry |
 
-This directly supports COSO principles: change tracking, control, and accountability.
+This supports the change-management controls auditors already look for: who changed what, when, why, and who approved it.
 
-For the full analogy, a first-repo walkthrough, and a .gitignore template: **[Git for Accountants](https://github.com/PythonMuse/pythonmuse-ai-accounting-framework/tree/main/11-git-for-accountants)**
+For the full analogy, a first-repo walkthrough, and a .gitignore template: **[Git for Accountants](https://github.com/PythonMuse/pythonmuse-ai-accounting-framework/tree/main/11-git-for-accountants)**. For the six-part series: [Version Control for Accountants in the AI Era](../20-version-control-for-accountants/).
 
 ---
 
@@ -254,9 +272,15 @@ For SQL query patterns, a sample IT request email, and a Python example: **[SQL 
 
 **Agents** are AI interns that follow instructions. Give them clear scope, review their work, and expand their responsibilities as they prove reliable.
 
-**Models** -- choose based on need. Reasoning models for complex analysis. Fast models for summaries and formatting. Secure models for sensitive data. Once that choice sits inside a repeating workflow it stops being a preference and becomes a control -- see [Model Selection Is an Accounting Control](../36-model-selection-is-a-control/README.md).
+**Models** -- choose based on need. Reasoning models for complex analysis. Fast models for summaries and formatting. For sensitive data, what matters is less the model than where it runs: use only models available under your company's approved plan or deployment (see [If the Data Can't Leave, Bring the Model In](../41-bring-the-model-in/)). Once that choice sits inside a repeating workflow it stops being a preference and becomes a control -- see [Model Selection Is an Accounting Control](../36-model-selection-is-a-control/README.md).
 
-For skill templates, a model selection guide, and agent best practices: **[Skills, Agents, and Models](https://github.com/PythonMuse/pythonmuse-ai-accounting-framework/tree/main/13-skills-agents-models)**
+For skill templates, a model selection guide, and agent best practices: **[Skills, Agents, and Models](https://github.com/PythonMuse/pythonmuse-ai-accounting-framework/tree/main/13-skills-agents-models)**. To see them in practice: [The Power of Skills and Agents](../17-skills-and-agents-for-accountants/) and, once one agent is not enough, [Orchestrating AI Workflows in Accounting](../19-multi-agent-orchestration/).
+
+---
+
+### Where the Framework Has Grown
+
+The companion framework did not stop at these topics. Since this article was first published, it has added sections on the AI work harness, validation and evidence, configuration literacy, and routines. Browse the full list in the **[PythonMuse AI Accounting Framework](https://github.com/PythonMuse/pythonmuse-ai-accounting-framework)**.
 
 ---
 
@@ -266,7 +290,7 @@ I will be honest.
 
 I have never enjoyed doing accounting work more than I do right now.
 
-Not because the work changed. But because I can explore ideas faster. I can test workflows. I can build solutions. All the grunt work can be delegated, and all the fun strategic and analytical thinking stays with me.
+Not because the work changed. But because I can explore ideas faster. I can test workflows. I can build solutions. The grunt work can be delegated (and still reviewed), and all the fun strategic and analytical thinking stays with me.
 
 It brought back something we do not talk about enough in this profession: curiosity, creativity, and that "aha" moment we had when we first learned Excel.
 
@@ -308,7 +332,7 @@ AI -- when done right -- makes us system builders.
 
 ---
 
-*Related: [Why Claude "Forgets"](../08-why-claude-forgets/) | [Safe AI Data Workflows](../06-safe-ai-data-workflows/) | [AI Governance for Controllers](../07-ai-governance-for-controllers/) | [Reproducible Accounting](../05-reproducible-accounting/)*
+*Related: [Getting the Right Tools Installed](../03-getting-the-right-tools-installed/) | [Why Claude "Forgets"](../08-why-claude-forgets/) | [Your First CLAUDE.md](../17b-your-first-claude-md/) | [The Power of Skills and Agents](../17-skills-and-agents-for-accountants/) | [Python Libraries for Accountants](../28-python-libraries-for-accountants/) | [Version Control for Accountants in the AI Era](../20-version-control-for-accountants/) | [Safe AI Data Workflows](../06-safe-ai-data-workflows/) | [AI Governance for Controllers](../07-ai-governance-for-controllers/)*
 
 *Companion repository: [PythonMuse AI Accounting Framework](https://github.com/PythonMuse/pythonmuse-ai-accounting-framework)*
 
