@@ -18,7 +18,7 @@
         <link rel="prev" href="../05-reproducible-accounting/">
       
       
-        <link rel="next" href="../10-ai-use-cases-and-structure/">
+        <link rel="next" href="technical-appendix/">
       
       
         
@@ -1683,6 +1683,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#keep-the-raw-file-out-of-reach" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Keep the Raw File Out of Reach
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#safe-safer-and-safest-ai-workflows" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1817,10 +1828,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#step-3-validate-before-sending" class="md-nav__link">
+  <a href="#step-3-verify-before-sharing" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Step 3 -- Validate Before Sending
+        Step 3 -- Verify Before Sharing
       
     </span>
   </a>
@@ -1828,10 +1839,21 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#step-4-ai-processing" class="md-nav__link">
+  <a href="#step-4-make-the-check-automatic-a-hook" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Step 4 -- AI Processing
+        Step 4 -- Make the Check Automatic: a Hook
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-5-ai-processing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 5 -- AI Processing
       
     </span>
   </a>
@@ -1880,6 +1902,34 @@
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="technical-appendix/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    06 Technical Appendix
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -2726,6 +2776,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#keep-the-raw-file-out-of-reach" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Keep the Raw File Out of Reach
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#safe-safer-and-safest-ai-workflows" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2860,10 +2921,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#step-3-validate-before-sending" class="md-nav__link">
+  <a href="#step-3-verify-before-sharing" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Step 3 -- Validate Before Sending
+        Step 3 -- Verify Before Sharing
       
     </span>
   </a>
@@ -2871,10 +2932,21 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#step-4-ai-processing" class="md-nav__link">
+  <a href="#step-4-make-the-check-automatic-a-hook" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Step 4 -- AI Processing
+        Step 4 -- Make the Check Automatic: a Hook
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-5-ai-processing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 5 -- AI Processing
       
     </span>
   </a>
@@ -2943,10 +3015,11 @@
 <p><em>A practical guide to data boundaries, masking, and safe AI workflows for finance teams</em></p>
 <hr />
 <p><strong>By Svetlana Toohey</strong>
-<em>Published March 2026</em></p>
+<em>Published March 2026</em>
+<em>Updated December 2026</em></p>
 <p>In the previous PythonMuse article, we focused on the first barrier to modern finance automation:</p>
 <p>Getting the right tools installed.</p>
-<p>Tools like Python, Visual Studio Code, and AI assistants can dramatically improve how accounting teams analyze data and automate repetitive work. But once those tools are available, the next question quickly follows:</p>
+<p>Tools like Python, Visual Studio Code, and AI co-pilots can dramatically improve how accounting teams analyze data and automate repetitive work. But once those tools are available, the next question quickly follows:</p>
 <p><strong>How do we use AI without accidentally sending sensitive financial data to the wrong place?</strong></p>
 <p>This is where many organizations hesitate. The concern is understandable. Accounting teams work with information that includes:</p>
 <ul>
@@ -2959,11 +3032,9 @@
 <p><strong>Where AI processing happens</strong> and <strong>what data should be shared.</strong></p>
 <hr />
 <h2 id="local-processing-vs-cloud-processing">Local Processing vs Cloud Processing</h2>
-<p>One of the biggest misconceptions about AI tools is that everything runs locally on your computer.</p>
-<p>In reality, there are two different models.</p>
+<p>One of the biggest misconceptions about AI tools is that everything runs locally on your computer. In reality, there are two different models.</p>
 <h3 id="local-processing">Local Processing</h3>
-<p>Some tools run entirely on your machine.</p>
-<p>Examples include:</p>
+<p>Some tools run entirely on your machine. Examples include:</p>
 <ul>
 <li>Python scripts</li>
 <li>local data transformations</li>
@@ -2975,12 +3046,16 @@
 <p><strong>Related read:</strong> Local processing is no longer limited to scripts. An AI model itself can run on hardware your company controls, which changes what confidential work is possible and what you become responsible for. <a href="../41-bring-the-model-in/">If the Data Can't Leave, Bring the Model In</a> explores that for valuation and M&amp;A work.</p>
 </blockquote>
 <h3 id="cloud-processing">Cloud Processing</h3>
-<p>Many AI assistants work differently.</p>
-<p>When you ask an AI model to analyze text, generate code, or interpret a file structure, your request may be sent to cloud-hosted servers where the model runs.</p>
+<p>Many AI co-pilots work differently. When you ask an AI model to analyze text, generate code, or interpret a file structure, your request may be sent to cloud-hosted servers where the model runs.</p>
 <p><img alt="Data Flow: Local vs Cloud Processing" src="visuals/06_data_flow.png" />
 <em>Figure: How data moves between your computer and AI services.</em></p>
-<p>In most enterprise AI services, the data is processed temporarily to generate a response. Some services retain short-term logs for system monitoring, and many enterprise plans specify that customer data is not used to train models.</p>
-<p>Even so, organizations should carefully consider what information they allow to be sent for processing.</p>
+<p>What happens to that data afterward depends on the provider, the plan, and increasingly on the model:</p>
+<ul>
+<li><strong>Consumer and business plans differ.</strong> Personal plans and business plans (team, enterprise, API) usually carry different terms for retention and for training.</li>
+<li><strong>"Not used for training" is not "not kept."</strong> Business plans commonly keep inputs and outputs for a limited period (for example, 30 days) for safety monitoring.</li>
+<li><strong>Zero data retention is usually requested, not default,</strong> and some of the newest models may not be offered under it.</li>
+</ul>
+<p>Anthropic, the company behind Claude, publishes its current terms on its <a href="https://platform.claude.com/docs/en/manage-claude/api-and-data-retention">API and data retention</a> page; other providers publish similar pages. Terms change, so read the current page and your own contract. And even with good terms, the safest data is the data that never leaves.</p>
 <hr />
 <h2 id="a-simple-rule-mask-locally-first">A Simple Rule: Mask Locally First</h2>
 <p>One of the most effective safeguards is simple:</p>
@@ -3000,14 +3075,32 @@
 <li>documenting workflows</li>
 </ul>
 <p>But the underlying confidential data remains protected.</p>
+<p>One honest note on terms: replacing "ABC Construction" with "Vendor_01" and keeping a key that maps it back is <strong>pseudonymization</strong>, not anonymization. The masked file is lower risk, not risk-free. The key is what re-identifies the data, so it stays local, with the same care as the raw file.</p>
+<hr />
+<h2 id="keep-the-raw-file-out-of-reach">Keep the Raw File Out of Reach</h2>
+<p>Masking alone leaves one gap. Many AI co-pilots now work inside a <strong>harness</strong>, a program on your computer such as Claude Code, OpenAI Codex, or GitHub Copilot's agent mode. A harness works directly in your project folder and can usually open any file in it. If the raw export sits next to the masked one, the AI can simply read the original.</p>
+<p>Two practical fixes:</p>
+<ol>
+<li><strong>Keep raw exports outside the project folder</strong> the harness works in. It is the simplest control, and it works with every harness.</li>
+<li><strong>Block raw files in the harness's permission settings.</strong> In Claude Code, our example harness, that is a few lines in the project's <code>.claude/settings.json</code>:</li>
+</ol>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="p">{</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span><span class="nt">"permissions"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="nt">"deny"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"Read(**/*_raw_*)"</span><span class="p">,</span><span class="w"> </span><span class="s2">"Read(**/masking_key.csv)"</span><span class="p">]</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">  </span><span class="p">}</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="p">}</span>
+</code></pre></div>
+<p>That rule is enforced by the harness itself, not by the AI's good intentions.</p>
+<blockquote>
+<p><strong>Go deeper: permission rules vs. hooks.</strong> When a one-line rule is enough, when you need a script, and what each one covers, in <a href="technical-appendix/#4-permission-rule-or-hook">the technical appendix</a>.</p>
+</blockquote>
 <hr />
 <h2 id="safe-safer-and-safest-ai-workflows">Safe, Safer, and Safest AI Workflows</h2>
 <p>Accounting teams do not need to avoid AI entirely. Instead, it helps to think of AI usage as a spectrum.</p>
 <p><img alt="Finance Data Risk Pyramid" src="visuals/06_risk_pyramid.png" />
 <em>Figure: Three tiers of data safety when working with AI tools.</em></p>
 <h3 id="safest-structure-and-metadata-only">Safest: Structure and Metadata Only</h3>
-<p>In many cases, the AI model does not need actual data at all.</p>
-<p>You can share things like:</p>
+<p>In many cases, the AI model does not need actual data at all. You can share things like:</p>
 <ul>
 <li>column names</li>
 <li>file structure</li>
@@ -3015,15 +3108,12 @@
 <li>workflow descriptions</li>
 </ul>
 <p>Example prompt:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>I have a CSV file with columns for Invoice_Number, Vendor_ID,
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>Transaction_Date, and Amount.
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>Please generate Python code to document the file structure
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>and validate required fields.
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>I have a CSV file with columns for Invoice_Number, Vendor_ID, Transaction_Date, and Amount.
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>Please generate Python code to document the file structure and validate required fields.
 </code></pre></div>
 <p>This approach keeps all real financial data internal.</p>
 <h3 id="safer-masked-data">Safer: Masked Data</h3>
-<p>Sometimes the AI needs to see example records to generate better logic.</p>
-<p>In those cases, prepare a masked dataset first.</p>
+<p>Sometimes the AI needs to see example records to generate better logic. In those cases, prepare a masked dataset first.</p>
 <p>Example transformation:</p>
 <table>
 <thead>
@@ -3092,107 +3182,140 @@
 <p>Let's walk through a complete example. We'll show how an accounting team could safely use AI to help analyze a QuickBooks-style report without sending sensitive data to the cloud.</p>
 <h3 id="step-1-sample-accounting-data">Step 1 -- Sample Accounting Data</h3>
 <p>Many accounting systems export reports like this:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Transaction_ID,Date,Vendor,Account,Description,Amount
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>1001,2025-01-01,ABC Construction,Repairs &amp; Maintenance,Roof repair,12450
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>1002,2025-01-03,Staples,Office Supplies,Printer paper,320
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>1003,2025-01-04,Delta Airlines,Travel,Flight to conference,850
-<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>1004,2025-01-05,ADP Payroll,Payroll Expense,Payroll processing,24500
-<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>1005,2025-01-08,Office Depot,Office Supplies,Desk chair,475
-<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>1006,2025-01-10,United Healthcare,Insurance,Monthly premium,8900
-<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>1007,2025-01-12,FedEx,Shipping,Client deliverables,210
-<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>1008,2025-01-15,ComEd,Utilities,Electric bill,1850
-<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>1009,2025-01-18,ABC Construction,Repairs &amp; Maintenance,HVAC service,6200
-<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>1010,2025-01-20,ADP Payroll,Payroll Expense,Payroll processing,24500
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>Transaction_ID,Date,Vendor,Account,Description,Amount
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>1001,2025-01-01,ABC Construction,Repairs &amp; Maintenance,Roof repair,12450
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>1002,2025-01-03,Staples,Office Supplies,Printer paper,320
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>1003,2025-01-04,Delta Airlines,Travel,Flight to conference,850
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>1004,2025-01-05,ADP Payroll,Payroll Expense,Payroll processing,24500
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>1005,2025-01-08,Office Depot,Office Supplies,Desk chair,475
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>1006,2025-01-10,United Healthcare,Insurance,Monthly premium,8900
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>1007,2025-01-12,FedEx,Shipping,Client deliverables,210
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>1008,2025-01-15,ComEd,Utilities,Electric bill,1850
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>1009,2025-01-18,ABC Construction,Repairs &amp; Maintenance,HVAC service,6200
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>1010,2025-01-20,ADP Payroll,Payroll Expense,Payroll processing,24500
 </code></pre></div>
 <p>This file is available at <a href="data/qb_raw_export.csv"><code>data/qb_raw_export.csv</code></a>.</p>
 <p>This file contains sensitive information: vendor names, transaction amounts, and internal accounts. This is not what we want to send to AI.</p>
 <h3 id="step-2-mask-the-data-locally">Step 2 -- Mask the Data Locally</h3>
-<p>Before sharing anything with AI, we run a masking script that replaces sensitive values:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># data/mask_finance_data.py</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">random</span>
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="k">def</span><span class="w"> </span><span class="nf">mask_finance_file</span><span class="p">(</span><span class="n">input_file</span><span class="p">,</span> <span class="n">output_file</span><span class="p">):</span>
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    <span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">input_file</span><span class="p">)</span>
-<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>
-<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>    <span class="n">vendor_map</span> <span class="o">=</span> <span class="p">{</span><span class="n">v</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"Vendor_</span><span class="si">{</span><span class="n">i</span><span class="si">:</span><span class="s2">02d</span><span class="si">}</span><span class="s2">"</span>
-<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>                  <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"Vendor"</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">(),</span> <span class="n">start</span><span class="o">=</span><span class="mi">1</span><span class="p">)}</span>
-<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>    <span class="n">df</span><span class="p">[</span><span class="s2">"Vendor"</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">"Vendor"</span><span class="p">]</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">vendor_map</span><span class="p">)</span>
-<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>
-<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>    <span class="n">df</span><span class="p">[</span><span class="s2">"Amount"</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">"Amount"</span><span class="p">]</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">random</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">10000</span><span class="p">),</span> <span class="mi">2</span><span class="p">))</span>
-<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>
-<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>    <span class="n">df</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">output_file</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Masked file created: </span><span class="si">{</span><span class="n">output_file</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>
-<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
-<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>    <span class="n">mask_finance_file</span><span class="p">(</span><span class="s2">"qb_raw_export.csv"</span><span class="p">,</span> <span class="s2">"qb_masked_export.csv"</span><span class="p">)</span>
+<p>Before sharing anything with AI, we run a masking script on our own machine. Here is the heart of it:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1"># data/mask_finance_data.py (excerpt)</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="c1"># 1. Stable vendor placeholders: the same vendor always gets the same code</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="n">vendor_map</span> <span class="o">=</span> <span class="p">{</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>    <span class="n">vendor</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"Vendor_</span><span class="si">{</span><span class="n">i</span><span class="si">:</span><span class="s2">02d</span><span class="si">}</span><span class="s2">"</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">vendor</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"Vendor"</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">(),</span> <span class="n">start</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="p">}</span>
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="n">df</span><span class="p">[</span><span class="s2">"Vendor"</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">"Vendor"</span><span class="p">]</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">vendor_map</span><span class="p">)</span>
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="c1"># 2. One hidden scale factor for every amount (between 0.50 and 1.50)</span>
+<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="n">factor</span> <span class="o">=</span> <span class="mf">0.5</span> <span class="o">+</span> <span class="n">secrets</span><span class="o">.</span><span class="n">randbelow</span><span class="p">(</span><span class="mi">10_001</span><span class="p">)</span> <span class="o">/</span> <span class="mi">10_000</span>
+<a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="n">df</span><span class="p">[</span><span class="s2">"Amount"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"Amount"</span><span class="p">]</span> <span class="o">*</span> <span class="n">factor</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a>
+<a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a><span class="c1"># 3. Save the masked file to share, and a key that stays local</span>
+<a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a><span class="n">df</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">output_file</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">float_format</span><span class="o">=</span><span class="s2">"</span><span class="si">%.2f</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a><span class="n">key</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">key_file</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>   <span class="c1"># never shared</span>
 </code></pre></div>
-<p>This script is available at <a href="data/mask_finance_data.py"><code>data/mask_finance_data.py</code></a>.</p>
-<p>The masked output looks like this:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>Transaction_ID,Date,Vendor,Account,Description,Amount
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>1001,2025-01-01,Vendor_01,Repairs &amp; Maintenance,Roof repair,5320.45
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>1002,2025-01-03,Vendor_02,Office Supplies,Printer paper,410.20
-<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>1003,2025-01-04,Vendor_03,Travel,Flight to conference,2890.00
-<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>1004,2025-01-05,Vendor_04,Payroll Expense,Payroll processing,7150.30
+<p>The full script is at <a href="data/mask_finance_data.py"><code>data/mask_finance_data.py</code></a>; it uses only pandas and Python's standard library. Two design choices matter:</p>
+<ul>
+<li><strong>Repeat vendors stay recognizable.</strong> ABC Construction appears twice in the raw file, and so does <code>Vendor_01</code> in the masked one, so the AI can still spot recurring payments and duplicates.</li>
+<li><strong>Amounts are scaled, not scrambled.</strong> Every amount is multiplied by the same hidden factor. Payroll is still the largest line and shipping the smallest, so code written against the masked file behaves the same way on the real one. The real amounts, and the factor, never leave your machine.</li>
+</ul>
+<p>The masked output (your amounts will differ, because the factor is drawn fresh on every run):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>Transaction_ID,Date,Vendor,Account,Description,Amount
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>1001,2025-01-01,Vendor_01,Repairs &amp; Maintenance,Roof repair,17982.78
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>1002,2025-01-03,Vendor_02,Office Supplies,Printer paper,462.21
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>1003,2025-01-04,Vendor_03,Travel,Flight to conference,1227.74
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>1004,2025-01-05,Vendor_04,Payroll Expense,Payroll processing,35387.80
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>1005,2025-01-08,Vendor_05,Office Supplies,Desk chair,686.09
 </code></pre></div>
-<p>The structure remains intact, but sensitive data is removed.</p>
-<h3 id="step-3-validate-before-sending">Step 3 -- Validate Before Sending</h3>
-<p>Before sending anything to AI, we enforce a masking verification step:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1"># data/verify_masking.py</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="k">def</span><span class="w"> </span><span class="nf">verify_file_is_masked</span><span class="p">(</span><span class="n">file_path</span><span class="p">):</span>
-<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>    <span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">file_path</span><span class="p">)</span>
-<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>
-<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>    <span class="n">vendor_pattern</span> <span class="o">=</span> <span class="sa">r</span><span class="s2">"^Vendor_\d+$"</span>
-<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>    <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">df</span><span class="p">[</span><span class="s2">"Vendor"</span><span class="p">]:</span>
-<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>        <span class="k">if</span> <span class="ow">not</span> <span class="n">re</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="n">vendor_pattern</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">v</span><span class="p">)):</span>
-<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Unmasked vendor name detected: </span><span class="si">{</span><span class="n">v</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>
-<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"File passed masking validation."</span><span class="p">)</span>
-<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a>
-<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
-<a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a>    <span class="n">verify_file_is_masked</span><span class="p">(</span><span class="s2">"qb_masked_export.csv"</span><span class="p">)</span>
+<p>The script also writes <code>masking_key.csv</code>, which maps placeholders back to real vendors and records the factor. It is treated like the raw export: local only, never shared, and not even committed to this repository.</p>
+<h3 id="step-3-verify-before-sharing">Step 3 -- Verify Before Sharing</h3>
+<p>Masking can go wrong quietly: a missed column, a vendor name hiding in a description, the script run on the wrong file. So before anything is shared, we run a verification script that compares the masked file against the raw one:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c1"># data/verify_masking.py (excerpt)</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="c1"># Every vendor value must be a placeholder</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">masked</span><span class="p">[</span><span class="s2">"Vendor"</span><span class="p">]</span><span class="o">.</span><span class="n">dropna</span><span class="p">():</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>    <span class="k">if</span> <span class="ow">not</span> <span class="n">VENDOR_PATTERN</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="n">value</span><span class="p">):</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>        <span class="n">problems</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Vendor column is not masked: </span><span class="si">{</span><span class="n">value</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="c1"># No real vendor name may appear ANYWHERE: any column, including descriptions</span>
+<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="k">for</span> <span class="n">col</span> <span class="ow">in</span> <span class="n">masked</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
+<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>    <span class="k">for</span> <span class="n">row_num</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">masked</span><span class="p">[</span><span class="n">col</span><span class="p">]</span><span class="o">.</span><span class="n">dropna</span><span class="p">()</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a>        <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">real_names</span><span class="p">:</span>
+<a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a>            <span class="k">if</span> <span class="n">name</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="ow">in</span> <span class="n">value</span><span class="o">.</span><span class="n">lower</span><span class="p">():</span>
+<a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a>                <span class="n">problems</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Real vendor name </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2"> found in column </span><span class="si">{</span><span class="n">col</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a>
+<a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a><span class="c1"># No amount may be identical to the raw amount on the same row</span>
 </code></pre></div>
-<p>This script is available at <a href="data/verify_masking.py"><code>data/verify_masking.py</code></a>.</p>
-<p>If the file contains real vendor names like "ABC Construction" or "Delta Airlines", the script stops the workflow before anything is sent externally.</p>
+<p>The full script is at <a href="data/verify_masking.py"><code>data/verify_masking.py</code></a>; it also confirms no rows or columns were dropped. To see it catch something, try it on <a href="data/qb_leaky_export.csv"><code>data/qb_leaky_export.csv</code></a>, a synthetic "masked" file whose vendor column looks perfect but whose description still reads "ABC Construction roof repair":</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>FAILED masking validation: data/qb_leaky_export.csv
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>  - Real vendor name 'ABC Construction' found in column 'Description', row 2
+</code></pre></div>
+<p>A vendor-column-only check would have missed that, and real exports are full of leaks like it.</p>
+<h3 id="step-4-make-the-check-automatic-a-hook">Step 4 -- Make the Check Automatic: a Hook</h3>
+<p>Step 3 has a catch: a verification script only protects you if someone remembers to run it, every time. That makes it a request, not a control.</p>
+<p>A <strong>hook</strong> closes that gap. It is a small script that the harness itself runs automatically before an action, such as reading a file or running a command, and that can block the action. The key word is <em>itself</em>. The AI model does not run the hook and cannot skip it or be talked out of it. The harness, the program around the model, runs it every time and obeys the answer. It is the difference between a policy manual that says "do not post to a closed period" and an accounting system that refuses the posting.</p>
+<p>Our example, built for Claude Code, is <a href="hooks/masked_data_gate.py"><code>hooks/masked_data_gate.py</code></a>. It runs before every file read, search, or shell command the AI proposes, blocks anything touching a raw export or the masking key, and only lets a CSV through if it passes the Step 3 verification. Wiring it up takes a few lines of settings (<a href="hooks/settings.example.json"><code>hooks/settings.example.json</code></a>):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="nt">"hooks"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">  </span><span class="nt">"PreToolUse"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w">    </span><span class="p">{</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="w">      </span><span class="nt">"matcher"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Read|Grep|Bash"</span><span class="p">,</span>
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="w">      </span><span class="nt">"hooks"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="w">        </span><span class="p">{</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"command"</span><span class="p">,</span>
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="w">          </span><span class="nt">"command"</span><span class="p">:</span><span class="w"> </span><span class="s2">"python \"$CLAUDE_PROJECT_DIR/hooks/masked_data_gate.py\""</span><span class="w"> </span><span class="p">}</span>
+<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="w">      </span><span class="p">]</span>
+<a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a><span class="w">  </span><span class="p">]</span>
+<a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a><span class="p">}</span>
+</code></pre></div>
+<p>Other harnesses offer similar gates under their own names. And you do not need to write one by hand. You need to know to ask your AI co-pilot for one, and then to test it with synthetic data before you trust it. Our test script, <a href="hooks/test_masked_data_gate.py"><code>hooks/test_masked_data_gate.py</code></a>, runs nine synthetic cases against the gate, including several attempts to get around it.</p>
+<blockquote>
+<p><strong>Go deeper: how hooks work, and how to get one built.</strong> Why the harness and not the model makes a hook a real control, a prompt you can adapt for any harness, and how to test the result, in <a href="technical-appendix/#2-who-runs-the-hook-the-harness-not-the-model">the technical appendix</a>.</p>
+</blockquote>
 <p>For more examples of control hooks and data handling patterns, see the <a href="https://github.com/PythonMuse/pythonmuse-ai-accounting-framework/tree/main/06-hooks-as-controls">AI Accounting Framework: Hooks as Controls</a>.</p>
-<h3 id="step-4-ai-processing">Step 4 -- AI Processing</h3>
-<p>Once the file is verified as masked, it can safely be used with AI.</p>
-<p>Example prompt to Claude:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>I have a masked accounting transaction file with the following columns:
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>Transaction_ID, Date, Vendor, Account, Description, Amount.
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>
-<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>Please generate Python code that summarizes total spending by account category.
+<h3 id="step-5-ai-processing">Step 5 -- AI Processing</h3>
+<p>Once the file is verified as masked, it can be used with AI.</p>
+<p>Example prompt to your AI co-pilot:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>I have a masked accounting transaction file with the following columns:
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>Transaction_ID, Date, Vendor, Account, Description, Amount.
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>Please generate Python code that summarizes total spending by account category.
 </code></pre></div>
-<p>The AI can now help with analysis logic, visualization, and documentation -- but it never sees real financial data.</p>
+<p>The AI can now help with analysis logic, visualization, and documentation, without ever seeing the real vendors or the real amounts. You then run the code it wrote on the real data, locally, and review the results yourself.</p>
 <p><img alt="Safe AI Workflow" src="visuals/06_safe_workflow.png" />
 <em>Figure: Complete workflow from raw data to AI-assisted output.</em></p>
 <hr />
 <h2 id="boundaries-and-preprocessing">Boundaries and Preprocessing</h2>
 <p>In practice, many organizations implement a simple workflow:</p>
 <ol>
-<li>Export financial data from the accounting system</li>
-<li>Run local preprocessing (masking and anonymization)</li>
-<li>Use AI assistance for code generation and documentation</li>
-<li>Apply automation scripts internally to the real data</li>
+<li>Export financial data from the accounting system, to a folder the harness cannot reach</li>
+<li>Mask it locally, and keep the masking key local</li>
+<li>Verify the masked file against the raw one</li>
+<li>Let a hook or permission setting enforce the boundary, so it does not depend on memory</li>
+<li>Use AI assistance for code generation and documentation, on the masked file only</li>
+<li>Apply the resulting scripts internally to the real data, and review the output</li>
 </ol>
 <p>This approach allows finance teams to benefit from AI while maintaining strong data governance.</p>
 <p>In fact, similar models are already used when companies share information with consultants, auditors, payroll processors, and shared service centers.</p>
 <p>The key difference is not whether data leaves the organization, but <strong>how that data is governed and protected.</strong></p>
 <hr />
 <h2 id="project-structure">Project Structure</h2>
-<p>The complete demo is organized in this article's folder:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>articles/06-safe-ai-data-workflows/
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>├── README.md                    ← this article
-<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>├── visuals/                     ← diagrams and infographics
-<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>├── data/
-<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>│   ├── qb_raw_export.csv        ← sample QuickBooks-style export
-<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>│   ├── qb_masked_export.csv     ← masked version (AI-safe)
-<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>│   ├── mask_finance_data.py     ← masking script
-<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>│   └── verify_masking.py        ← validation hook
-<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>└── generate_visuals.py          ← reproduce all visuals
+<p>The complete demo lives in the <a href="https://github.com/PythonMuse/ai-ledger/tree/main/articles/06-safe-ai-data-workflows">article's GitHub folder</a>. All data is synthetic.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>articles/06-safe-ai-data-workflows/
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>├── README.md                     ← this article
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>├── technical-appendix.md         ← how hooks work, how to prompt for one, how to test it
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>├── visuals/                      ← diagrams and infographics
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>├── data/
+<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>│   ├── qb_raw_export.csv         ← sample QuickBooks-style export (synthetic)
+<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>│   ├── qb_masked_export.csv      ← masked version, safe to share
+<a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a>│   ├── qb_leaky_export.csv       ← a "masked" file that still leaks, for testing
+<a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a>│   ├── mask_finance_data.py      ← masking script (also writes masking_key.csv, local only)
+<a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a>│   └── verify_masking.py         ← verification script
+<a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a>├── hooks/
+<a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a>│   ├── masked_data_gate.py       ← pre-action gate (Claude Code hook example)
+<a id="__codelineno-9-13" name="__codelineno-9-13" href="#__codelineno-9-13"></a>│   ├── settings.example.json     ← permission rule + hook wiring
+<a id="__codelineno-9-14" name="__codelineno-9-14" href="#__codelineno-9-14"></a>│   └── test_masked_data_gate.py  ← synthetic test cases for the gate
+<a id="__codelineno-9-15" name="__codelineno-9-15" href="#__codelineno-9-15"></a>└── generate_visuals.py           ← reproduce all visuals
 </code></pre></div>
 <hr />
 <h2 id="the-goal-is-responsible-adoption">The Goal Is Responsible Adoption</h2>
@@ -3207,7 +3330,7 @@
 <p>Starting with simple guardrails -- such as masking data locally and sharing only what is necessary -- allows finance teams to explore AI safely.</p>
 <p><strong>Responsible AI adoption in finance is not about avoiding the technology. It is about designing workflows where sensitive data stays protected while the tools still help us work smarter.</strong></p>
 <hr />
-<p><em>Related: <a href="../03-getting-the-right-tools-installed/">Getting the Right Tools Installed</a> | <a href="../04-ai-governance-in-accounting/">AI in Accounting Is Not the Wild West Anymore</a> | <a href="../07-ai-governance-for-controllers/">AI Governance for Controllers</a> | <a href="../36-model-selection-is-a-control/">Model Selection Is an Accounting Control</a> | <a href="../37-when-the-invoice-gives-orders/">When the Invoice Starts Giving Orders</a> | <a href="../38-ai-workflow-customer-contract/">Your AI Workflow Was Approved. Did Anyone Read the Customer Contract?</a> | <a href="../41-bring-the-model-in/">If the Data Can't Leave, Bring the Model In</a> | <a href="https://github.com/PythonMuse/pythonmuse-ai-accounting-framework">AI Accounting Framework</a></em></p>
+<p><em>Related: <a href="../03-getting-the-right-tools-installed/">Getting the Right Tools Installed</a> | <a href="../04-ai-governance-in-accounting/">AI in Accounting Is Not the Wild West Anymore</a> | <a href="../07-ai-governance-for-controllers/">AI Governance for Controllers</a> | <a href="../17-skills-and-agents-for-accountants/">The Power of Skills and Agents</a> | <a href="../17b-your-first-claude-md/">Your First CLAUDE.md</a> | <a href="../36-model-selection-is-a-control/">Model Selection Is an Accounting Control</a> | <a href="../37-when-the-invoice-gives-orders/">When the Invoice Starts Giving Orders</a> | <a href="../38-ai-workflow-customer-contract/">Your AI Workflow Was Approved. Did Anyone Read the Customer Contract?</a> | <a href="../41-bring-the-model-in/">If the Data Can't Leave, Bring the Model In</a> | <a href="../42-ai-helped-me-build-it/">AI Helped Me Build It. AI Does Not Have to Run It.</a> | <a href="https://github.com/PythonMuse/pythonmuse-ai-accounting-framework">AI Accounting Framework</a> | <a href="technical-appendix/">Technical Appendix</a></em></p>
 <p><em>© 2026 PythonMuse LLC. Content licensed under <a href="../../LICENSE">CC BY-NC-SA 4.0</a>; code licensed under <a href="../../LICENSE-CODE">MIT</a>.</em></p>
 
 

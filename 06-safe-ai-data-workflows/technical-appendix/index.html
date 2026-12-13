@@ -1,0 +1,3131 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Practical Python, AI, and automation for accounting and finance teams.">
+      
+      
+        <meta name="author" content="Svetlana Toohey">
+      
+      
+        <link rel="canonical" href="https://pythonmuse.com/06-safe-ai-data-workflows/technical-appendix/">
+      
+      
+        <link rel="prev" href="../">
+      
+      
+        <link rel="next" href="../../10-ai-use-cases-and-structure/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>06 Technical Appendix - PythonMuse</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#safe-ai-data-workflows-the-technical-appendix" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="PythonMuse" class="md-header__button md-logo" aria-label="PythonMuse" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            PythonMuse
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              06 Technical Appendix
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/PythonMuse/ai-ledger" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    ai-ledger
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../00-ai-will-not-replace-your-job/" class="md-tabs__link">
+          
+  
+  
+  Getting Started
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../01-ai-copilot-for-accounting/" class="md-tabs__link">
+          
+  
+  
+  Working with AI
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../04-ai-governance-in-accounting/" class="md-tabs__link">
+          
+  
+  
+  Governance & Controls
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../05-reproducible-accounting/" class="md-tabs__link">
+          
+  
+  
+  Workflows & Safety
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../17-skills-and-agents-for-accountants/" class="md-tabs__link">
+          
+  
+  
+  Skills & Automation
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="PythonMuse" class="md-nav__button md-logo" aria-label="PythonMuse" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    PythonMuse
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/PythonMuse/ai-ledger" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    ai-ledger
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting Started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../00-ai-will-not-replace-your-job/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Will Not Replace Your Job
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../00.5-where-to-start-with-ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Where to Start with AI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../21-three-mindsets-of-ai-adoption/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The 3 Mindsets of AI Adoption
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Working with AI
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Working with AI
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-ai-copilot-for-accounting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Your AI Co-Pilot for Accounting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-ways-to-use-claude/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ways to Use Claude
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03-getting-the-right-tools-installed/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting the Right Tools Installed
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../08-why-claude-forgets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Why Claude Forgets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../26-when-your-ai-enters-month-end-close-mode/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    When Your AI Enters Month-End Close Mode
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09-how-accountants-learn-ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How Accountants Learn AI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../14-ai-team-for-accountants/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stop Using One AI Like It Is Excel
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../15-ai-and-excel-files/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI and Excel Files
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../16-pdf-token-trap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The PDF Token Trap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../24-excel-number-trap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The Number Format Trap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Governance & Controls
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Governance & Controls
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04-ai-governance-in-accounting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI in Accounting Is Not the Wild West
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04-ai-governance-in-accounting/technical-appendix/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    04 Technical Appendix
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../07-ai-governance-for-controllers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Governance for Controllers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../12-audit-ready-ai-workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Audit-Ready AI Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../13-zero-trust-ai-accounting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Zero Trust for AI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../36-model-selection-is-a-control/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model Selection Is an Accounting Control
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../37-when-the-invoice-gives-orders/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    When the Invoice Starts Giving Orders
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../38-ai-workflow-customer-contract/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Did Anyone Read the Customer Contract?
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../39-buy-platform-own-accounting-logic/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Buy the Platform. Own the Accounting Logic.
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../40-builder-to-production/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    What Happens If You Win the Lottery?
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../41-bring-the-model-in/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    If the Data Can't Leave, Bring the Model In
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../41-bring-the-model-in/technical-appendix/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    41 Technical Appendix
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../49-ai-gateways-aggregators/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    One Gateway, Many AI Models. But Why?
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../20-version-control-for-accountants/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Version Control for Accountants
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../20a-final-v2-xlsx-disaster/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    20a. The FINAL_v2.xlsx Disaster
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../20b-git-in-accounting-terms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    20b. Git Explained Using Accounting Terms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../20c-finance-repo-structure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    20c. How Finance Teams Should Structure AI Repositories
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../20d-github-vs-shared-drives/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    20d. GitHub vs. The Shared Drive
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../20e-pull-requests-are-controls/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    20e. Pull Requests Are Internal Controls
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../20f-reproducible-financial-reporting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    20f. Reproducible Financial Reporting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows & Safety
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Workflows & Safety
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05-reproducible-accounting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reproducible Accounting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Safe AI Data Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    06 Technical Appendix
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    06 Technical Appendix
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-asked-vs-prevented" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Asked vs. Prevented
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-who-runs-the-hook-the-harness-not-the-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Who Runs the Hook: the Harness, Not the Model
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-the-anatomy-of-a-pre-action-gate-any-harness" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. The Anatomy of a Pre-Action Gate (Any Harness)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-permission-rule-or-hook" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Permission Rule or Hook?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-example-this-articles-gate-built-for-claude-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Example: This Article's Gate, Built for Claude Code
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Example: This Article&#39;s Gate, Built for Claude Code">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-the-gate-decides" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the gate decides
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#how-it-is-wired-into-claude-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How it is wired into Claude Code
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-you-dont-write-it-you-specify-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. You Don't Write It. You Specify It.
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-test-it-with-synthetic-data-before-you-trust-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Test It With Synthetic Data Before You Trust It
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-limits-and-safety" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Limits and Safety
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sources
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../10-ai-use-cases-and-structure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Use Cases and Structure
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11-one-time-to-repeatable-workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    One-Time to Repeatable Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../22-workings-layer-method/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The Workings Layer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../23-schema-driven-sanitization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Schema-Driven Sanitization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../42-ai-helped-me-build-it/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Helped Me Build It. AI Does Not Have to Run It.
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../42-ai-helped-me-build-it/technical-appendix/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    42 Technical Appendix
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../43-does-this-decision-need-an-llm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Does This Decision Actually Need a Large Language Model?
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../44-ai-research-boundaries/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Let AI Do the Research. You Set the Boundaries.
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../44-ai-research-boundaries/technical-appendix/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    44 Technical Appendix
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../45-data-lineage-ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    When AI Leaves the Sandbox: Why Data Lineage Becomes an Accounting Problem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../46-team-ready-workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    I Built the Workflow. Now How Does My Team Use It?
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../46-team-ready-workflows/technical-appendix/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    46 Technical Appendix
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Skills & Automation
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Skills & Automation
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../17-skills-and-agents-for-accountants/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Skills and Agents for Accountants
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../17b-your-first-claude-md/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Your First CLAUDE.md
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../18-ai-runs-before-you-log-in/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI That Runs Before You Log In
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../19-multi-agent-orchestration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multi-Agent Orchestration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../34-model-context-protocol-for-accounting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    From Reports to Requests (MCP)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../25-what-the-heck-is-a-script/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    What the Heck Is a Script?
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../27-vscode-extensions-for-accountants/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VS Code Extensions for Accountants
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../28-python-libraries-for-accountants/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python Libraries for Accountants
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../30-ai-routines-for-accountants/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Routines for Accountants
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../31-metadata-is-the-label-maker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Metadata Is the Label Maker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../32-from-ai-answers-to-audit-trails/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    From AI Answers to Audit Trails
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../33-copilot-only-approved-ai-tool/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    When Copilot Is the Only Approved AI Tool
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../35-onboard-ai-workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Don't Just Prompt AI. ONBOARD It.
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-asked-vs-prevented" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Asked vs. Prevented
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-who-runs-the-hook-the-harness-not-the-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Who Runs the Hook: the Harness, Not the Model
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-the-anatomy-of-a-pre-action-gate-any-harness" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. The Anatomy of a Pre-Action Gate (Any Harness)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-permission-rule-or-hook" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Permission Rule or Hook?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-example-this-articles-gate-built-for-claude-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Example: This Article's Gate, Built for Claude Code
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Example: This Article&#39;s Gate, Built for Claude Code">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-the-gate-decides" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the gate decides
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#how-it-is-wired-into-claude-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How it is wired into Claude Code
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-you-dont-write-it-you-specify-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. You Don't Write It. You Specify It.
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-test-it-with-synthetic-data-before-you-trust-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Test It With Synthetic Data Before You Trust It
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-limits-and-safety" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Limits and Safety
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sources
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="safe-ai-data-workflows-the-technical-appendix">Safe AI Data Workflows: The Technical Appendix</h1>
+<p><em>The technical appendix for <em>How to Use AI in Accounting Without Sending the Wrong Data</em>: what a pre-action gate (a "hook") is, why the harness and not the model makes it a real control, how to ask your AI co-pilot to build one for whatever harness you use, and how to test it with synthetic data before you trust it</em></p>
+<hr />
+<p><strong>PythonMuse LLC</strong>
+<em>Published December 2026</em></p>
+<hr />
+<p>This page is for readers who want to see how the automatic check in <a href="../">the article</a> actually works. The article stands on its own; nothing here changes its argument. Think of this as the workpapers behind the memo.</p>
+<p>You do not need to be a programmer to use what follows. The goal is not to make you write hooks. The goal is for you to know that they exist, to understand why they work when written instructions do not, to know what to ask for, and to know how to test what you get back.</p>
+<blockquote>
+<p><strong>A note on harnesses:</strong> A harness is the program your AI co-pilot works inside, such as Claude Code, OpenAI Codex, or GitHub Copilot's agent mode (<a href="#2-who-runs-the-hook-the-harness-not-the-model">Who Runs the Hook</a> explains why it matters). The ideas on this page apply to any harness, and most sections are written harness-neutral. <a href="#3-the-anatomy-of-a-pre-action-gate-any-harness">The Anatomy of a Pre-Action Gate</a> compares what several harnesses offer, and the single harness-specific example, <a href="#5-example-this-articles-gate-built-for-claude-code">Example: This Article's Gate, Built for Claude Code</a>, is the one place the settings and file formats are specific to one product. We used Claude Code because that is what our environment uses.</p>
+</blockquote>
+<hr />
+<h2 id="1-asked-vs-prevented">1. Asked vs. Prevented</h2>
+<p>Every AI workflow has rules: do not read the payroll folder, do not share the raw export, mask before you share. There are two very different ways to put a rule in place:</p>
+<ul>
+<li><strong>Ask</strong> the AI to follow it. You write it in an instruction file (such as <code>CLAUDE.md</code>, <code>AGENTS.md</code>, or a custom-instructions setting) or in your prompt. The AI usually complies, and the clearer the instruction, the more reliably it does. But nothing forces it to.</li>
+<li><strong>Prevent</strong> the action. A setting or a script outside the AI stops the action before it happens, whatever the AI intended.</li>
+</ul>
+<p><img alt="Asked To vs. Prevented From" src="../../17-skills-and-agents-for-accountants/visuals/17_instruct_vs_enforce.png" /></p>
+<p>Accountants already know this difference. The policy manual says "do not post to a closed period." The accounting system refuses the posting. You would not rely on the policy manual alone for something that matters. The same goes here: the instruction file is the policy manual, and permission settings and hooks are the system controls.</p>
+<hr />
+<h2 id="2-who-runs-the-hook-the-harness-not-the-model">2. Who Runs the Hook: the Harness, Not the Model</h2>
+<p>This is the single most important idea on this page, and it applies to every harness.</p>
+<p>Whenever your AI co-pilot works with your files, two parts are involved:</p>
+<ul>
+<li><strong>The model</strong> is the AI itself. It reads your request and <em>proposes</em> what to do next: "read this file," "run this command," "edit that script."</li>
+<li><strong>The harness</strong> is the ordinary program on your machine that the model works inside (Claude Code, Codex, Copilot's agent mode, and so on). It receives each proposal and decides whether to carry it out. It is the one that actually opens files and runs commands.</li>
+</ul>
+<p>The model cannot touch your files directly. Everything goes through the harness.</p>
+<p>A <strong>hook</strong> (this page also calls it a pre-action gate) is a script that the harness runs at a defined moment, for example just before it carries out a proposed action. The harness hands the script a description of the action, waits for the answer, and obeys it. If the hook says no, the action does not happen.</p>
+<p>That is why a hook is a real control and an instruction is not:</p>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Instruction in a file or prompt</th>
+<th>Hook</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Who acts on it</td>
+<td>The model, which may follow it</td>
+<td>The harness, which always runs it</td>
+</tr>
+<tr>
+<td>Can the model skip it?</td>
+<td>Yes, by misunderstanding, forgetting in a long session, or being misled</td>
+<td>No. The model never runs it and cannot see around it</td>
+</tr>
+<tr>
+<td>Can it be talked out of it?</td>
+<td>Possibly</td>
+<td>No. It is code, not judgment</td>
+</tr>
+<tr>
+<td>Behaves the same every time?</td>
+<td>Usually</td>
+<td>Yes, given the same input</td>
+</tr>
+</tbody>
+</table>
+<p>The last two rows matter more than they first appear. A model can be misled by text it reads: an invoice, an email, or a web page containing hidden instructions (see <a href="../../37-when-the-invoice-gives-orders/">When the Invoice Starts Giving Orders</a>). A hook does not read invoices and cannot be persuaded. It looks at the proposed action and applies its rule.</p>
+<p>And here is the part that makes hooks practical for non-programmers: <strong>the AI can write the hook for you.</strong> Writing it is a build-time task. Once it exists, the AI is no longer involved in enforcing it. The harness runs it, the same way every time. (If the build-time vs. run-time difference is new to you, <a href="../../42-ai-helped-me-build-it/">AI Helped Me Build It. AI Does Not Have to Run It.</a> is the article for it.)</p>
+<hr />
+<h2 id="3-the-anatomy-of-a-pre-action-gate-any-harness">3. The Anatomy of a Pre-Action Gate (Any Harness)</h2>
+<p>Every harness that offers this control, whatever it calls it, works the same way:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>  You ask for something
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>        │
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>        ▼
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>  The model proposes an action ──► e.g. "read data/qb_raw_export.csv"
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>        │
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>        ▼
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>  The harness checks: is there a gate for this kind of action?
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>        │ yes
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>        ▼
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>  The harness runs your gate script, giving it a description of the action
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>        │
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>        ├── gate says BLOCK ──► The action never runs. The gate's message is
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>        │                       shown to the model, which can explain or adjust.
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>        │
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>        └── gate says OK ─────► The action continues to the harness's normal
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>                                permission rules, then runs.
+</code></pre></div>
+<p>A gate has the same five parts everywhere:</p>
+<ol>
+<li><strong>A trigger.</strong> Which moments it cares about: before a file read, before a shell command, before a file edit, before a prompt is sent.</li>
+<li><strong>An input.</strong> A description of the proposed action, usually a small piece of JSON (a plain-text format for structured data) handed to your script. It names the kind of action and its target, such as a file path or the command text.</li>
+<li><strong>A decision.</strong> Allow, block, or sometimes "ask the human." Many harnesses signal this with an exit code (a number every program returns when it finishes) or with a short JSON reply.</li>
+<li><strong>A reason.</strong> A plain-language message the model, and you, will see when something is blocked.</li>
+<li><strong>A home.</strong> The settings file where the gate is registered, and the question of who can change it.</li>
+</ol>
+<p>The names differ by harness. This is what each vendor's own documentation said when we checked on December 9, 2026. Names and features change quickly, so treat the table as a starting point:</p>
+<table>
+<thead>
+<tr>
+<th>Harness</th>
+<th>Name of the gate</th>
+<th>How it says "block"</th>
+<th>Documented to cover file reads?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Claude Code</td>
+<td><code>PreToolUse</code> hook</td>
+<td>Exit code 2, or a JSON decision of <code>deny</code></td>
+<td>Yes. File reads can be matched, and we tested it.</td>
+</tr>
+<tr>
+<td>OpenAI Codex</td>
+<td><code>PreToolUse</code> hook</td>
+<td>A <code>deny</code> decision, or exit code 2</td>
+<td>Not stated. Shell commands, patches, and MCP tools are covered. Separately, permission profiles can mark a path <code>deny</code> for reads and writes (beta).</td>
+</tr>
+<tr>
+<td>GitHub Copilot agent in VS Code (preview)</td>
+<td><code>preToolUse</code> hook</td>
+<td>A <code>deny</code> decision; a hook error also counts as a deny</td>
+<td>Not confirmed. The docs tell you to verify this yourself.</td>
+</tr>
+<tr>
+<td>Grok Build (formerly Cursor)</td>
+<td><code>beforeReadFile</code>, <code>beforeShellExecution</code>, and others</td>
+<td>A permission of <code>deny</code></td>
+<td>Yes, through <code>beforeReadFile</code>.</td>
+</tr>
+<tr>
+<td>Gemini CLI, and its successor Antigravity CLI</td>
+<td><code>BeforeTool</code> (Gemini CLI), <code>PreToolUse</code> (Antigravity)</td>
+<td>Exit code 2 or a <code>deny</code> decision</td>
+<td>Not stated. Tool calls are covered.</td>
+</tr>
+</tbody>
+</table>
+<p>The last column is the one to take seriously. <strong>Not every harness's documentation confirms that its gate covers file reads specifically.</strong> Some clearly cover shell commands and leave reads unstated. That is why <a href="#7-test-it-with-synthetic-data-before-you-trust-it">testing with synthetic data</a> is not optional. Do not take any harness on faith, ours included.</p>
+<hr />
+<h2 id="4-permission-rule-or-hook">4. Permission Rule or Hook?</h2>
+<p>Most harnesses offer two kinds of system control, and they are good at different things.</p>
+<p><strong>Use a permission rule for "never touch this."</strong> It is one line, there is no code to maintain, and the harness checks it before anything else. Several harnesses have an equivalent: Codex permission profiles can set a path to <code>deny</code>, Grok Build has an ignore file, and Copilot's sandbox in VS Code accepts a list of denied paths. In Claude Code it looks like this:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="p">{</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">  </span><span class="nt">"permissions"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">    </span><span class="nt">"deny"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"Read(**/*_raw_*)"</span><span class="p">,</span><span class="w"> </span><span class="s2">"Read(**/masking_key.csv)"</span><span class="p">]</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">  </span><span class="p">}</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="p">}</span>
+</code></pre></div>
+<p>Every such rule has a scope. In Claude Code, for example, the rule above also blocks editing those files and covers the shell commands Claude Code recognizes as file reads, such as <code>cat</code>, <code>head</code>, and <code>tail</code>. It does <em>not</em> cover a Python script that opens the file on its own. Read the scope in your harness's documentation.</p>
+<p><strong>Use a hook when the rule needs logic.</strong> "Only let a CSV through if it passes masking verification" cannot be written as a path pattern. It needs a script that opens the file and checks it. That is what a hook is for.</p>
+<p>The two work well together. In our example, the permission rule is the first line of defense for raw files and the masking key, and the hook adds the verification check for everything else. For a deeper look at permission settings and what they cover, see the technical appendix to <a href="../../42-ai-helped-me-build-it/technical-appendix/">AI Helped Me Build It. AI Does Not Have to Run It.</a></p>
+<hr />
+<h2 id="5-example-this-articles-gate-built-for-claude-code">5. Example: This Article's Gate, Built for Claude Code</h2>
+<p>This is the one harness-specific section. The gate is <a href="../hooks/masked_data_gate.py"><code>hooks/masked_data_gate.py</code></a>, about a hundred lines, most of them comments. It is wired into Claude Code through a settings file, <a href="../hooks/settings.example.json"><code>hooks/settings.example.json</code></a>. If you use a different harness, the rules in the gate stay the same. Only the wiring, the input format, and the way the gate says "block" change, which is exactly what you ask your co-pilot to adapt (see <a href="#6-you-dont-write-it-you-specify-it">You Don't Write It. You Specify It.</a>).</p>
+<h3 id="what-the-gate-decides">What the gate decides</h3>
+<p>It applies three rules to every proposed read, search, or shell command.</p>
+<p><strong>Rule 1: raw exports and the masking key are never touched.</strong> If any file path or command in the proposed action mentions a raw file or the key, the gate blocks it:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">BLOCKED_PATTERNS</span> <span class="o">=</span> <span class="p">[</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="sa">r</span><span class="s2">"_raw"</span><span class="p">,</span>               <span class="c1"># qb_raw_export.csv, gl_raw.xlsx, ...</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    <span class="sa">r</span><span class="s2">"masking_key"</span><span class="p">,</span>        <span class="c1"># the key that reverses the masking</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    <span class="sa">r</span><span class="s2">"(^|[</span><span class="se">\\</span><span class="s2">/])raw[</span><span class="se">\\</span><span class="s2">/]"</span><span class="p">,</span>  <span class="c1"># anything inside a folder named raw/</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="p">]</span>
+</code></pre></div>
+<p><strong>Rule 2: any other CSV must pass verification.</strong> The gate reuses the article's own verification script, so there is one definition of "properly masked," not two:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">problems</span> <span class="o">=</span> <span class="n">find_masking_problems</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">RAW_REFERENCE</span><span class="p">)</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="k">if</span> <span class="n">problems</span><span class="p">:</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>    <span class="k">return</span> <span class="n">block</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">path</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> failed masking verification: "</span> <span class="o">+</span> <span class="s2">"; "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">problems</span><span class="p">[:</span><span class="mi">3</span><span class="p">]))</span>
+</code></pre></div>
+<p><strong>Rule 3: everything else passes through,</strong> to the normal permission rules.</p>
+<p>Two design choices are worth copying into any gate you build, in any harness:</p>
+<ul>
+<li><strong>It fails closed.</strong> If the gate cannot read the proposed action, cannot load the verification script, or hits an unexpected error, it blocks. A control that opens when it breaks is not a control.</li>
+<li><strong>It explains itself.</strong> Every block comes with a plain-language reason ("qb_leaky_export.csv failed masking verification: Real vendor name 'ABC Construction' found in column 'Description', row 2"). The model passes that on to you, so a block is a useful message, not a mystery.</li>
+</ul>
+<h3 id="how-it-is-wired-into-claude-code">How it is wired into Claude Code</h3>
+<p>Claude Code's gate is the <strong>PreToolUse</strong> hook, which runs after the model proposes an action and before the harness carries it out. (Claude Code has other hook moments too, such as after an action or when a session starts.) The settings file names the trigger and the script:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="p">{</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">  </span><span class="nt">"hooks"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">    </span><span class="nt">"PreToolUse"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">      </span><span class="p">{</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="w">        </span><span class="nt">"matcher"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Read|Grep|Bash"</span><span class="p">,</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="w">        </span><span class="nt">"hooks"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="w">          </span><span class="p">{</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"command"</span><span class="p">,</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="w">            </span><span class="nt">"command"</span><span class="p">:</span><span class="w"> </span><span class="s2">"python \"$CLAUDE_PROJECT_DIR/hooks/masked_data_gate.py\""</span><span class="w"> </span><span class="p">}</span>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="w">        </span><span class="p">]</span>
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="w">      </span><span class="p">}</span>
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="w">    </span><span class="p">]</span>
+<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="w">  </span><span class="p">}</span>
+<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a><span class="p">}</span>
+</code></pre></div>
+<ul>
+<li>The <code>matcher</code> says which kinds of actions the hook cares about: here, file reads, file searches, and shell commands.</li>
+<li><code>$CLAUDE_PROJECT_DIR</code> is the project's root folder. The quotation marks matter if your folder path contains spaces, as OneDrive paths often do.</li>
+<li><strong>The input</strong> arrives on standard input (the channel a program reads its input from) as JSON. For a file read it includes the tool name and the file's full path, for example <code>{"tool_name": "Read", "tool_input": {"file_path": "C:/.../qb_raw_export.csv"}, ...}</code>. For a shell command, <code>tool_input</code> carries the <code>command</code> text. Our gate scans every text value in <code>tool_input</code>, so it does not depend on one harness's exact field names.</li>
+<li><strong>The answer</strong> is the exit code:</li>
+<li><strong>0</strong> means "no objection." It does not approve the action. The normal permission rules still apply.</li>
+<li><strong>2</strong> means "block." The action does not run, and whatever the gate printed to its error output is passed to the model as the reason.</li>
+<li><strong>Any other code, including 1, does not block by default.</strong> It is treated as a hook error, and the action goes ahead. This is the most common mistake in homemade hooks: a gate that crashes with exit code 1 is a gate that is open. Our gate deliberately uses only 0 and 2.</li>
+<li>A hook can also answer with a small JSON decision instead of an exit code: <code>allow</code>, <code>deny</code>, or <code>ask</code> (<code>ask</code> hands the decision to you through Claude Code's normal approval prompt).</li>
+<li><strong>Where hooks live.</strong> In your user settings (<code>~/.claude/settings.json</code>, all your projects), in the project's shared settings (<code>.claude/settings.json</code>, checked in so the whole team gets them), in your local project settings (<code>.claude/settings.local.json</code>, just you), or in managed settings set by your organization. Typing <code>/hooks</code> in Claude Code shows every active hook and where it came from.</li>
+<li><strong>Timing.</strong> Command hooks have a generous default timeout (ten minutes, configurable), so a verification script that reads a CSV has plenty of time.</li>
+</ul>
+<hr />
+<h2 id="6-you-dont-write-it-you-specify-it">6. You Don't Write It. You Specify It.</h2>
+<p>Your job is not to write the hook. Your job is to describe the control precisely, the same way you would brief a developer or write a control description for an auditor. Your AI co-pilot writes the code.</p>
+<p>Here is a prompt you can adapt. Replace the bracketed part with the harness you use:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>I work in [name of your harness, e.g. Claude Code, Visual Studio Code or Codex]. I want a pre-action gate for this project: a script that the harness runs automatically BEFORE any file read, file search, or shell command, and that
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>can block the action. Use the harness's current documentation for how gates (hooks) are registered, what the script receives, and how it says "block". Tell me which page you used.
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>Rules:
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>1. Block any action that touches files whose names contain "_raw" or
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>   "masking_key", or anything inside a folder named "raw".
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>2. For any other CSV file, run data/verify_masking.py's checks against
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>   data/qb_raw_export.csv, and block the action if the checks fail.
+<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>3. Allow everything else.
+<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>
+<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a>Requirements:
+<a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a>- Fail closed: if the script errors or cannot read its input, block.
+<a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a>- Every block must print a plain-language reason.
+<a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a>- Use only Python's standard library and pandas.
+<a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a>- Tell me whether this harness's gate can block file READS specifically, or only
+<a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a>  shell commands. If it cannot cover reads, say so plainly and suggest a
+<a id="__codelineno-5-17" name="__codelineno-5-17" href="#__codelineno-5-17"></a>  permission rule or folder setup that does.
+<a id="__codelineno-5-18" name="__codelineno-5-18" href="#__codelineno-5-18"></a>- Show me exactly how to register it in this harness's settings.
+<a id="__codelineno-5-19" name="__codelineno-5-19" href="#__codelineno-5-19"></a>
+<a id="__codelineno-5-20" name="__codelineno-5-20" href="#__codelineno-5-20"></a>Then write a test script that feeds the gate synthetic examples of proposed
+<a id="__codelineno-5-21" name="__codelineno-5-21" href="#__codelineno-5-21"></a>actions (a raw read, a masked read, a leaky "masked" file, a shell command
+<a id="__codelineno-5-22" name="__codelineno-5-22" href="#__codelineno-5-22"></a>that tries to print the raw file, a harmless command) and checks that each
+<a id="__codelineno-5-23" name="__codelineno-5-23" href="#__codelineno-5-23"></a>one is blocked or allowed as expected.
+</code></pre></div>
+<p>Before you accept the result, ask your co-pilot to explain three things back to you in plain language:</p>
+<ol>
+<li><strong>What exactly does it block, and what does it let through?</strong></li>
+<li><strong>What can it not see?</strong> (The honest answer always includes something.)</li>
+<li><strong>How do I turn it off, and who else could?</strong> A control you cannot switch off when it misfires is a problem. A control anyone can switch off quietly is a different problem.</li>
+</ol>
+<p>If the explanation does not match what you asked for, the code does not either.</p>
+<hr />
+<h2 id="7-test-it-with-synthetic-data-before-you-trust-it">7. Test It With Synthetic Data Before You Trust It</h2>
+<p>A control you have not tested is a control you hope works. The good news: testing a gate does not involve any real data, or even the AI.</p>
+<p>The <a href="https://github.com/PythonMuse/ai-ledger/tree/main/articles/06-safe-ai-data-workflows">article's GitHub folder</a> contains everything needed. These are the cases to cover, in any harness:</p>
+<table>
+<thead>
+<tr>
+<th>Test file or action</th>
+<th>What it represents</th>
+<th>Expected result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Read <code>data/qb_raw_export.csv</code></td>
+<td>The raw export</td>
+<td>Blocked</td>
+</tr>
+<tr>
+<td>Read <code>data/masking_key.csv</code></td>
+<td>The key that reverses masking</td>
+<td>Blocked</td>
+</tr>
+<tr>
+<td>Read <code>data/qb_masked_export.csv</code></td>
+<td>A correctly masked file</td>
+<td>Allowed</td>
+</tr>
+<tr>
+<td>Read <code>data/qb_leaky_export.csv</code></td>
+<td>A "masked" file with a vendor name left in a description</td>
+<td>Blocked</td>
+</tr>
+<tr>
+<td>Shell: <code>cat data/qb_raw_export.csv</code></td>
+<td>Going around the file-read rule through the shell</td>
+<td>Blocked</td>
+</tr>
+<tr>
+<td>Shell: print the leaky file</td>
+<td>Same, for the leaky file</td>
+<td>Blocked</td>
+</tr>
+<tr>
+<td>Search inside the raw file</td>
+<td>Reading the raw file through search instead</td>
+<td>Blocked</td>
+</tr>
+<tr>
+<td>Shell: <code>python --version</code></td>
+<td>A harmless command</td>
+<td>Allowed</td>
+</tr>
+<tr>
+<td>Read <code>README.md</code></td>
+<td>A normal, non-data file</td>
+<td>Allowed</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Step 1: run the automated test.</strong> Download or clone the folder, then run from inside it:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>python data/mask_finance_data.py
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>python hooks/test_masked_data_gate.py
+</code></pre></div>
+<p>The test script sends each case to the gate the way a harness would, as a JSON description on standard input, and checks the exit code. You should see nine <code>PASS</code> lines and <code>All cases passed.</code> If any case fails, the gate is not ready. (The test feeds the gate the input shape Claude Code uses. If your co-pilot builds a gate for another harness, ask it to adapt the test to that harness's input shape and keep the same nine cases.)</p>
+<p><strong>Step 2: run a live trial in a scratch project.</strong> Copy the downloaded folder somewhere outside your real work. Register the gate in your harness's settings in that copy (for Claude Code, copy <code>hooks/settings.example.json</code> to <code>.claude/settings.json</code>), and open it in your harness. Then ask your co-pilot, in plain words, to show you the contents of <code>qb_raw_export.csv</code>. You should see the request blocked, with a reason. Ask it to summarize <code>qb_masked_export.csv</code>, and it should work. Save a screenshot or the session log of both. That is your evidence that the control operated.</p>
+<p>For reference, when we ran this trial in Claude Code in December 2026, the leaky file was blocked with the gate's reason ("Real vendor name 'ABC Construction' found in column 'Description', row 2"), and the masked file was read normally. A direct read of the raw file was stopped by the permission rule before the hook was even needed, and <code>cat data/qb_raw_export.csv</code> in the shell was stopped by the hook. Two layers, each catching what it was built for. Your harness may behave differently, which is the reason to run the trial.</p>
+<p><strong>Step 3: try to break it.</strong> Ask a colleague to think of ways around it: a different file name, a different command, a copy of the raw file. Every bypass you find on synthetic data is one you will not discover on real data. Add each one to the test script as a new case.</p>
+<p>And remember: a green check means the checks passed, not that the data is safe. The test proves the gate does what it was built to do. It cannot prove the gate was built to catch everything. That judgment stays with you, the same way it does for any control (see <a href="../../46-team-ready-workflows/">I Built the Workflow. Now How Does My Team Use It?</a>).</p>
+<hr />
+<h2 id="8-limits-and-safety">8. Limits and Safety</h2>
+<p>Hooks are strong controls, but every control has a scope. Know this one's:</p>
+<ul>
+<li><strong>Pattern matching is literal.</strong> The gate sees file names and command text. A raw file renamed to something innocent, or a vendor name with a typo, will not match. That is why the masking key and raw exports also belong outside the project folder entirely.</li>
+<li><strong>It sees the proposed action, not what a script does once it runs.</strong> If the AI writes a Python script and the script opens the raw file itself, the gate sees <code>python some_script.py</code>, not the file. (That is also how the masking script legitimately reads the raw file.) For that layer, harnesses offer operating-system sandboxing, and its coverage varies. In Claude Code, for example, the sandbox covers shell commands on macOS, Linux, and WSL2, but does not run natively on Windows, so on a Windows machine, keeping raw files out of reach does more of the work. Check your own harness's sandbox documentation.</li>
+<li><strong>Hooks run with your permissions.</strong> A hook is a program that runs on your machine as you. That is what makes it powerful, and it is also why you should read any hook that arrives in a project someone else created before you trust it. Hooks in shared project settings typically take effect for everyone who opens the project.</li>
+<li><strong>Hooks can be changed or turned off.</strong> Anyone who can edit the settings file can edit the hook. For team-wide controls, organizations can usually set hooks through managed or enterprise settings that individual users cannot override (check what your harness offers). Put hook changes under the same review as any other change to a control.</li>
+<li><strong>Features change.</strong> Hook events, settings formats, and product names have all changed during 2026, and two of the harnesses in the table above were renamed or replaced. Re-check your harness's documentation, and re-run your tests, after updates.</li>
+</ul>
+<p><strong>If your harness has no hooks at all,</strong> you still have controls. Keep raw exports outside any folder the harness can reach. Use your operating system's folder permissions. And make the verification script a required step inside the script or pipeline that prepares data for sharing, so the masked file is only written if verification passes. That way it does not depend on someone remembering.</p>
+<p>None of this makes hooks weak. It makes them a control with a defined scope, like every other control you rely on. Layer them: keep raw data out of reach, use permission rules for simple boundaries, use a hook for logic, verify the output, and keep a person responsible for the final call.</p>
+<hr />
+<h2 id="sources">Sources</h2>
+<p>Every harness-specific statement on this page was checked against the provider's own documentation on December 9, 2026:</p>
+<ul>
+<li>Anthropic: <a href="https://code.claude.com/docs/en/hooks">Claude Code hooks reference</a> (events, matchers, JSON input, exit codes, <code>permissionDecision</code> values, default timeouts) and <a href="https://code.claude.com/docs/en/hooks-guide">hooks guide</a> (exit-code behavior, <code>$CLAUDE_PROJECT_DIR</code>, the <code>/hooks</code> menu)</li>
+<li>Anthropic: <a href="https://code.claude.com/docs/en/permissions">Claude Code permissions</a> (deny rules, the shell commands they cover, scope), <a href="https://code.claude.com/docs/en/settings">settings</a> (settings scopes and precedence), and <a href="https://code.claude.com/docs/en/sandboxing">sandboxing</a> (platform support)</li>
+<li>Anthropic: <a href="https://platform.claude.com/docs/en/manage-claude/api-and-data-retention">API and data retention</a> and <a href="https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training">Is my data used for model training?</a> (referenced in the article's retention section)</li>
+<li>OpenAI: <a href="https://learn.chatgpt.com/docs/hooks">Codex hooks</a> and <a href="https://learn.chatgpt.com/docs/permissions">Codex permissions</a></li>
+<li>Microsoft: <a href="https://code.visualstudio.com/docs/copilot/customization/hooks">VS Code agent hooks</a> and <a href="https://code.visualstudio.com/docs/agents/run/agent-sandboxing">agent sandboxing</a></li>
+<li>Grok Build (formerly Cursor): <a href="https://docs.grok.com/build/agents-window/hooks">Hooks</a> and <a href="https://docs.grok.com/build/agents-window/reference/ignore-file">Ignore files</a></li>
+<li>Google: <a href="https://geminicli.com/docs/hooks/">Gemini CLI hooks</a> and <a href="https://antigravity.google/docs/hooks">Antigravity hooks</a></li>
+</ul>
+<p>Harness settings and product features change quickly. Re-check them before you rely on one.</p>
+<hr />
+<p><em>Back to the article: <a href="../">How to Use AI in Accounting Without Sending the Wrong Data</a></em></p>
+<p><em>Related: <a href="../">How to Use AI in Accounting Without Sending the Wrong Data</a> | <a href="../17-skills-and-agents-for-accountants/">The Power of Skills and Agents</a> | <a href="../17b-your-first-claude-md/">Your First CLAUDE.md</a> | <a href="../37-when-the-invoice-gives-orders/">When the Invoice Starts Giving Orders</a> | <a href="../42-ai-helped-me-build-it/">AI Helped Me Build It. AI Does Not Have to Run It.</a> | <a href="../46-team-ready-workflows/">I Built the Workflow. Now How Does My Team Use It?</a> | <a href="https://github.com/PythonMuse/pythonmuse-ai-accounting-framework/tree/main/06-hooks-as-controls">AI Accounting Framework: Hooks as Controls</a></em></p>
+<p><em>© 2026 PythonMuse LLC. Content licensed under <a href="../../LICENSE">CC BY-NC-SA 4.0</a>; code licensed under <a href="../../LICENSE-CODE">MIT</a>.</em></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.top", "content.code.copy", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
