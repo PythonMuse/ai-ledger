@@ -19,7 +19,7 @@ Each article includes the full write-up, sample data, and the code to reproduce 
 | 03 | [Getting the Right Tools Installed](03-getting-the-right-tools-installed/README.md) | IT approvals, secure adoption, VS Code and Python setup |
 | 04 | [AI in Accounting Is Not the Wild West Anymore](04-ai-governance-in-accounting/README.md) | AI governance, COSO framework, PCAOB, AICPA guidance, audit-ready workflows ([technical appendix](04-ai-governance-in-accounting/technical-appendix.md)) |
 | 05 | [Reproducible Accounting](05-reproducible-accounting/README.md) | Accounting as code, audit evidence, version control |
-| 06 | [How to Use AI Without Sending the Wrong Data](06-safe-ai-data-workflows/README.md) | Data masking, local vs cloud processing, safe AI workflows |
+| 06 | [How to Use AI Without Sending the Wrong Data](06-safe-ai-data-workflows/README.md) | Data masking, pseudonymization, local vs cloud processing, keeping raw files out of reach, verification, hooks as harness controls, testing with synthetic data ([technical appendix](06-safe-ai-data-workflows/technical-appendix.md)) |
 | 07 | [AI Governance for Controllers](07-ai-governance-for-controllers/README.md) | COSO framework, controller governance, use case inventory |
 | 08 | [Why Claude Forgets](08-why-claude-forgets/README.md) | Context windows, memory limits, session design |
 | 09 | [How Accountants Learn AI](09-how-accountants-learn-ai/README.md) | Learning progressions, AI fluency, skill building |

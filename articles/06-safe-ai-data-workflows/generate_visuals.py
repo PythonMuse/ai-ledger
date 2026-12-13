@@ -269,8 +269,8 @@ ax3.text(6, 7.0, "From raw export to AI-assisted output — without exposing sen
 steps = [
     ("QuickBooks Export\n(raw financial data)",              ALERT_RED,      WHITE),
     ("Masking Script\n(Python — runs locally)",              GOLDEN_YELLOW,  DEEP_NAVY),
-    ("Validation Hook\n(verify data is masked)",             OCEAN_TEAL,     WHITE),
-    ("AI Assistant\n(code generation / analysis)",           BRIGHT_TEAL,    DEEP_NAVY),
+    ("Verification + Hook Gate\n(harness blocks unverified files)", OCEAN_TEAL, WHITE),
+    ("AI Co-Pilot\n(code generation / analysis)",            BRIGHT_TEAL,    DEEP_NAVY),
     ("Automation or Report Output\n(applied to real data)",  SEA_GREEN,      WHITE),
 ]
 
