@@ -198,12 +198,8 @@ Your job is not to write the hook. Your job is to describe the control precisely
 Here is a prompt you can adapt. Replace the bracketed part with the harness you use:
 
 ```
-I work in [name of your harness, e.g. Claude Code or Codex]. I want a
-pre-action gate for this project: a script that the harness runs
-automatically BEFORE any file read, file search, or shell command, and that
-can block the action. Use the harness's
-current documentation for how gates (hooks) are registered, what the script
-receives, and how it says "block". Tell me which page you used.
+I work in [name of your harness, e.g. Claude Code, Visual Studio Code or Codex]. I want a pre-action gate for this project: a script that the harness runs automatically BEFORE any file read, file search, or shell command, and that
+can block the action. Use the harness's current documentation for how gates (hooks) are registered, what the script receives, and how it says "block". Tell me which page you used.
 
 Rules:
 1. Block any action that touches files whose names contain "_raw" or

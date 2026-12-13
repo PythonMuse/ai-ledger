@@ -31,15 +31,11 @@ So before experimenting with AI-assisted workflows, it helps to understand two i
 
 ## Local Processing vs Cloud Processing
 
-One of the biggest misconceptions about AI tools is that everything runs locally on your computer.
-
-In reality, there are two different models.
+One of the biggest misconceptions about AI tools is that everything runs locally on your computer. In reality, there are two different models.
 
 ### Local Processing
 
-Some tools run entirely on your machine.
-
-Examples include:
+Some tools run entirely on your machine. Examples include:
 
 - Python scripts
 - local data transformations
@@ -52,9 +48,7 @@ In these cases, the data never leaves your computer or internal environment.
 
 ### Cloud Processing
 
-Many AI co-pilots work differently.
-
-When you ask an AI model to analyze text, generate code, or interpret a file structure, your request may be sent to cloud-hosted servers where the model runs.
+Many AI co-pilots work differently. When you ask an AI model to analyze text, generate code, or interpret a file structure, your request may be sent to cloud-hosted servers where the model runs.
 
 ![Data Flow: Local vs Cloud Processing](./visuals/06_data_flow.png)
 *Figure: How data moves between your computer and AI services.*
@@ -98,12 +92,12 @@ One honest note on terms: replacing "ABC Construction" with "Vendor_01" and keep
 
 ## Keep the Raw File Out of Reach
 
-Masking alone leaves one gap. AI coding tools (Claude Code, OpenAI Codex, GitHub Copilot's agent mode, and others) work directly in your project folder and can usually open any file in it. If the raw export sits next to the masked one, the AI can simply read the original.
+Masking alone leaves one gap. Many AI co-pilots now work inside a **harness**, a program on your computer such as Claude Code, OpenAI Codex, or GitHub Copilot's agent mode. A harness works directly in your project folder and can usually open any file in it. If the raw export sits next to the masked one, the AI can simply read the original.
 
 Two practical fixes:
 
-1. **Keep raw exports outside the project folder** the AI tool works in. It is the simplest control, and it works with every tool.
-2. **Block raw files in the tool's permission settings.** In Claude Code, our example tool, that is a few lines in the project's `.claude/settings.json`:
+1. **Keep raw exports outside the project folder** the harness works in. It is the simplest control, and it works with every harness.
+2. **Block raw files in the harness's permission settings.** In Claude Code, our example harness, that is a few lines in the project's `.claude/settings.json`:
 
 ```json
 {
@@ -113,7 +107,7 @@ Two practical fixes:
 }
 ```
 
-That rule is enforced by the tool itself, not by the AI's good intentions.
+That rule is enforced by the harness itself, not by the AI's good intentions.
 
 > **Go deeper: permission rules vs. hooks.** When a one-line rule is enough, when you need a script, and what each one covers, in [the technical appendix](./technical-appendix.md#4-permission-rule-or-hook).
 
@@ -128,9 +122,7 @@ Accounting teams do not need to avoid AI entirely. Instead, it helps to think of
 
 ### Safest: Structure and Metadata Only
 
-In many cases, the AI model does not need actual data at all.
-
-You can share things like:
+In many cases, the AI model does not need actual data at all. You can share things like:
 
 - column names
 - file structure
@@ -140,19 +132,15 @@ You can share things like:
 Example prompt:
 
 ```
-I have a CSV file with columns for Invoice_Number, Vendor_ID,
-Transaction_Date, and Amount.
-Please generate Python code to document the file structure
-and validate required fields.
+I have a CSV file with columns for Invoice_Number, Vendor_ID, Transaction_Date, and Amount.
+Please generate Python code to document the file structure and validate required fields.
 ```
 
 This approach keeps all real financial data internal.
 
 ### Safer: Masked Data
 
-Sometimes the AI needs to see example records to generate better logic.
-
-In those cases, prepare a masked dataset first.
+Sometimes the AI needs to see example records to generate better logic. In those cases, prepare a masked dataset first.
 
 Example transformation:
 
@@ -317,7 +305,7 @@ A vendor-column-only check would have missed that, and real exports are full of 
 
 Step 3 has a catch: a verification script only protects you if someone remembers to run it, every time. That makes it a request, not a control.
 
-A **hook** closes that gap. It is a small script that the AI tool itself runs automatically before an action, such as reading a file or running a command, and that can block the action. The key word is *itself*. The AI model does not run the hook and cannot skip it or be talked out of it. The program around the model, often called the **harness**, runs it every time and obeys the answer. It is the difference between a policy manual that says "do not post to a closed period" and an accounting system that refuses the posting.
+A **hook** closes that gap. It is a small script that the harness itself runs automatically before an action, such as reading a file or running a command, and that can block the action. The key word is *itself*. The AI model does not run the hook and cannot skip it or be talked out of it. The harness, the program around the model, runs it every time and obeys the answer. It is the difference between a policy manual that says "do not post to a closed period" and an accounting system that refuses the posting.
 
 Our example, built for Claude Code, is [`hooks/masked_data_gate.py`](./hooks/masked_data_gate.py). It runs before every file read, search, or shell command the AI proposes, blocks anything touching a raw export or the masking key, and only lets a CSV through if it passes the Step 3 verification. Wiring it up takes a few lines of settings ([`hooks/settings.example.json`](./hooks/settings.example.json)):
 
@@ -335,9 +323,9 @@ Our example, built for Claude Code, is [`hooks/masked_data_gate.py`](./hooks/mas
 }
 ```
 
-Other AI coding tools offer similar gates under their own names. And you do not need to write one by hand. You need to know to ask your AI co-pilot for one, and then to test it with synthetic data before you trust it. Our test script, [`hooks/test_masked_data_gate.py`](./hooks/test_masked_data_gate.py), runs nine synthetic cases against the gate, including several attempts to get around it.
+Other harnesses offer similar gates under their own names. And you do not need to write one by hand. You need to know to ask your AI co-pilot for one, and then to test it with synthetic data before you trust it. Our test script, [`hooks/test_masked_data_gate.py`](./hooks/test_masked_data_gate.py), runs nine synthetic cases against the gate, including several attempts to get around it.
 
-> **Go deeper: how hooks work, and how to get one built.** Why the harness and not the model makes a hook a real control, a prompt you can adapt for any AI coding tool, and how to test the result, in [the technical appendix](./technical-appendix.md#2-who-runs-the-hook-the-harness-not-the-model).
+> **Go deeper: how hooks work, and how to get one built.** Why the harness and not the model makes a hook a real control, a prompt you can adapt for any harness, and how to test the result, in [the technical appendix](./technical-appendix.md#2-who-runs-the-hook-the-harness-not-the-model).
 
 For more examples of control hooks and data handling patterns, see the [AI Accounting Framework: Hooks as Controls](https://github.com/PythonMuse/pythonmuse-ai-accounting-framework/tree/main/06-hooks-as-controls).
 
@@ -365,7 +353,7 @@ The AI can now help with analysis logic, visualization, and documentation, witho
 
 In practice, many organizations implement a simple workflow:
 
-1. Export financial data from the accounting system, to a folder the AI tool cannot reach
+1. Export financial data from the accounting system, to a folder the harness cannot reach
 2. Mask it locally, and keep the masking key local
 3. Verify the masked file against the raw one
 4. Let a hook or permission setting enforce the boundary, so it does not depend on memory
