@@ -6,6 +6,7 @@
 
 **PythonMuse LLC**
 *Published April 2026*
+*Updated December 2026*
 
 ![Skills and Agents for Accountants](./visuals/17_visual_front.png)
 
@@ -33,7 +34,7 @@ The real shift happens when you stop using AI... and start building with it.
 
 Before we talk about skills and agents, we need to talk about structure.
 
-Because AI on its own is just a very smart assistant.
+Because AI on its own is just a very smart co-pilot.
 
 But AI inside a structured workspace becomes something completely different.
 
@@ -115,39 +116,52 @@ You build it once. You reuse it everywhere.
 
 ## Agents: The Controller of the Process
 
-If skills are the tools, agents are the ones using them.
+If skills are the tools, the agent is what uses them.
+
+So what exactly makes up an agent? It is not a single file, and it is not a single product. An agent is the AI model, plus its instructions, the skills it can call, the tools it is allowed to use, and the runtime it acts in (the software environment, such as Claude Code inside VS Code, that actually carries out its actions). Change any one of those and you have changed the agent.
 
 An agent is responsible for:
 
-- Orchestrating which skills to use
-- Enforcing rules
-- Maintaining boundaries
+- Choosing which skills to use, and in what order
+- Following the rules it has been given
+- Working inside the boundaries its environment sets
 
 And this is where accounting gets really interesting — because agents are not just about automation. **They are about control.**
 
-### Agents as Your Internal Control Layer
+### Where the Control Actually Lives
 
 In accounting, we do not just care about getting the answer. We care about accuracy, completeness, auditability, and data security.
 
-This is exactly what agents enforce.
+An agent can be part of that control layer. But the control does not come from the AI promising to behave. It comes from how you set up the environment it works in. So it helps to sort your rules into two groups.
 
-**Example agent rules:**
+**Rules the agent is asked to follow (instructions):**
 
-- Never modify original source files
 - Always create versioned outputs
-- Ask for approval before accessing sensitive files
-- Mask sensitive data before any cloud processing
-- Log all actions taken
+- Propose a plan and wait for approval before processing data
+- Ask before touching anything sensitive
+- Log the actions it takes
 
-**In practice, this is a file.**
+**Rules the setup prevents it from breaking (enforcement):**
 
-Think of it as your `AGENT.md` — a plain-text document that defines how AI must behave inside your workflow. The rules, the boundaries, the context. Written in plain language, the same way you would write a memo to a new team member.
+- Which files and folders it can reach at all
+- Permission settings, for example a rule that blocks edits to original source files
+- Hooks: small automatic checks that run before an action, for example one that blocks any script that reads data without masking it first
+- Human approval before anything becomes final
 
-> **If you are working with Claude models specifically:** this file is your `CLAUDE.md`. It sits at the root of your project folder and Claude reads it every time it opens your project, before it does anything else. Your `CLAUDE.md` *is* the agent — not code, not a settings panel, just a document you can read, update, and version-control like everything else in your workflow.
+You already know this difference. A policy memo that says "do not approve your own journal entries" is an instruction. An accounting system that will not let the preparer approve the entry they posted is a control. Good teams use both, and never mistake one for the other.
+
+![Asked To vs. Prevented From](./visuals/17_instruct_vs_enforce.png)
+*Figure: An instruction is a request. A control is a boundary. A well-run AI workflow uses both.*
+
+**In practice, the instructions live in a file.**
+
+Think of it as the agent's standing brief — often called an `AGENT.md` or `AGENTS.md`. It is a plain-text document that tells the AI how to behave inside your workflow: the rules, the boundaries, the context. Written in plain language, the same way you would write a memo to a new team member.
+
+> **If you are working with Claude models specifically:** this file is your `CLAUDE.md`. It sits at the root of your project folder, and Claude Code reads it at the start of every session. Your `CLAUDE.md` serves as the agent's brief, not the agent itself: a document you can read, update, and version-control like everything else in your workflow. Anthropic's own documentation is plain about the limit: Claude treats `CLAUDE.md` as context, not enforced configuration. To block an action whatever the AI decides, you use settings and hooks.
 >
-> The concept is universal. The filename is Claude-specific. Same idea, different tools.
+> The concept is universal. The filename is Claude-specific (Claude Code can also read an `AGENTS.md` file, the name several other coding tools use). Same idea, different tools.
 >
-> A working example built for accounting workflows: [pythonmuse-workflow-kit/CLAUDE.md](https://github.com/PythonMuse/pythonmuse-workflow-kit/blob/main/CLAUDE.md)
+> A working example built for accounting workflows: [pythonmuse-workflow-kit/CLAUDE.md](https://github.com/PythonMuse/pythonmuse-workflow-kit/blob/main/CLAUDE.md). The same kit shows the enforcement side as well: a hook in its [settings file](https://github.com/PythonMuse/pythonmuse-workflow-kit/blob/main/.claude/settings.json) runs a [masking gate](https://github.com/PythonMuse/pythonmuse-workflow-kit/blob/main/src/data_masking_gate.py) before every command the AI tries to run. Scripts that read data without the masking step are blocked; scripts that do mask still wait for your approval.
 
 This is not "AI doing work."
 
@@ -205,7 +219,7 @@ Here is the truth:
 Your role is to be the designer. You decide:
 
 - What the skill should do
-- What rules the agent should enforce
+- What rules the agent should follow, and which ones the setup should enforce
 - What "good" looks like in your process
 
 Then you ask AI to create it.
@@ -247,7 +261,7 @@ Think about what that means for accounting:
 
 These capabilities exist today. We now have a full working example:
 
-**[Article 18 — AI That Runs Before You Log In →](../18-ai-runs-before-you-log-in/README.md)**
+**[AI That Runs Before You Log In →](../18-ai-runs-before-you-log-in/README.md)**
 
 It walks through a complete scheduled daily dashboard — sample data, Python scripts, scheduling options, and governance checklist included.
 
@@ -273,6 +287,6 @@ And the great news: you do not need to be a developer to do this. You need to be
 
 ---
 
-*Related: [Stop Using One AI Like It Is Excel](../14-ai-team-for-accountants/) | [From One-Time Analysis to Repeatable Workflows](../11-one-time-to-repeatable-workflows/) | [When to Trust AI to Run Your Accounting Workflows](../12-audit-ready-ai-workflows/) | [The PDF Token Trap](../16-pdf-token-trap/) | [AI Governance for Controllers](../07-ai-governance-for-controllers/) | [AI Routines for Accountants](../30-ai-routines-for-accountants/) | [Metadata Is the Label Maker Your AI Workflow Needs](../31-metadata-is-the-label-maker/README.md) | [AI Helped Me Build It. AI Does Not Have to Run It.](../42-ai-helped-me-build-it/README.md)*
+*Related: [Your First CLAUDE.md: How Accountants Brief the Agent](../17b-your-first-claude-md/README.md) | [When One Agent Is Not Enough](../19-multi-agent-orchestration/README.md) | [Stop Using One AI Like It Is Excel](../14-ai-team-for-accountants/) | [From One-Time Analysis to Repeatable Workflows](../11-one-time-to-repeatable-workflows/) | [When to Trust AI to Run Your Accounting Workflows](../12-audit-ready-ai-workflows/) | [The PDF Token Trap](../16-pdf-token-trap/) | [AI Governance for Controllers](../07-ai-governance-for-controllers/) | [AI Routines for Accountants](../30-ai-routines-for-accountants/) | [Metadata Is the Label Maker Your AI Workflow Needs](../31-metadata-is-the-label-maker/README.md) | [AI Helped Me Build It. AI Does Not Have to Run It.](../42-ai-helped-me-build-it/README.md)*
 
 *© 2026 PythonMuse LLC. Content licensed under [CC BY-NC-SA 4.0](../../LICENSE); code licensed under [MIT](../../LICENSE-CODE).*

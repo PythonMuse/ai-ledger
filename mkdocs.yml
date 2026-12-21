@@ -64,6 +64,7 @@ nav:
     - "What Happens If You Win the Lottery?": 40-builder-to-production/README.md
     - "If the Data Can't Leave, Bring the Model In": 41-bring-the-model-in/README.md
     - "41 Technical Appendix": 41-bring-the-model-in/technical-appendix.md
+    - "One Gateway, Many AI Models. But Why?": 49-ai-gateways-aggregators/README.md
     - Version Control for Accountants: 20-version-control-for-accountants/README.md
     - "20a. The FINAL_v2.xlsx Disaster": 20a-final-v2-xlsx-disaster/README.md
     - "20b. Git Explained Using Accounting Terms": 20b-git-in-accounting-terms/README.md
@@ -74,6 +75,7 @@ nav:
   - Workflows & Safety:
     - Reproducible Accounting: 05-reproducible-accounting/README.md
     - Safe AI Data Workflows: 06-safe-ai-data-workflows/README.md
+    - "06 Technical Appendix": 06-safe-ai-data-workflows/technical-appendix.md
     - AI Use Cases and Structure: 10-ai-use-cases-and-structure/README.md
     - One-Time to Repeatable Workflows: 11-one-time-to-repeatable-workflows/README.md
     - The Workings Layer: 22-workings-layer-method/README.md

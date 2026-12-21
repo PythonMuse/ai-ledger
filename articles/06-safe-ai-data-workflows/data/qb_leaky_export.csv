@@ -1,0 +1,11 @@
+Transaction_ID,Date,Vendor,Account,Description,Amount
+1001,2025-01-01,Vendor_01,Repairs & Maintenance,ABC Construction roof repair,8413.67
+1002,2025-01-03,Vendor_02,Office Supplies,Printer paper,216.24
+1003,2025-01-04,Vendor_03,Travel,Flight to conference,574.43
+1004,2025-01-05,Vendor_04,Payroll Expense,Payroll processing,16556.10
+1005,2025-01-08,Vendor_05,Office Supplies,Desk chair,320.99
+1006,2025-01-10,Vendor_06,Insurance,Monthly premium,6014.62
+1007,2025-01-12,Vendor_07,Shipping,Client deliverables,141.92
+1008,2025-01-15,Vendor_08,Utilities,Electric bill,1250.23
+1009,2025-01-18,Vendor_01,Repairs & Maintenance,HVAC service,4189.96
+1010,2025-01-20,Vendor_04,Payroll Expense,Payroll processing,16556.10
