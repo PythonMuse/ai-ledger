@@ -231,7 +231,7 @@ Neither option is free. They just put the costs in different places, and only on
 
 Most accounting departments will land on a hybrid — and they should.
 
-You do not need accountants building infrastructure. There is very little value in your team recreating authentication systems, model gateways, connectors, orchestration platforms, or monitoring tools that other companies already build well and maintain around the clock. Buy that. Buy it happily.
+You do not need accountants building infrastructure. There is very little value in your team recreating authentication systems, model gateways, connectors, orchestration platforms, or monitoring tools that other companies already build well and maintain around the clock. Buy that. Buy it happily. (Before buying a model gateway, [One Gateway, Many AI Models. But Why?](../49-ai-gateways-aggregators/README.md) lists the questions to ask.)
 
 But outsourcing the knowledge of *why* a reconciliation works a certain way, *what* counts as an exception, *what* an auditor will expect to see, *when* a journal entry requires approval, or *when* an agent should stop instead of acting — that is a different transaction entirely.
 
@@ -295,6 +295,6 @@ The SOC Type 1 versus Type 2 distinction and the complementary user entity contr
 
 ---
 
-*Related: [When to Trust AI to Run Your Accounting Workflows](../12-audit-ready-ai-workflows/README.md) | [AI in Accounting Isn't Just About Efficiency — It's About Control](../13-zero-trust-ai-accounting/README.md) | [From AI Answers to Audit Trails](../32-from-ai-answers-to-audit-trails/README.md) | [When Copilot Is the Only Approved AI Tool](../33-copilot-only-approved-ai-tool/README.md) | [Model Selection Is an Accounting Control](../36-model-selection-is-a-control/README.md) | [Your AI Workflow Was Approved. Did Anyone Read the Customer Contract?](../38-ai-workflow-customer-contract/README.md) | [You Built an AI Workflow. What Happens If You Win the Lottery?](../40-builder-to-production/README.md) | [If the Data Can't Leave, Bring the Model In](../41-bring-the-model-in/README.md)*
+*Related: [When to Trust AI to Run Your Accounting Workflows](../12-audit-ready-ai-workflows/README.md) | [AI in Accounting Isn't Just About Efficiency — It's About Control](../13-zero-trust-ai-accounting/README.md) | [From AI Answers to Audit Trails](../32-from-ai-answers-to-audit-trails/README.md) | [When Copilot Is the Only Approved AI Tool](../33-copilot-only-approved-ai-tool/README.md) | [Model Selection Is an Accounting Control](../36-model-selection-is-a-control/README.md) | [Your AI Workflow Was Approved. Did Anyone Read the Customer Contract?](../38-ai-workflow-customer-contract/README.md) | [You Built an AI Workflow. What Happens If You Win the Lottery?](../40-builder-to-production/README.md) | [If the Data Can't Leave, Bring the Model In](../41-bring-the-model-in/README.md) | [One Gateway, Many AI Models. But Why?](../49-ai-gateways-aggregators/README.md)*
 
 *© 2026 PythonMuse LLC. Content licensed under [CC BY-NC-SA 4.0](../../LICENSE); code licensed under [MIT](../../LICENSE-CODE).*

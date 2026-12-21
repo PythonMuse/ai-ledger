@@ -7,6 +7,7 @@ Visual 02: Skills vs Agents
 Visual 03: Bank Reconciliation Before vs After
 Visual 04: From SOPs to Living Systems (loop + Git as explicit step)
 Visual 05: You Are the Designer (center = "YOU", no role title)
+Visual 06: Asked To vs. Prevented From (slide-ready, added December 2026)
 
 Footer on every visual: PythonMuse LLC  |  github.com/PythonMuse
 """
@@ -17,6 +18,7 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch
 import numpy as np
 import os
+import sys
 
 # ── Output directory ──────────────────────────────────────────────────────────
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -186,7 +188,7 @@ ax.text(12.2, 6.9, "CONTROLS THE WORKFLOW",
 
 agent_rules = [
     "Selects which skills to run",
-    "Enforces rules and boundaries",
+    "Works within rules and boundaries",
     "Never overwrites source files",
     "Logs every action taken",
 ]
@@ -494,4 +496,73 @@ plt.savefig(os.path.join(OUT_DIR, "17_you_are_the_designer.png"),
 plt.close()
 print("[OK] 17_you_are_the_designer.png")
 
-print("\nAll 5 visuals generated successfully.")
+
+# ═════════════════════════════════════════════════════════════════════════════
+# Visual 06 – Asked to vs. Prevented from (added December 2026)
+# Slide-ready: built with scripts/slide_kit.py at 13.333 x 7.5 in, text >= 24pt.
+# Reused by "Your First CLAUDE.md" through a relative path.
+# ═════════════════════════════════════════════════════════════════════════════
+sys.path.insert(0, os.path.join(SCRIPT_DIR, "..", "..", "scripts"))
+from slide_kit import (framed_slide, save_slide,  # noqa: E402
+                       FRAME_CONTENT_TOP, FRAME_CONTENT_BOTTOM)
+
+INSTRUCTED = [
+    "Propose a plan first",
+    "Save versioned outputs",
+    "Ask when unsure",
+]
+ENFORCED = [
+    "Running unmasked data",
+    "Editing source files",
+    "Signing off without you",
+]
+
+
+def draw_instruct_vs_enforce(ax, top, bottom):
+    """Two columns: what the brief asks for vs. what the setup prevents."""
+    gap, margin = 0.04, 0.04
+    col_w = (1 - 2 * margin - gap) / 2
+    head_h = 0.20
+    pad = "round,pad=0.004,rounding_size=0.015"
+
+    cols = [
+        # x, header fill, header text, header label, sublabel, body fill, body text, items
+        (margin, BRIGHT_TEAL, DEEP_NAVY, "ASKED TO",
+         "Instructions in CLAUDE.md", LIGHT_GRAY, DEEP_NAVY, INSTRUCTED),
+        (margin + col_w + gap, GOLDEN_YELLOW, DEEP_NAVY, "PREVENTED FROM",
+         "Permissions, hooks, approval", DEEP_NAVY, WHITE, ENFORCED),
+    ]
+    for x, hfill, htxt, label, sub, bfill, btxt, items in cols:
+        # Header card
+        ax.add_patch(FancyBboxPatch((x, top - head_h), col_w, head_h,
+                                    boxstyle=pad, facecolor=hfill,
+                                    edgecolor="none"))
+        ax.text(x + col_w / 2, top - head_h * 0.33, label,
+                ha="center", va="center", fontsize=32, fontweight="bold",
+                color=htxt)
+        ax.text(x + col_w / 2, top - head_h * 0.76, sub,
+                ha="center", va="center", fontsize=24, color=htxt)
+        # Body card
+        body_top = top - head_h - 0.02
+        ax.add_patch(FancyBboxPatch((x, bottom), col_w, body_top - bottom,
+                                    boxstyle=pad, facecolor=bfill,
+                                    edgecolor="none"))
+        step = (body_top - bottom) / len(items)
+        for i, item in enumerate(items):
+            y = body_top - step * (i + 0.5)
+            ax.text(x + 0.035, y, "•", ha="left", va="center",
+                    fontsize=28, fontweight="bold",
+                    color=BRIGHT_TEAL if bfill == DEEP_NAVY else OCEAN_TEAL)
+            ax.text(x + 0.07, y, item, ha="left", va="center",
+                    fontsize=26, color=btxt)
+
+
+fig, ax = framed_slide(
+    "Asked To vs. Prevented From",
+    "An instruction is a request. A control is a boundary.",
+    "PythonMuse LLC  |  www.pythonmuse.com")
+draw_instruct_vs_enforce(ax, FRAME_CONTENT_TOP - 0.03, FRAME_CONTENT_BOTTOM + 0.04)
+save_slide(fig, os.path.join(OUT_DIR, "17_instruct_vs_enforce.png"))
+print("[OK] 17_instruct_vs_enforce.png")
+
+print("\nAll 6 visuals generated successfully.")

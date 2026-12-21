@@ -19,7 +19,7 @@ Each article includes the full write-up, sample data, and the code to reproduce 
 | 03 | [Getting the Right Tools Installed](03-getting-the-right-tools-installed/README.md) | IT approvals, secure adoption, VS Code and Python setup |
 | 04 | [AI in Accounting Is Not the Wild West Anymore](04-ai-governance-in-accounting/README.md) | AI governance, COSO framework, PCAOB, AICPA guidance, audit-ready workflows ([technical appendix](04-ai-governance-in-accounting/technical-appendix.md)) |
 | 05 | [Reproducible Accounting](05-reproducible-accounting/README.md) | Accounting as code, audit evidence, version control |
-| 06 | [How to Use AI Without Sending the Wrong Data](06-safe-ai-data-workflows/README.md) | Data masking, local vs cloud processing, safe AI workflows |
+| 06 | [How to Use AI Without Sending the Wrong Data](06-safe-ai-data-workflows/README.md) | Data masking, pseudonymization, local vs cloud processing, keeping raw files out of reach, verification, hooks as harness controls, testing with synthetic data ([technical appendix](06-safe-ai-data-workflows/technical-appendix.md)) |
 | 07 | [AI Governance for Controllers](07-ai-governance-for-controllers/README.md) | COSO framework, controller governance, use case inventory |
 | 08 | [Why Claude Forgets](08-why-claude-forgets/README.md) | Context windows, memory limits, session design |
 | 09 | [How Accountants Learn AI](09-how-accountants-learn-ai/README.md) | Learning progressions, AI fluency, skill building |
@@ -31,7 +31,7 @@ Each article includes the full write-up, sample data, and the code to reproduce 
 | 15 | ["AI Can't Work With Our Excel Files"... or Can It?](15-ai-and-excel-files/README.md) | Excel integration, instruction layer, structured data |
 | 16 | [The PDF Token Trap](16-pdf-token-trap/README.md) | PDF processing, token management, workflow optimization |
 | 17 | [The Power of Skills and Agents: How Accountants Actually Use AI](17-skills-and-agents-for-accountants/README.md) | Skills, agents, AI systems, workflow automation |
-| 17b | [Your First CLAUDE.md: How Accountants Define the Agent](17b-your-first-claude-md/README.md) | CLAUDE.md, agent configuration, accounting AI setup |
+| 17b | [Your First CLAUDE.md: How Accountants Brief the Agent](17b-your-first-claude-md/README.md) | CLAUDE.md, agent brief, instructions vs. enforcement, accounting AI setup |
 | 18 | [AI That Runs Before You Log In](18-ai-runs-before-you-log-in/README.md) | Scheduled AI workflows, automation, daily sales dashboard, unattended processing |
 | 19 | [When One Agent Is Not Enough](19-multi-agent-orchestration/README.md) | Multi-agent orchestration, AI workflow coordination, specialized agents, task delegation |
 | 20 | [Version Control for Accountants in the AI Era](20-version-control-for-accountants/README.md) | Version control series, Git for accountants, AI in finance, series overview |
@@ -67,6 +67,7 @@ Each article includes the full write-up, sample data, and the code to reproduce 
 | 45 | [When AI Leaves the Sandbox: Why Data Lineage Becomes an Accounting Problem](45-data-lineage-ai/README.md) | Data lineage, IPE and AS 1105, fixed vs. agent-chosen paths, four environments from spreadsheet to enterprise agent, MCP and connectors across tools, lineage vs. execution records, authoritative sources, source register |
 | 46 | [I Built the Workflow. Now How Does My Team Use It?](46-team-ready-workflows/README.md) | PythonMuse Lab, builder-to-operator handoff, designer/builder/operator/reviewer/maintainer roles, operator front doors (terminal, desktop, web), input contract, operator validation, green check is not a sign-off, operator acceptance test, AR aging demo ([technical appendix](46-team-ready-workflows/technical-appendix.md)) |
 | 48 | [A Year of AI in Accounting: What We Learned, What We Unlearned, and What Comes Next](48-year-of-ai-in-accounting/README.md) | 2026 in review, special edition, year at a glance, what we unlearned, entry-level development, productivity dividend, 2027 outlook (agentic workforce, physical AI, orchestration), framework across providers |
+| 49 | [One Gateway, Many AI Models. But Why?](49-ai-gateways-aggregators/README.md) | AI aggregators and gateways, multi-model access, start with why, routing, token pricing vs. cost per validated task, model vs. inference provider, no training vs. zero data retention vs. logs, silent fallback, vendor questions, the Evolving AI Marketplace |
 
 ---
 

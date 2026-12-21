@@ -1,0 +1,3 @@
+# The masking key re-identifies the masked data. Even with synthetic data,
+# we model the habit: the key is generated locally and never committed or shared.
+data/masking_key.csv

@@ -1,411 +1,276 @@
 """
-Generate Article 03 visuals.
+Generate visuals for "Getting the Right Tools Installed".
 
-Visual 01: AI Tools in Finance – Safe Architecture
-  Architecture diagram showing data flows entirely within the local machine—
-  reassuring controllers and IT that Python / VS Code are not cloud pipelines.
+All visuals are built at true 16:9 slide size with scripts/slide_kit.py, so the
+point size in the code is the point size on a projected slide (24pt body text,
+never below 22pt). save_slide() refuses to write a visual that breaks that rule.
 
-Visual 02: What IT Imagines vs What Actually Happens
-  Two-column humor graphic contrasting IT fears with practical finance reality.
+Visual 01: A Safe Starting Architecture
+  Data sources -> your computer -> outputs, inside the organization boundary.
+  The one thing that leaves is a prompt to the company-approved AI plan.
 
-Visual 03: Where These Tools Are Used
-  Horizontal bar chart showing Python / AI tool adoption across industries,
-  with enterprise-adoption footnote (Google, Netflix, JPMorgan, NASA).
+Visual 02: What IT Imagines vs. What Happens
+  Two-column contrast of IT fears with what finance teams actually do.
+
+Visual 03: Who Maintains These Tools?
+  Answers IT's first question with verifiable facts (no adoption percentages).
 
 Visual 04: IT Approval Checklist
-  Checklist graphic summarising what finance teams can prepare before
-  requesting tool access, with the "admin password moment" callout.
+  Five things to prepare before requesting tool access.
 
+Run from anywhere:  python generate_visuals.py
 Saved to articles/03-getting-the-right-tools-installed/visuals/
 """
 
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
-import matplotlib.patches as mpatches
-from matplotlib.patches import Rectangle
-import numpy as np
 import os
+import sys
 
-# -- Output directory --------------------------------------------------------
-SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-OUT_DIR    = os.path.join(SCRIPT_DIR, "visuals")
-os.makedirs(OUT_DIR, exist_ok=True)
+import matplotlib.pyplot as plt
+from matplotlib.patches import Ellipse, FancyBboxPatch, Rectangle
 
-# -- Logo mark ---------------------------------------------------------------
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                "..", "..", "scripts"))
+from slide_kit import (  # noqa: E402
+    FRAME_CONTENT_BOTTOM, FRAME_CONTENT_TOP, SLIDE_H_IN, SLIDE_TARGET_PT, SLIDE_W_IN,
+    framed_slide, save_slide)
 
-# -- PythonMuse brand colors (SKILL.md standard block) -----------------------
+# -- PythonMuse brand colors (root SKILL.md) ---------------------------------
 DEEP_NAVY     = "#002639"
-MIDNIGHT_TEAL = "#003144"
 BRIGHT_TEAL   = "#3ABFB9"
 GOLDEN_YELLOW = "#FFD75E"
 WARM_GLOW     = "#F5D384"
 OCEAN_TEAL    = "#005F6F"
-SOFT_SAGE     = "#91BE8E"
 SEA_GREEN     = "#2BA19A"
 WHITE         = "#FFFFFF"
-LIGHT_GRAY    = "#F5F5F5"
 ALERT_RED     = "#E05252"
-GRAY_LINE     = "#CCCCCC"
+LIGHT_TEAL    = "#EDF5F5"   # card bodies and row backgrounds
+GRAY_LINE     = "#9AA5AB"   # dashed boundary line
 
-FOOTER_TEXT = "PythonMuse LLC  |  github.com/PythonMuse/ai-ledger"
+plt.rcParams["font.family"] = "sans-serif"
 
-DARK_BG_COLORS = {DEEP_NAVY, MIDNIGHT_TEAL, OCEAN_TEAL, SEA_GREEN, ALERT_RED}
+FOOTER = "PythonMuse LLC  |  www.pythonmuse.com"
+BODY = SLIDE_TARGET_PT          # 24pt
+BOX_PAD = 0.004
 
-def text_color_for(bg):
-    """Return correct text color per SKILL.md contrast rule."""
-    if bg in DARK_BG_COLORS:
-        return WHITE
-    return DEEP_NAVY
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+OUT_DIR = os.path.join(SCRIPT_DIR, "visuals")
 
-# --------------------------------------------------------------------------
-def draw_arch_box(ax, cx, top_y, width, header_h, body_h,
-                  title, items, header_color):
-    """
-    Draw a box with a coloured header band and a light-grey body.
-    Items are evenly distributed inside the body.
-    Returns the bottom y coordinate of the whole box.
-    """
-    x_left        = cx - width / 2
-    header_bottom = top_y - header_h
-    body_bottom   = header_bottom - body_h
 
-    # Full box border (light-grey background, no visible outline)
-    full_box = Rectangle(
-        (x_left, body_bottom), width, header_h + body_h,
-        facecolor=LIGHT_GRAY, edgecolor="none",
-        linewidth=0, zorder=1
-    )
-    ax.add_patch(full_box)
+def out(name):
+    return os.path.join(OUT_DIR, name)
 
-    # Header band
-    header_rect = Rectangle(
-        (x_left, header_bottom), width, header_h,
-        facecolor=header_color, edgecolor="none",
-        linewidth=0, zorder=2
-    )
-    ax.add_patch(header_rect)
 
-    # Title -- WHITE text on dark header
-    ax.text(cx, header_bottom + header_h / 2, title,
-            ha="center", va="center",
-            fontsize=13, fontweight="bold",
-            color=text_color_for(header_color), zorder=3)
+def inch(v):
+    """Inches of slide height -> fraction of figure height."""
+    return v / SLIDE_H_IN
 
-    # Body items
+
+def box(ax, xy, w, h, fill, zorder=2, rounding=0.012):
+    ax.add_patch(FancyBboxPatch(
+        xy, w, h, boxstyle=f"round,pad={BOX_PAD},rounding_size={rounding}",
+        facecolor=fill, edgecolor="none", linewidth=0, zorder=zorder))
+
+
+def arrow(ax, start, end, color=DEEP_NAVY, width=4.5, scale=30, zorder=5):
+    ax.annotate("", xy=end, xytext=start,
+                arrowprops=dict(arrowstyle="-|>", color=color, lw=width,
+                                mutation_scale=scale, shrinkA=0, shrinkB=0),
+                zorder=zorder)
+
+
+def card(ax, x, y, w, h, header, header_fill, header_text, body_lines,
+         header_h=inch(0.62)):
+    """Header band + light body with centred lines. No outlines."""
+    box(ax, (x, y), w, h, LIGHT_TEAL)
+    box(ax, (x, y + h - header_h), w, header_h, header_fill, zorder=3)
+    ax.text(x + w / 2, y + h - header_h / 2, header, fontsize=BODY,
+            fontweight="bold", color=header_text, ha="center", va="center",
+            zorder=4)
+    ax.text(x + w / 2, y + (h - header_h) / 2, "\n".join(body_lines),
+            fontsize=BODY, color=DEEP_NAVY, ha="center", va="center",
+            linespacing=1.45, zorder=4)
+
+
+# ===========================================================================
+# 1. A Safe Starting Architecture
+# ===========================================================================
+def make_safe_architecture():
+    fig, ax = framed_slide("A Safe Starting Architecture",
+                           "Prompts leave only for the AI plan IT approved.",
+                           FOOTER)
+    top, bottom = FRAME_CONTENT_TOP, FRAME_CONTENT_BOTTOM
+
+    # Approved AI plan: the single focal point, outside the boundary.
+    plan_h = inch(0.62)
+    plan_w = 0.46
+    plan_y = bottom + 0.015
+    box(ax, (0.5 - plan_w / 2, plan_y), plan_w, plan_h, GOLDEN_YELLOW)
+    ax.text(0.5, plan_y + plan_h / 2, "Company-approved AI plan",
+            fontsize=BODY, fontweight="bold", color=DEEP_NAVY,
+            ha="center", va="center", zorder=4)
+
+    # Organization boundary (dashed).
+    b_left, b_right = 0.035, 0.965
+    b_bottom = plan_y + plan_h + inch(0.55)
+    b_top = top - 0.01
+    ax.add_patch(Rectangle((b_left, b_bottom), b_right - b_left,
+                           b_top - b_bottom, facecolor="none",
+                           edgecolor=GRAY_LINE, linewidth=2.5,
+                           linestyle="--", zorder=1))
+    ax.text(b_left + 0.015, b_top - inch(0.08), "Your organization",
+            fontsize=22, fontstyle="italic", color=OCEAN_TEAL,
+            ha="left", va="top", zorder=4)
+
+    # Three cards in a left-to-right flow.
+    cards = [
+        ("Data Sources", OCEAN_TEAL, WHITE,
+         ["ERP exports", "Excel files", "Databases"]),
+        ("Your Computer", SEA_GREEN, WHITE,
+         ["VS Code", "Python scripts", "AI co-pilot"]),
+        ("Outputs", BRIGHT_TEAL, DEEP_NAVY,
+         ["Reports", "Reconciliations", "Workpapers"]),
+    ]
+    c_top = b_top - inch(0.55)
+    c_bottom = b_bottom + inch(0.2)
+    gap = 0.065
+    c_w = ((b_right - b_left - 0.06) - 2 * gap) / 3
+    x = b_left + 0.03
+    xs = []
+    for header, fill, txt, lines in cards:
+        card(ax, x, c_bottom, c_w, c_top - c_bottom, header, fill, txt, lines)
+        xs.append(x)
+        x += c_w + gap
+    mid_y = c_bottom + (c_top - c_bottom - inch(0.62)) / 2
+    for i in range(2):
+        arrow(ax, (xs[i] + c_w + 0.008, mid_y), (xs[i + 1] - 0.008, mid_y))
+
+    # The only path out: AI co-pilot -> approved plan.
+    arrow(ax, (0.5, c_bottom - 0.005), (0.5, plan_y + plan_h + 0.01),
+          color=OCEAN_TEAL)
+
+    save_slide(fig, out("03_safe_architecture.png"))
+
+
+# ===========================================================================
+# 2. What IT Imagines vs. What Happens
+# ===========================================================================
+def make_it_vs_reality():
+    fig, ax = framed_slide("What IT Imagines vs. What Happens",
+                           "The tools are practical. The work is familiar.",
+                           FOOTER)
+    top, bottom = FRAME_CONTENT_TOP, FRAME_CONTENT_BOTTOM
+    rows = [
+        ("Hacker movie screens", "A reconciliation script"),
+        ("Data flying to the cloud", "Sample data, approved plan"),
+        ("AI replacing core systems", "Automating spreadsheet tasks"),
+        ("An agent running wild", "It asks before it acts"),
+    ]
+    left_x, mid_gap, right_end = 0.04, 0.02, 0.96
+    col_w = (right_end - left_x - mid_gap) / 2
+    right_x = left_x + col_w + mid_gap
+    hdr_h = inch(0.62)
+    hdr_y = top - 0.01 - hdr_h
+    box(ax, (left_x, hdr_y), col_w, hdr_h, ALERT_RED)
+    box(ax, (right_x, hdr_y), col_w, hdr_h, OCEAN_TEAL)
+    for x, label in ((left_x, "What IT imagines"), (right_x, "What actually happens")):
+        ax.text(x + col_w / 2, hdr_y + hdr_h / 2, label, fontsize=BODY,
+                fontweight="bold", color=WHITE, ha="center", va="center",
+                zorder=4)
+
+    rows_top = hdr_y - 0.025
+    rows_bottom = bottom + 0.02
+    gap = 0.018
+    n = len(rows)
+    row_h = (rows_top - rows_bottom - gap * (n - 1)) / n
+    for i, (left, right) in enumerate(rows):
+        y = rows_top - (i + 1) * row_h - i * gap
+        box(ax, (left_x, y), col_w, row_h, LIGHT_TEAL)
+        box(ax, (right_x, y), col_w, row_h, LIGHT_TEAL)
+        ax.text(left_x + col_w / 2, y + row_h / 2, left, fontsize=BODY,
+                color=DEEP_NAVY, ha="center", va="center", zorder=4)
+        ax.text(right_x + col_w / 2, y + row_h / 2, right, fontsize=BODY,
+                color=DEEP_NAVY, ha="center", va="center", zorder=4)
+
+    save_slide(fig, out("03_it_thinks_vs_reality.png"))
+
+
+# ===========================================================================
+# 3. Who Maintains These Tools?
+#    Verifiable facts only: who maintains each tool, and how it is obtained.
+# ===========================================================================
+def make_who_maintains():
+    fig, ax = framed_slide("Who Maintains These Tools?",
+                           "The first question IT asks, answered.",
+                           FOOTER)
+    top, bottom = FRAME_CONTENT_TOP, FRAME_CONTENT_BOTTOM
+
+    # Takeaway band: Deep Navy with Warm Glow text (the card row holds no yellow).
+    bar_h = inch(0.75)
+    box(ax, (0.04, bottom + 0.01), 0.92, bar_h, DEEP_NAVY)
+    ax.text(0.5, bottom + 0.01 + bar_h / 2,
+            "Well known does not mean pre-approved.", fontsize=28,
+            fontweight="bold", color=WARM_GLOW, ha="center", va="center",
+            zorder=4)
+
+    tools = [
+        ("VS Code", ["Microsoft", "Free editor"]),
+        ("Python", ["Python Software", "Foundation", "Open source"]),
+        ("Git", ["Open-source", "community", "Since 2005"]),
+        ("AI co-pilot", ["Vendor, under", "your company's", "agreement"]),
+    ]
+    fills = [OCEAN_TEAL, SEA_GREEN, OCEAN_TEAL, SEA_GREEN]
+    c_top = top - 0.015
+    c_bottom = bottom + 0.01 + bar_h + 0.05
+    gap = 0.02
+    c_w = (0.92 - 3 * gap) / 4
+    x = 0.04
+    for (name, lines), fill in zip(tools, fills):
+        card(ax, x, c_bottom, c_w, c_top - c_bottom, name, fill, WHITE, lines)
+        x += c_w + gap
+
+    save_slide(fig, out("03_who_maintains.png"))
+
+
+# ===========================================================================
+# 4. IT Approval Checklist
+# ===========================================================================
+def make_checklist():
+    fig, ax = framed_slide("IT Approval Checklist",
+                           "What to prepare before you request tool access.",
+                           FOOTER)
+    top, bottom = FRAME_CONTENT_TOP, FRAME_CONTENT_BOTTOM
+    items = [
+        "Each tool comes from a known maintainer",
+        "AI runs on a company-approved plan",
+        "You know what the co-pilot can access",
+        "Permission prompts stay on",
+        "You start with sample data",
+    ]
+    rows_top = top - 0.015
+    rows_bottom = bottom + 0.015
+    gap = 0.014
     n = len(items)
+    row_h = (rows_top - rows_bottom - gap * (n - 1)) / n
     for i, item in enumerate(items):
-        iy = header_bottom - (i + 0.5) * (body_h / n)
-        ax.text(cx, iy, item,
-                ha="center", va="center",
-                fontsize=12, color=DEEP_NAVY, zorder=3)
+        y = rows_top - (i + 1) * row_h - i * gap
+        box(ax, (0.04, y), 0.92, row_h, LIGHT_TEAL)
+        cx, cy = 0.085, y + row_h / 2
+        # Axes are 0-1 on a 16:9 canvas, so scale x to draw a true circle.
+        d = row_h * 0.62
+        ax.add_patch(Ellipse((cx, cy), d * SLIDE_H_IN / SLIDE_W_IN, d,
+                             color=OCEAN_TEAL, zorder=4))
+        ax.text(cx, cy, "✓", fontsize=BODY, fontweight="bold",
+                color=WHITE, ha="center", va="center", zorder=5)
+        ax.text(0.13, cy, item, fontsize=BODY, color=DEEP_NAVY,
+                ha="left", va="center", zorder=4)
 
-    return body_bottom
+    save_slide(fig, out("03_it_approval_checklist.png"))
 
-# --------------------------------------------------------------------------
-# Visual 01 -- AI Tools in Finance -- Safe Architecture
-#   Landscape layout (14x8) — PowerPoint-friendly, horizontal flow
-# --------------------------------------------------------------------------
-fig, ax = plt.subplots(figsize=(14, 8))
-fig.patch.set_facecolor(WHITE)
-ax.set_facecolor(WHITE)
-ax.set_xlim(0, 14)
-ax.set_ylim(0, 8)
-ax.axis("off")
 
-# -- Title -----------------------------------------------------------------
-ax.text(7, 7.5, "AI Tools in Finance \u2013 Safe Architecture",
-        ha="center", va="center",
-        fontsize=20, fontweight="bold", color=DEEP_NAVY)
-
-ax.text(7, 6.9,
-        "The architecture controls what leaves \u2014 not the tools themselves",
-        ha="center", va="center",
-        fontsize=14, color=DEEP_NAVY, fontstyle="italic")
-
-# -- Organisational boundary (dashed rectangle around all 3 boxes) ----------
-ORG_LEFT, ORG_BOT, ORG_W, ORG_H = 0.4, 1.3, 13.2, 5.2
-org_box = Rectangle(
-    (ORG_LEFT, ORG_BOT), ORG_W, ORG_H,
-    facecolor="none", edgecolor=GRAY_LINE,
-    linewidth=1.5, linestyle="--", zorder=0
-)
-ax.add_patch(org_box)
-ax.text(ORG_LEFT + 0.15, ORG_BOT + ORG_H - 0.15,
-        "Your Organisation  \u00b7  Local System",
-        ha="left", va="top",
-        fontsize=10, color=GRAY_LINE)
-
-# -- Three boxes side by side (horizontal flow) ----------------------------
-box_w = 3.5
-box_h = 3.8
-y_bot = 1.9       # bottom edge of all 3 boxes
-gap = 0.9          # space between boxes
-total_w = 3 * box_w + 2 * gap
-start_x = (14 - total_w) / 2
-
-boxes = [
-    ("Financial Data\nSources",
-     "ERP Systems\n\nExcel Files\n\nDatabases",
-     OCEAN_TEAL),
-    ("Local Computer",
-     "VS Code\n\nPython Scripts\n\nAI Co-pilot\n(review data policies)",
-     SEA_GREEN),
-    ("Outputs",
-     "Reports\n\nDashboards\n\nAutomations",
-     BRIGHT_TEAL),
-]
-
-box_centers = []
-for i, (title, items, color) in enumerate(boxes):
-    x = start_x + i * (box_w + gap)
-    header_h = 0.85
-
-    # Body (light gray background)
-    body = Rectangle(
-        (x, y_bot), box_w, box_h,
-        facecolor=LIGHT_GRAY, edgecolor="none",
-        linewidth=0, zorder=1
-    )
-    ax.add_patch(body)
-
-    # Header band
-    header = Rectangle(
-        (x, y_bot + box_h - header_h), box_w, header_h,
-        facecolor=color, edgecolor="none",
-        linewidth=0, zorder=2
-    )
-    ax.add_patch(header)
-
-    # Header title
-    ax.text(x + box_w / 2, y_bot + box_h - header_h / 2, title,
-            ha="center", va="center",
-            fontsize=14, fontweight="bold",
-            color=text_color_for(color), linespacing=1.15, zorder=3)
-
-    # Body items
-    body_center_y = y_bot + (box_h - header_h) / 2
-    ax.text(x + box_w / 2, body_center_y, items,
-            ha="center", va="center",
-            fontsize=13, color=DEEP_NAVY,
-            linespacing=1.4, zorder=3)
-
-    box_centers.append((x + box_w / 2, y_bot + box_h / 2))
-
-# -- Arrows between boxes --------------------------------------------------
-for i in range(2):
-    x_start = start_x + (i + 1) * box_w + i * gap + 0.05
-    x_end = start_x + (i + 1) * (box_w + gap) - 0.05
-    y_mid = y_bot + box_h / 2
-    ax.annotate("", xy=(x_end, y_mid), xytext=(x_start, y_mid),
-                arrowprops=dict(arrowstyle="-|>", color=DEEP_NAVY,
-                                lw=2.5, mutation_scale=22), zorder=4)
-
-# -- "Data stays here" badge -----------------------------------------------
-ax.text(7, 1.55, "Designed to keep data within this boundary",
-        ha="center", va="center",
-        fontsize=12, color=OCEAN_TEAL, fontstyle="italic",
-        bbox=dict(boxstyle="round,pad=0.3",
-                  facecolor=LIGHT_GRAY, edgecolor="none", linewidth=0),
-        zorder=5)
-
-# -- Key message at bottom -------------------------------------------------
-ax.text(7, 0.55,
-        "The tools are neutral.  The design is the risk \u2014 or the safeguard.",
-        ha="center", va="center",
-        fontsize=13, color=DEEP_NAVY, fontstyle="italic")
-
-# -- Save ------------------------------------------------------------------
-fig.text(0.5, 0.01, FOOTER_TEXT, ha="center", fontsize=8, color=DEEP_NAVY, alpha=0.50)
-out_path = os.path.join(OUT_DIR, "03_safe_architecture.png")
-plt.savefig(out_path, dpi=180, bbox_inches="tight")
-plt.close()
-print(f"[OK] 03_safe_architecture.png  ->  {OUT_DIR}")
-
-# --------------------------------------------------------------------------
-# Visual 02 -- "What IT Imagines vs What Actually Happens"
-# --------------------------------------------------------------------------
-fig2, ax2 = plt.subplots(figsize=(11, 7))
-fig2.patch.set_facecolor(WHITE)
-ax2.set_facecolor(WHITE)
-ax2.set_xlim(0, 11)
-ax2.set_ylim(0, 7)
-ax2.axis("off")
-
-# -- Title -----------------------------------------------------------------
-ax2.text(5.5, 6.55, "What IT Imagines vs. What Actually Happens",
-         ha="center", va="center",
-         fontsize=18, fontweight="bold", color=DEEP_NAVY)
-
-# -- Column headers --------------------------------------------------------
-left_hdr = Rectangle((0.35, 5.35), 4.85, 0.80,
-                      facecolor=ALERT_RED, edgecolor="none",
-                      linewidth=0, zorder=2)
-ax2.add_patch(left_hdr)
-ax2.text(2.775, 5.75, "What IT Imagines",
-         ha="center", va="center",
-         fontsize=13, fontweight="bold", color=WHITE, zorder=3)
-
-right_hdr = Rectangle((5.8, 5.35), 4.85, 0.80,
-                       facecolor=OCEAN_TEAL, edgecolor="none",
-                       linewidth=0, zorder=2)
-ax2.add_patch(right_hdr)
-ax2.text(8.225, 5.75, "What Actually Happens",
-         ha="center", va="center",
-         fontsize=13, fontweight="bold", color=WHITE, zorder=3)
-
-# -- Centre divider --------------------------------------------------------
-ax2.plot([5.5, 5.5], [0.9, 6.15], color=GRAY_LINE,
-         linewidth=1.5, linestyle="--", zorder=1)
-
-# -- Content rows ----------------------------------------------------------
-rows = [
-    ("Hacker movie screens",       "Writing a reconciliation script"),
-    ("Data flying to the cloud",   "Local CSV file analysis"),
-    ("AI replacing core systems",  "Automating spreadsheet tasks"),
-]
-row_y_positions = [4.55, 3.50, 2.45]
-
-for (left_text, right_text), y in zip(rows, row_y_positions):
-    bg = Rectangle((0.35, y - 0.42), 10.3, 0.84,
-                   facecolor=LIGHT_GRAY, edgecolor="none",
-                   linewidth=0, zorder=1)
-    ax2.add_patch(bg)
-    ax2.text(2.775, y, left_text,
-             ha="center", va="center",
-             fontsize=12, color=DEEP_NAVY, zorder=3)
-    ax2.text(8.225, y, right_text,
-             ha="center", va="center",
-             fontsize=12, color=DEEP_NAVY, zorder=3)
-
-# -- Footer callout --------------------------------------------------------
-ax2.text(5.5, 0.78,
-         "The tools are practical.  The work is familiar.",
-         ha="center", va="center",
-         fontsize=12, color=OCEAN_TEAL, fontstyle="italic",
-         bbox=dict(boxstyle="round,pad=0.45",
-                   facecolor=LIGHT_GRAY, edgecolor="none", linewidth=0),
-         zorder=5)
-
-fig2.text(0.5, 0.01, FOOTER_TEXT, ha="center", fontsize=8, color=DEEP_NAVY, alpha=0.50)
-out_path2 = os.path.join(OUT_DIR, "03_it_thinks_vs_reality.png")
-plt.savefig(out_path2, dpi=180, bbox_inches="tight")
-plt.close()
-print(f"[OK] 03_it_thinks_vs_reality.png  ->  {OUT_DIR}")
-
-# --------------------------------------------------------------------------
-# Visual 03 -- "Where These Tools Are Used" -- Industry Bar Chart
-# --------------------------------------------------------------------------
-industries = ["Automation", "Academia", "Finance & FinTech", "Data Science", "Engineering"]
-values     = [55, 62, 70, 85, 90]
-bar_colors = [BRIGHT_TEAL, SEA_GREEN, GOLDEN_YELLOW, OCEAN_TEAL, DEEP_NAVY]
-
-fig3, ax3 = plt.subplots(figsize=(10, 6))
-fig3.patch.set_facecolor(WHITE)
-ax3.set_facecolor(WHITE)
-ax3.set_xlim(0, 105)
-
-bars = ax3.barh(industries, values, color=bar_colors, height=0.55, zorder=2)
-
-# Value labels on bars
-for bar, val in zip(bars, values):
-    ax3.text(val + 1.2, bar.get_y() + bar.get_height() / 2,
-             f"{val}%",
-             va="center", ha="left",
-             fontsize=12, color=DEEP_NAVY, fontweight="bold", zorder=3)
-
-ax3.set_title("Industries Using Python & AI Developer Tools",
-              fontsize=18, fontweight="bold", color=DEEP_NAVY, pad=14)
-ax3.tick_params(axis="y", labelsize=12, colors=DEEP_NAVY)
-ax3.xaxis.set_visible(False)
-ax3.spines["top"].set_visible(False)
-ax3.spines["right"].set_visible(False)
-ax3.spines["bottom"].set_visible(False)
-ax3.spines["left"].set_color(GRAY_LINE)
-
-# Trusted-by footnote
-trusted = "Used by:  Google   \u00b7   Netflix   \u00b7   JPMorgan   \u00b7   NASA   \u00b7   Universities worldwide"
-fig3.text(0.5, 0.01, trusted,
-          ha="center", fontsize=12, color=DEEP_NAVY, fontstyle="italic")
-
-fig3.tight_layout(rect=[0, 0.07, 1, 1])
-fig3.text(0.5, 0.01, FOOTER_TEXT, ha="center", fontsize=8, color=DEEP_NAVY, alpha=0.50)
-out_path3 = os.path.join(OUT_DIR, "03_industry_adoption.png")
-plt.savefig(out_path3, dpi=180, bbox_inches="tight")
-plt.close()
-print(f"[OK] 03_industry_adoption.png  ->  {OUT_DIR}")
-
-# --------------------------------------------------------------------------
-# Visual 04 -- IT Approval Checklist
-# --------------------------------------------------------------------------
-checklist = [
-    "Tool is from a trusted vendor",
-    "Tool does not store company data",
-    "Usage is documented",
-    "Data policies are followed",
-    "Test using sample data first",
-]
-
-fig4, ax4 = plt.subplots(figsize=(9, 7.5))
-fig4.patch.set_facecolor(WHITE)
-ax4.set_facecolor(WHITE)
-ax4.set_xlim(0, 9)
-ax4.set_ylim(0, 7.5)
-ax4.axis("off")
-
-# -- Title header ----------------------------------------------------------
-title_bar = Rectangle((0.4, 6.3), 8.2, 0.85,
-                       facecolor=OCEAN_TEAL, edgecolor="none",
-                       linewidth=0, zorder=2)
-ax4.add_patch(title_bar)
-ax4.text(4.5, 6.725, "IT Approval Checklist",
-         ha="center", va="center",
-         fontsize=18, fontweight="bold", color=WHITE, zorder=3)
-
-# -- Subtitle --------------------------------------------------------------
-ax4.text(4.5, 5.95,
-         "What finance teams can prepare before requesting tool access",
-         ha="center", va="center",
-         fontsize=14, color=DEEP_NAVY, fontstyle="italic")
-
-# -- Checklist rows --------------------------------------------------------
-row_top    = 5.35
-row_height = 0.72
-row_gap    = 0.08
-
-for i, item in enumerate(checklist):
-    y_top = row_top - i * (row_height + row_gap)
-    y_mid = y_top - row_height / 2
-
-    bg_color = LIGHT_GRAY if i % 2 == 0 else WHITE
-    bg = Rectangle((0.4, y_top - row_height), 8.2, row_height,
-                   facecolor=bg_color, edgecolor="none",
-                   linewidth=0, zorder=1)
-    ax4.add_patch(bg)
-
-    # Check circle
-    circ = plt.Circle((1.22, y_mid), 0.22, color=OCEAN_TEAL, zorder=3)
-    ax4.add_patch(circ)
-    ax4.text(1.22, y_mid, "\u2713",
-             ha="center", va="center",
-             fontsize=13, color=WHITE, fontweight="bold", zorder=4)
-
-    ax4.text(1.72, y_mid, item,
-             ha="left", va="center",
-             fontsize=13, color=DEEP_NAVY, zorder=3)
-
-# -- "Admin password moment" callout ---------------------------------------
-ax4.text(4.5, 0.75,
-         '"The biggest barrier to AI adoption in finance\n'
-         "wasn't technology.  It was the admin password.",
-         ha="center", va="center",
-         fontsize=12, color=DEEP_NAVY, fontstyle="italic",
-         bbox=dict(boxstyle="round,pad=0.55",
-                   facecolor=WARM_GLOW, edgecolor="none", linewidth=0),
-         zorder=5)
-
-fig4.text(0.5, 0.01, FOOTER_TEXT, ha="center", fontsize=8, color=DEEP_NAVY, alpha=0.50)
-out_path4 = os.path.join(OUT_DIR, "03_it_approval_checklist.png")
-plt.savefig(out_path4, dpi=180, bbox_inches="tight")
-plt.close()
-print(f"[OK] 03_it_approval_checklist.png  ->  {OUT_DIR}")
+if __name__ == "__main__":
+    os.makedirs(OUT_DIR, exist_ok=True)
+    make_safe_architecture()
+    make_it_vs_reality()
+    make_who_maintains()
+    make_checklist()
+    print(f"[OK] 4 visuals -> {OUT_DIR}")
